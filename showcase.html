@@ -401,15 +401,85 @@
     .sc-thumb-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, transparent 58%, color-mix(in srgb, var(--stn-obsidian-950) 58%, transparent) 100%);
+      background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--stn-obsidian-950) 82%, transparent) 0%,
+        color-mix(in srgb, var(--stn-obsidian-950) 94%, transparent) 100%
+      );
       display: flex;
-      align-items: flex-end;
+      flex-direction: column;
       justify-content: space-between;
-      padding: 10px 12px;
+      gap: 8px;
+      padding: 14px 15px 12px;
       opacity: 0;
-      transition: opacity 160ms ease;
+      pointer-events: none;
+      transition: opacity 180ms ease;
     }
-    .sc-thumb:hover .sc-thumb-overlay { opacity: 1; }
+    .sc-card:hover .sc-thumb-overlay,
+    .sc-thumb:focus-visible .sc-thumb-overlay {
+      opacity: 1;
+    }
+    .sc-pros-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transform: translateY(6px);
+      transition: transform 200ms ease;
+    }
+    .sc-card:hover .sc-pros-wrap,
+    .sc-thumb:focus-visible .sc-pros-wrap {
+      transform: translateY(0);
+    }
+    .sc-pros-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--stn-cyan-300);
+    }
+    .sc-pros-title::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--stn-cyan-400);
+      box-shadow: 0 0 8px var(--stn-cyan-400);
+    }
+    .sc-pros-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sc-pros-list li {
+      position: relative;
+      padding-left: 12px;
+      font-size: 12px;
+      line-height: 1.42;
+      font-weight: 500;
+      color: var(--stn-static-white);
+      word-break: keep-all;
+    }
+    .sc-pros-list li::before {
+      content: '·';
+      position: absolute;
+      left: 2px;
+      top: 0;
+      font-weight: 900;
+      color: var(--stn-cyan-300);
+    }
+    .sc-thumb-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid color-mix(in srgb, var(--stn-ice-rim) 16%, transparent);
+    }
     .sc-thumb-cta {
       padding: 5px 12px;
       border-radius: 999px;
@@ -704,8 +774,13 @@
           isNew: false,
           dash: 'type2/index.html',
           routing: 'type2/routing-display.html',
-          desc: '기존 구조를 살린 글래스모피즘 하단 독, 상향 메가메뉴, 오목 필렛 그라데이션 탭, 휠 줌/팬 & 반응형 UI.',
-          tags: ['다크모드 기본', '하단 독', '오목 필렛 탭']
+          tags: ['다크모드 기본', '하단 독', '오목 필렛 탭'],
+          pros: [
+            '기존 코드 변경 최소화',
+            '빠른 작업 속도 및 즉각적인 실무 적용',
+            'UX/UI 리팩토링 시 기능·회귀 문제 최소화',
+            '기존 화면 구조 유지로 운영자 학습 부담 없음'
+          ]
         },
         {
           id: 'type4',
@@ -715,8 +790,13 @@
           isNew: false,
           dash: 'type4/index.html',
           routing: 'type4/routing-display.html',
-          desc: 'FlowTune 오픈 공간형 OS, 좌측 즐겨찾기 레일, 접기/펼치기 노드-그래프 토폴로지 & 통합 미니맵.',
-          tags: ['미니멀 보드', '노드-그래프', '글래스모피즘']
+          tags: ['미니멀 보드', '노드-그래프', '글래스모피즘'],
+          pros: [
+            '직관적인 데이터 시각화 · 네트워크 건전성 강조',
+            '사용자 경험(UX) 우선시한 오픈 공간형 레이아웃',
+            'Routing Display 마우스 확대·축소·이동 및 미니맵 추가',
+            '좌측 자주 쓰는 메뉴 즐겨찾기 고정 기능'
+          ]
         },
         {
           id: 'type5',
@@ -726,8 +806,13 @@
           isNew: false,
           dash: 'type5/index.html',
           routing: 'type5/routing-display.html',
-          desc: '좌측 풀하이트 딥 네이비(#051D39) 엔터프라이즈 사이드바, 그라데이션 폴더 탭, 4열 KPI & 반원형 게이지.',
-          tags: ['딥 네이비 사이드바', '폴더 탭', '반원 게이지']
+          tags: ['딥 네이비 사이드바', '폴더 탭', '반원 게이지'],
+          pros: [
+            '익숙한 엔터프라이즈 좌측 사이드바 · 브라우저 폴더 탭',
+            '4열 핵심 KPI와 반원형 건전성 게이지로 요약 가독성 향상',
+            '한 화면(무스크롤)에 토폴로지·자원·알람·장애목록 균형 배치',
+            'Routing Display 줌/패닝·미니맵 및 대규모 메뉴 탐색에 유리'
+          ]
         },
         {
           id: 'type6',
@@ -737,8 +822,13 @@
           isNew: false,
           dash: 'type6/index.html',
           routing: 'type6/routing-display.html',
-          desc: '사이드바 없는 상단 중앙 캡슐 필 네비게이션, 좌측 딥 네이비 이그제큐티브 히어로 카드 + 3열 벤토 그리드.',
-          tags: ['상단 캡슐 필', '히어로 건전성 카드', '3열 벤토']
+          tags: ['상단 캡슐 필', '히어로 건전성 카드', '3열 벤토'],
+          pros: [
+            '사이드바 없는 상단 캡슐 네비게이션으로 가로 공간 극대화',
+            '좌측 딥 네이비 히어로 건전성 카드로 보고·시연에 최적',
+            '토폴로지 · 자원/하드웨어 · 알람 도넛의 깔끔한 3열 벤토',
+            '하단 전체 폭 실시간 장애 테이블로 상세 모니터링 편의성 강화'
+          ]
         },
         {
           id: 'type7',
@@ -748,8 +838,13 @@
           isNew: false,
           dash: 'type7/index.html',
           routing: 'type7/routing-display.html',
-          desc: '코스믹 딥 네이비 다크 네온 사이버-글래스 NOC, 5열 네온 KPI, 발광 곡선 토폴로지 & 네온 이퀄라이저.',
-          tags: ['다크모드 기본', '네온 글로우', '사이버 NOC']
+          tags: ['다크모드 기본', '네온 글로우', '사이버 NOC'],
+          pros: [
+            '24시간 야간 관제실(NOC)에 최적화된 다크 네온 테마',
+            '5열 네온 KPI + 발광 광선로 토폴로지로 장애 구간 즉각 인지',
+            'Alarm Overview와 실시간 장애 목록 인접 배치로 동선 단축',
+            '네온 이퀄라이저형 하드웨어 인벤토리로 높은 시각적 몰입감'
+          ]
         },
         {
           id: 'type8',
@@ -759,8 +854,13 @@
           isNew: true,
           dash: 'type8/index.html',
           routing: 'type8/routing-display.html',
-          desc: '커브드 파노라마 홀로그래픽 글래스 콘솔, 3D 아이소메트릭 ROADM 큐브 스테이지 & 하단 분할 독.',
-          tags: ['3D 아이소메트릭', '파노라마 콘솔', '하단 분할 독']
+          tags: ['3D 아이소메트릭', '파노라마 콘솔', '하단 분할 독'],
+          pros: [
+            '3D 아이소메트릭 ROADM 큐브로 압도적인 시각적 차별화',
+            '커브드 파노라마 콘솔 + 열린 창 가로 슬라이드 전환 UX',
+            '좌·우 320px 위젯과 중앙 3D 토폴로지의 대형 스크린 최적화',
+            '하단 분할 독(MAIN MENU / QUICK ACCESS)으로 직관적 이동'
+          ]
         }
       ];
 
@@ -999,7 +1099,13 @@
             '<article class="sc-card" data-vote-card="' + t.id + '">' +
             '<a class="sc-thumb" href="' + url + '" target="_blank" rel="noopener">' +
             '<iframe src="' + url + '" loading="lazy" tabindex="-1" title="' + t.name + ' 미리보기"></iframe>' +
-            '<div class="sc-thumb-overlay"><span class="sc-badge is-dark">' + t.theme + '</span><span class="sc-thumb-cta">새 창으로 열기 ↗</span></div>' +
+            '<div class="sc-thumb-overlay">' +
+            '<div class="sc-pros-wrap">' +
+            '<span class="sc-pros-title">시안 주요 장점</span>' +
+            '<ul class="sc-pros-list">' + t.pros.map((p) => '<li>' + p + '</li>').join('') + '</ul>' +
+            '</div>' +
+            '<div class="sc-thumb-foot"><span class="sc-badge is-dark">' + t.theme + '</span><span class="sc-thumb-cta">새 창으로 열기 ↗</span></div>' +
+            '</div>' +
             '</a>' +
             '<div class="sc-card-body">' +
             '<div class="sc-card-top">' +
