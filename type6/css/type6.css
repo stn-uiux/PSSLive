@@ -1011,12 +1011,51 @@ body.t6-shell #mega.mega .mtabs button[aria-selected='true'] {
 
 @media (max-width: 1199px) {
   body.t6-shell nav.t6-topnav-pills { display: none; }
+  body.t6-shell .app {
+    padding-bottom: 84px !important;
+  }
   .t6-dash,
   .t6-top-grid,
-  .t6-alarms-card {
+  .t6-alarms-card,
+  .t6-card,
+  .t6-topo-stage,
+  .t6-perf-block,
+  .t6-perf-svg,
+  .t6-ns-section,
+  .t6-ns-list {
     height: auto !important;
     flex: none !important;
     min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
   }
-  .t6-top-grid { grid-template-columns: 1fr; }
+  .t6-tbl-wrap {
+    height: auto !important;
+    flex: none !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+  }
+  .t6-topo-stage {
+    min-height: 225px !important;
+    padding: 6px 0;
+  }
+  .t6-topo-svg {
+    height: auto !important;
+    min-height: 205px;
+    max-height: 250px;
+  }
+  .t6-top-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .t6-res-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .t6-res-grid {
+    grid-template-columns: 1fr;
+  }
 }

@@ -886,13 +886,35 @@ body.t7-shell .t7-w3 { stroke: color-mix(in srgb, var(--stn-blue-300) 50%, trans
 
 @media (max-width: 1199px) {
   body.t7-shell aside.t7-sidebar { display: none; }
+  body.t7-shell .app {
+    padding-bottom: 84px !important;
+  }
   .t7-dash,
   .t7-mid-grid,
   .t7-right-stack,
-  .t7-bot-row {
+  .t7-bot-row,
+  .t7-card,
+  .t7-topo-stage,
+  .t7-health-body,
+  .t7-res-list,
+  .t7-alm-wrap,
+  .t7-eq-wrap,
+  .t7-ns-grid,
+  .t7-alm-feed {
     height: auto !important;
     flex: none !important;
     min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .t7-topo-stage {
+    min-height: 230px !important;
+    padding: 6px 0;
+  }
+  .t7-topo-svg {
+    height: auto !important;
+    min-height: 210px;
+    max-height: 260px;
   }
   .t7-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .t7-mid-grid,
@@ -901,5 +923,21 @@ body.t7-shell .t7-w3 { stroke: color-mix(in srgb, var(--stn-blue-300) 50%, trans
     grid-template-columns: 1fr !important;
     grid-template-rows: auto !important;
   }
-  .t7-eq-wrap { min-height: 120px; }
+  .t7-eq-wrap {
+    min-height: 126px !important;
+  }
+  .t7-eq-col {
+    height: 116px !important;
+  }
+  .t7-eq-track {
+    flex: 1 1 0 !important;
+    height: 78px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .t7-kpi-row,
+  .t7-ns-grid {
+    grid-template-columns: 1fr !important;
+  }
 }

@@ -1448,13 +1448,45 @@ body.t5-shell .t5-top-search input::placeholder {
   body.t5-shell aside.t5-sidebar {
     display: none;
   }
+  body.t5-shell .app {
+    padding-bottom: 84px !important;
+  }
   .t5-dash,
   .t5-main-grid,
   .t5-right-stack,
-  .t5-alarms-card {
+  .t5-alarms-card,
+  .t5-card,
+  .t5-topo-stage,
+  .t5-health-body,
+  .t5-health-split,
+  .t5-perf-grid,
+  .t5-perf-svg,
+  .t5-ns-grid,
+  .t5-hw-wrap,
+  .t5-alm-split,
+  .t5-res-list {
     height: auto !important;
     flex: none !important;
     min-height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .t5-tbl-wrap {
+    height: auto !important;
+    flex: none !important;
+    min-height: auto !important;
+    max-height: none !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+  }
+  .t5-topo-stage {
+    min-height: 230px !important;
+    padding: 8px 4px;
+  }
+  .t5-topo-svg {
+    height: auto !important;
+    min-height: 210px;
+    max-height: 260px;
   }
   .t5-kpi-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1470,5 +1502,12 @@ body.t5-shell .t5-top-search input::placeholder {
     border-right: 0;
     border-bottom: 1px solid var(--stn-divider-border);
     padding: 0 0 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .t5-kpi-row,
+  .t5-ns-grid {
+    grid-template-columns: 1fr !important;
   }
 }
