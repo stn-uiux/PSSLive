@@ -39,13 +39,34 @@
       justify-content: space-between;
       gap: 12px;
       padding: 10px 20px;
-      background: var(--stn-elevation-surface-1);
-      background-image: var(--stn-glass-sheen);
-      border-bottom: 1px solid var(--stn-glass-border-outer);
+      background: var(--stn-elevation-surface-2);
+      border-bottom: 1px solid var(--stn-border-subtle);
       box-shadow: var(--stn-shadow-1);
       isolation: isolate;
       transform: translateZ(0);
       flex-wrap: wrap;
+    }
+    @media (max-width: 700px) {
+      .sc-bar {
+        padding: 8px 12px;
+        gap: 8px;
+      }
+      .sc-brand small {
+        display: none;
+      }
+      .sc-brand h1 {
+        font-size: 14.5px;
+      }
+      .sc-mbtn {
+        height: 28px;
+        padding: 0 11px;
+        font-size: 12px;
+      }
+      .sc-pill-btn {
+        height: 30px;
+        padding: 0 10px;
+        font-size: 11.5px;
+      }
     }
     .sc-brand {
       display: flex;
@@ -157,11 +178,10 @@
     .sc-vote-panel {
       position: sticky;
       top: 74px;
-      background: var(--stn-elevation-surface-1);
-      background-image: var(--stn-glass-sheen);
-      border: 1px solid var(--stn-glass-border);
+      background: var(--stn-elevation-surface-2);
+      border: 1px solid var(--stn-border-subtle);
       border-radius: 16px;
-      box-shadow: var(--stn-glass-rim), var(--stn-shadow-2);
+      box-shadow: var(--stn-shadow-2);
       isolation: isolate;
       transform: translateZ(0);
       padding: 16px;
@@ -354,11 +374,10 @@
     @media (max-width: 700px) { .sc-grid { grid-template-columns: 1fr; } }
 
     .sc-card {
-      background: var(--stn-elevation-surface-1);
-      background-image: var(--stn-glass-sheen);
-      border: 1px solid var(--stn-glass-border);
+      background: var(--stn-elevation-surface-2);
+      border: 1px solid var(--stn-border-subtle);
       border-radius: 16px;
-      box-shadow: var(--stn-glass-rim), var(--stn-shadow-2);
+      box-shadow: var(--stn-shadow-2);
       isolation: isolate;
       overflow: hidden;
       display: flex;
