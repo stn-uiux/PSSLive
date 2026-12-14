@@ -86,28 +86,55 @@ function saveStore(store) {
 
 let store = loadStore();
 
-function normalizeIp(raw) {
-  let ip = String(raw || '').trim();
-  if (ip.includes(',')) ip = ip.split(',')[0].trim();
-  if (ip.startsWith('::ffff:')) ip = ip.slice(7);
-  if (ip === '::1') ip = '127.0.0.1';
-  return ip || 'unknown';
+const COOKIE_NAME = 'pss_vid';
+const COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
+const TOKEN_RE = /^[a-zA-Z0-9_-]{16,80}$/;
+
+function parseCookies(header) {
+  const out = Object.create(null);
+  const raw = String(header || '');
+  if (!raw) return out;
+  for (const part of raw.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx <= 0) continue;
+    const k = part.slice(0, idx).trim();
+    const v = part.slice(idx + 1).trim();
+    if (k) out[k] = decodeURIComponent(v);
+  }
+  return out;
 }
 
-function getClientIp(req) {
-  const xff = req.headers['x-forwarded-for'];
-  return normalizeIp(xff || (req.socket && req.socket.remoteAddress) || '');
+function sanitizeToken(val) {
+  const s = String(val || '').trim();
+  return TOKEN_RE.test(s) ? s : '';
 }
 
-function hashIp(ip) {
-  return crypto.createHash('sha256').update(ip + '|' + store.salt).digest('hex');
+function hashVoter(id) {
+  return crypto.createHash('sha256').update(id + '|' + store.salt).digest('hex');
 }
 
-function publicSummary(ipHash) {
+function extractVoterContext(req, bodyToken) {
+  const cookies = parseCookies(req.headers.cookie);
+  let cookieId = sanitizeToken(cookies[COOKIE_NAME]);
+  const clientToken = sanitizeToken(bodyToken || req.headers['x-voter-token']);
+  const issuedNewCookie = !cookieId;
+  if (!cookieId) {
+    cookieId = typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : crypto.randomBytes(16).toString('hex');
+  }
+  const hashes = [hashVoter('c:' + cookieId)];
+  if (clientToken) {
+    const ch = hashVoter('b:' + clientToken);
+    if (!hashes.includes(ch)) hashes.push(ch);
+  }
+  return { cookieId, issuedNewCookie, hashes };
+}
+
+function publicSummary(hashes) {
   const total = ALLOWED_TYPES.reduce((sum, id) => sum + (store.counts[id] || 0), 0);
-  const votedType = store.votedByHash[ipHash] || null;
+  const votedType = hashes.map((h) => store.votedByHash[h]).find(Boolean) || null;
   return {
-    mode: 'server-ip',
+    mode: 'server-anon',
+    storage: 'file',
     counts: { ...store.counts },
     total,
     hasVoted: Boolean(votedType),
@@ -116,11 +143,12 @@ function publicSummary(ipHash) {
   };
 }
 
-function sendJson(res, status, data) {
+function sendJson(res, status, data, extraHeaders) {
   const body = JSON.stringify(data);
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
-    'Cache-Control': 'no-store'
+    'Cache-Control': 'no-store',
+    ...(extraHeaders || {})
   });
   res.end(body);
 }
@@ -187,32 +215,41 @@ const server = http.createServer(async (req, res) => {
   const pathname = parsedUrl.pathname;
 
   if (pathname === '/api/votes' && req.method === 'GET') {
-    const ipHash = hashIp(getClientIp(req));
-    return sendJson(res, 200, publicSummary(ipHash));
+    const ctx = extractVoterContext(req, '');
+    const hdrs = ctx.issuedNewCookie
+      ? { 'Set-Cookie': `${COOKIE_NAME}=${encodeURIComponent(ctx.cookieId)}; Path=/; Max-Age=${COOKIE_MAX_AGE}; HttpOnly; SameSite=Lax` }
+      : {};
+    return sendJson(res, 200, publicSummary(ctx.hashes), hdrs);
   }
 
   if (pathname === '/api/votes' && req.method === 'POST') {
-    const ipHash = hashIp(getClientIp(req));
     try {
       const body = await readJsonBody(req);
       const typeId = String(body.typeId || '').trim();
       if (!ALLOWED_TYPES.includes(typeId)) {
         return sendJson(res, 400, { error: '유효하지 않은 시안 ID입니다.' });
       }
-      if (store.votedByHash[ipHash]) {
+      const ctx = extractVoterContext(req, body.voterToken);
+      const cookieHdr = {
+        'Set-Cookie': `${COOKIE_NAME}=${encodeURIComponent(ctx.cookieId)}; Path=/; Max-Age=${COOKIE_MAX_AGE}; HttpOnly; SameSite=Lax`
+      };
+      const existing = ctx.hashes.map((h) => store.votedByHash[h]).find(Boolean) || null;
+      if (existing) {
+        for (const h of ctx.hashes) store.votedByHash[h] = existing;
+        saveStore(store);
         return sendJson(res, 409, {
-          error: '이미 이 IP에서 투표를 완료하셨습니다. (IP당 1회 제한)',
-          ...publicSummary(ipHash)
-        });
+          error: '이미 투표를 완료하셨습니다. (1인 1표 제한)',
+          ...publicSummary(ctx.hashes)
+        }, cookieHdr);
       }
       store.counts[typeId] = (store.counts[typeId] || 0) + 1;
-      store.votedByHash[ipHash] = typeId;
+      for (const h of ctx.hashes) store.votedByHash[h] = typeId;
       saveStore(store);
       return sendJson(res, 200, {
         ok: true,
         message: '익명 투표가 정상 반영되었습니다.',
-        ...publicSummary(ipHash)
-      });
+        ...publicSummary(ctx.hashes)
+      }, cookieHdr);
     } catch (err) {
       return sendJson(res, 400, { error: err.message || '요청 처리 오류' });
     }

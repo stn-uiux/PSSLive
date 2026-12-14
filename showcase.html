@@ -613,7 +613,7 @@
         </span>
         <div>
           <h1>PSS Live UI 시안 비교 &amp; 익명 투표</h1>
-          <small>6종 리팩토링 디자인 시안 한눈에 비교 · IP 기준 1인 1표</small>
+          <small>6종 리팩토링 디자인 시안 한눈에 비교 · 브라우저 기준 익명 1인 1표</small>
         </div>
       </div>
 
@@ -765,13 +765,29 @@
       ];
 
       const LOCAL_VOTE_KEY = 'pss_showcase_local_votes_v1';
+      const VOTER_TOKEN_KEY = 'pss_live_voter_id_v1';
+      function getOrCreateVoterToken() {
+        try {
+          let tok = localStorage.getItem(VOTER_TOKEN_KEY);
+          if (tok && /^[a-zA-Z0-9_-]{16,80}$/.test(tok)) return tok;
+          tok = (window.crypto && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 14) + Math.random().toString(36).slice(2, 10);
+          localStorage.setItem(VOTER_TOKEN_KEY, tok);
+          return tok;
+        } catch (_) {
+          return '';
+        }
+      }
+      const voterToken = getOrCreateVoterToken();
+
       const state = {
         mode: 'gallery',
         screen: 'dash',
         cmpA: 'type4',
         cmpB: 'type8',
         pendingVoteId: null,
-        voteMode: 'checking', // 'server-ip' | 'vercel-ip' | 'local-fallback'
+        voteMode: 'checking', // 'vercel-anon' | 'server-anon' | 'local-fallback'
         voteStorage: 'none',  // 'redis' | 'memory-temp' | 'file' | 'local'
         counts: { type2: 0, type4: 0, type5: 0, type6: 0, type7: 0, type8: 0 },
         total: 0,
@@ -835,11 +851,12 @@
 
       async function fetchVotes() {
         try {
-          const res = await fetch('/api/votes', { cache: 'no-store' });
+          const headers = voterToken ? { 'X-Voter-Token': voterToken } : {};
+          const res = await fetch('/api/votes', { cache: 'no-store', credentials: 'same-origin', headers });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           if (!data || !data.counts) throw new Error('Invalid response');
-          state.voteMode = data.mode || 'server-ip';
+          state.voteMode = data.mode || 'server-anon';
           state.voteStorage = data.storage || 'file';
           for (const t of TYPES) state.counts[t.id] = Number(data.counts[t.id]) || 0;
           state.total = Number(data.total) || TYPES.reduce((s, t) => s + state.counts[t.id], 0);
@@ -856,15 +873,18 @@
 
       async function submitVote(typeId) {
         if (state.hasVoted) {
-          showToast('이미 투표를 완료하셨습니다. (IP당 1회 제한)');
+          showToast('이미 투표를 완료하셨습니다. (1인 1표 제한)');
           return;
         }
-        if (state.voteMode === 'server-ip' || state.voteMode === 'vercel-ip') {
+        if (state.voteMode !== 'local-fallback' && state.voteMode !== 'checking') {
           try {
+            const headers = { 'Content-Type': 'application/json' };
+            if (voterToken) headers['X-Voter-Token'] = voterToken;
             const res = await fetch('/api/votes', {
               method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ typeId })
+              credentials: 'same-origin',
+              headers,
+              body: JSON.stringify({ typeId, voterToken })
             });
             const data = await res.json();
             if (data && data.counts) {
@@ -874,7 +894,7 @@
               state.votedType = data.votedType || null;
             }
             if (!res.ok) {
-              showToast(data.error || '이미 이 IP에서 투표하셨습니다.');
+              showToast(data.error || '이미 투표를 완료하셨습니다.');
             } else {
               showToast(getType(typeId).name + '에 익명 투표가 완료되었습니다!');
             }
@@ -895,15 +915,15 @@
 
       function renderVotePanel() {
         voteTotalEl.textContent = String(state.total);
-        if (state.voteMode === 'vercel-ip' || state.voteMode === 'server-ip') {
+        if (state.voteMode !== 'local-fallback' && state.voteMode !== 'checking') {
           voteModeBadgeEl.className = 'sc-vp-status';
           voteModeBadgeEl.innerHTML = '<i></i>익명 투표 진행 중 · 1인 1표';
           voteModeBadgeEl.title =
             state.voteStorage === 'redis'
-              ? 'Vercel Upstash Redis 영구 저장 연동됨'
+              ? 'Vercel Upstash Redis 영구 저장 연동됨 (사내 동시 참여 지원)'
               : state.voteStorage === 'memory-temp'
                 ? 'Vercel 임시 메모리 모드 (영구 저장은 Upstash Redis 연동 권장)'
-                : '로컬 IP 투표 서버 연결됨';
+                : '로컬 익명 투표 서버 연결됨';
         } else {
           voteModeBadgeEl.className = 'sc-vp-status is-local';
           voteModeBadgeEl.innerHTML = '<i></i>익명 투표 진행 중 · 1인 1표 (미리보기)';
@@ -951,14 +971,14 @@
 
       function openVoteConfirm(typeId) {
         if (state.hasVoted) {
-          showToast('이미 ' + getType(state.votedType).name + '에 투표하셨습니다. (IP당 1회 제한)');
+          showToast('이미 ' + getType(state.votedType).name + '에 투표하셨습니다. (1인 1표 제한)');
           return;
         }
         state.pendingVoteId = typeId;
         const t = getType(typeId);
         vmDesc.innerHTML =
           '<strong>' + t.name + '</strong> 시안에 익명으로 투표하시겠습니까?<br>' +
-          '투표는 완전 익명(IP 단방향 해시)으로 처리되며, <b>IP당 1회만 투표 가능하고 변경할 수 없습니다.</b>';
+          '투표는 완전 익명(개인정보·IP 미수집)으로 처리되며, <b>1인 1회만 투표 가능하고 변경할 수 없습니다.</b>';
         modalBg.hidden = false;
       }
 
@@ -1077,7 +1097,7 @@
       window.addEventListener('resize', scaleThumbs);
       renderGallery();
       fetchVotes();
-      setInterval(() => { if (state.voteMode === 'server-ip' || state.voteMode === 'vercel-ip') fetchVotes(); }, 15000);
+      setInterval(() => { if (state.voteMode !== 'local-fallback' && state.voteMode !== 'checking') fetchVotes(); }, 15000);
     })();
   </script>
 </body>

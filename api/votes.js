@@ -1,17 +1,22 @@
 /**
- * Vercel Serverless Function — Anonymous 1-Vote-Per-IP API (/api/votes)
+ * Vercel Serverless Function — Anonymous 1-Vote-Per-Browser API (/api/votes)
+ * Office-NAT friendly: multiple colleagues sharing the same corporate public IP
+ * can each cast 1 anonymous vote independently.
  * Zero npm dependencies (uses Node.js built-in fetch + crypto).
  *
- * Persistent Storage (Recommended on Vercel):
+ * Persistent Storage (Recommended on Vercel for 1-week+ voting):
  *   Connect Upstash Redis from Vercel Dashboard -> Storage -> Create Database -> Upstash Redis.
  *   Automatically detects either:
  *     - UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN
  *     - KV_REST_API_URL + KV_REST_API_TOKEN
  *   Optional:
- *     - VOTE_SALT (random secret string for SHA-256 IP hashing)
+ *     - VOTE_SALT (random secret string for SHA-256 voter-ID hashing)
  *
- * Privacy:
- *   Raw client IP addresses are NEVER stored or returned; only SHA-256(ip|salt) is recorded.
+ * Privacy & Fairness:
+ *   - Uses a dual anonymous lock: server-issued HttpOnly cookie (pss_vid, 30 days)
+ *     + browser localStorage token (X-Voter-Token).
+ *   - Only SHA-256(token|salt) hashes are stored — no personal info or raw IP is recorded.
+ *   - Atomic Redis HSETNX prevents double counting on rapid double-clicks.
  */
 'use strict';
 
@@ -19,7 +24,10 @@ const crypto = require('crypto');
 
 const ALLOWED_TYPES = ['type2', 'type4', 'type5', 'type6', 'type7', 'type8'];
 const REDIS_COUNTS_KEY = 'pss_live:votes:counts:v1';
-const REDIS_IPS_KEY = 'pss_live:votes:ips:v1';
+const REDIS_VOTERS_KEY = 'pss_live:votes:voters:v1';
+const COOKIE_NAME = 'pss_vid';
+const COOKIE_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
+const TOKEN_RE = /^[a-zA-Z0-9_-]{16,80}$/;
 
 // Warm-instance fallback when Redis env vars are not yet connected on Vercel
 const memStore = {
@@ -37,22 +45,51 @@ function getRedisConfig() {
   return null;
 }
 
-function getClientIp(req) {
-  const hdr =
-    req.headers['x-forwarded-for'] ||
-    req.headers['x-real-ip'] ||
-    (req.socket && req.socket.remoteAddress) ||
-    '';
-  let ip = String(Array.isArray(hdr) ? hdr[0] : hdr).trim();
-  if (ip.includes(',')) ip = ip.split(',')[0].trim();
-  if (ip.startsWith('::ffff:')) ip = ip.slice(7);
-  if (ip === '::1') ip = '127.0.0.1';
-  return ip || 'unknown';
+function parseCookies(header) {
+  const out = Object.create(null);
+  const raw = String(header || '');
+  if (!raw) return out;
+  for (const part of raw.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx <= 0) continue;
+    const k = part.slice(0, idx).trim();
+    const v = part.slice(idx + 1).trim();
+    if (k) out[k] = decodeURIComponent(v);
+  }
+  return out;
 }
 
-function hashIp(ip) {
+function sanitizeToken(val) {
+  const s = String(val || '').trim();
+  return TOKEN_RE.test(s) ? s : '';
+}
+
+function newVoterId() {
+  return typeof crypto.randomUUID === 'function'
+    ? crypto.randomUUID()
+    : crypto.randomBytes(16).toString('hex');
+}
+
+function hashVoter(id) {
   const salt = process.env.VOTE_SALT || 'pss-live-showcase-anon-salt-v1';
-  return crypto.createHash('sha256').update(ip + '|' + salt).digest('hex');
+  return crypto.createHash('sha256').update(id + '|' + salt).digest('hex');
+}
+
+function isHttpsReq(req) {
+  const proto = String(req.headers['x-forwarded-proto'] || '').toLowerCase();
+  return proto === 'https' || Boolean(process.env.VERCEL);
+}
+
+function setVoterCookie(req, res, voterId) {
+  const parts = [
+    COOKIE_NAME + '=' + encodeURIComponent(voterId),
+    'Path=/',
+    'Max-Age=' + COOKIE_MAX_AGE,
+    'HttpOnly',
+    'SameSite=Lax'
+  ];
+  if (isHttpsReq(req)) parts.push('Secure');
+  res.setHeader('Set-Cookie', parts.join('; '));
 }
 
 async function redisPipeline(cfg, commands) {
@@ -89,7 +126,7 @@ function parseHgetAll(raw) {
 function buildSummary(counts, votedType, storage) {
   const total = ALLOWED_TYPES.reduce((sum, id) => sum + (counts[id] || 0), 0);
   return {
-    mode: 'vercel-ip',
+    mode: 'vercel-anon',
     storage,
     counts,
     total,
@@ -129,23 +166,50 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
+function extractVoterContext(req, bodyToken) {
+  const cookies = parseCookies(req.headers.cookie);
+  let cookieId = sanitizeToken(cookies[COOKIE_NAME]);
+  const clientToken = sanitizeToken(bodyToken || req.headers['x-voter-token']);
+  const issuedNewCookie = !cookieId;
+  if (!cookieId) cookieId = newVoterId();
+
+  const hashes = [hashVoter('c:' + cookieId)];
+  if (clientToken) {
+    const ch = hashVoter('b:' + clientToken);
+    if (!hashes.includes(ch)) hashes.push(ch);
+  }
+  return { cookieId, issuedNewCookie, hashes };
+}
+
+function findVotedInArray(arr) {
+  if (!Array.isArray(arr)) return null;
+  for (const v of arr) {
+    if (v && ALLOWED_TYPES.includes(String(v))) return String(v);
+  }
+  return null;
+}
+
 module.exports = async function handler(req, res) {
   const method = (req.method || 'GET').toUpperCase();
-  const ipHash = hashIp(getClientIp(req));
   const redisCfg = getRedisConfig();
 
   try {
     if (method === 'GET') {
+      const ctx = extractVoterContext(req, '');
+      if (ctx.issuedNewCookie) setVoterCookie(req, res, ctx.cookieId);
+
       if (redisCfg) {
         const results = await redisPipeline(redisCfg, [
           ['HGETALL', REDIS_COUNTS_KEY],
-          ['HGET', REDIS_IPS_KEY, ipHash]
+          ['HMGET', REDIS_VOTERS_KEY, ...ctx.hashes]
         ]);
         const counts = parseHgetAll(results[0] && results[0].result);
-        const votedType = (results[1] && results[1].result) || null;
+        const votedType = findVotedInArray(results[1] && results[1].result);
         return sendJson(res, 200, buildSummary(counts, votedType, 'redis'));
       }
-      return sendJson(res, 200, buildSummary({ ...memStore.counts }, memStore.votedByHash[ipHash] || null, 'memory-temp'));
+
+      const memVoted = ctx.hashes.map((h) => memStore.votedByHash[h]).find(Boolean) || null;
+      return sendJson(res, 200, buildSummary({ ...memStore.counts }, memVoted, 'memory-temp'));
     }
 
     if (method === 'POST') {
@@ -155,31 +219,53 @@ module.exports = async function handler(req, res) {
         return sendJson(res, 400, { error: '유효하지 않은 시안 ID입니다.' });
       }
 
+      const ctx = extractVoterContext(req, body.voterToken);
+      setVoterCookie(req, res, ctx.cookieId);
+      const primaryHash = ctx.hashes[0];
+      const secondaryHash = ctx.hashes[1] || null;
+
       if (redisCfg) {
-        // Atomic HSETNX guarantees strict 1 vote per IP even under concurrent clicks
+        // Check if either cookie hash or browser token hash already voted
+        const preCheck = await redisPipeline(redisCfg, [
+          ['HMGET', REDIS_VOTERS_KEY, ...ctx.hashes],
+          ['HGETALL', REDIS_COUNTS_KEY]
+        ]);
+        const existingVoted = findVotedInArray(preCheck[0] && preCheck[0].result);
+        if (existingVoted) {
+          // Sync both hashes so clearing one alone doesn't reset state
+          const syncCmds = ctx.hashes.map((h) => ['HSETNX', REDIS_VOTERS_KEY, h, existingVoted]);
+          await redisPipeline(redisCfg, syncCmds).catch(() => {});
+          const counts = parseHgetAll(preCheck[1] && preCheck[1].result);
+          return sendJson(res, 409, {
+            error: '이미 투표를 완료하셨습니다. (1인 1표 제한)',
+            ...buildSummary(counts, existingVoted, 'redis')
+          });
+        }
+
+        // Atomic HSETNX on primary hash prevents concurrent double-click race conditions
         const lockRes = await redisPipeline(redisCfg, [
-          ['HSETNX', REDIS_IPS_KEY, ipHash, typeId]
+          ['HSETNX', REDIS_VOTERS_KEY, primaryHash, typeId]
         ]);
         const inserted = Number(lockRes[0] && lockRes[0].result) === 1;
-
         if (!inserted) {
           const cur = await redisPipeline(redisCfg, [
             ['HGETALL', REDIS_COUNTS_KEY],
-            ['HGET', REDIS_IPS_KEY, ipHash]
+            ['HGET', REDIS_VOTERS_KEY, primaryHash]
           ]);
           const counts = parseHgetAll(cur[0] && cur[0].result);
           const votedType = (cur[1] && cur[1].result) || null;
           return sendJson(res, 409, {
-            error: '이미 이 IP에서 투표를 완료하셨습니다. (IP당 1회 제한)',
+            error: '이미 투표를 완료하셨습니다. (1인 1표 제한)',
             ...buildSummary(counts, votedType, 'redis')
           });
         }
 
-        const incRes = await redisPipeline(redisCfg, [
-          ['HINCRBY', REDIS_COUNTS_KEY, typeId, 1],
-          ['HGETALL', REDIS_COUNTS_KEY]
-        ]);
-        const counts = parseHgetAll(incRes[1] && incRes[1].result);
+        const commitCmds = [['HINCRBY', REDIS_COUNTS_KEY, typeId, 1]];
+        if (secondaryHash) commitCmds.push(['HSET', REDIS_VOTERS_KEY, secondaryHash, typeId]);
+        commitCmds.push(['HGETALL', REDIS_COUNTS_KEY]);
+
+        const incRes = await redisPipeline(redisCfg, commitCmds);
+        const counts = parseHgetAll(incRes[incRes.length - 1] && incRes[incRes.length - 1].result);
         return sendJson(res, 200, {
           ok: true,
           message: '익명 투표가 정상 반영되었습니다.',
@@ -188,14 +274,16 @@ module.exports = async function handler(req, res) {
       }
 
       // Ephemeral memory fallback (when Redis is not yet connected)
-      if (memStore.votedByHash[ipHash]) {
+      const memExisting = ctx.hashes.map((h) => memStore.votedByHash[h]).find(Boolean) || null;
+      if (memExisting) {
+        for (const h of ctx.hashes) memStore.votedByHash[h] = memExisting;
         return sendJson(res, 409, {
-          error: '이미 이 IP에서 투표를 완료하셨습니다. (IP당 1회 제한)',
-          ...buildSummary({ ...memStore.counts }, memStore.votedByHash[ipHash], 'memory-temp')
+          error: '이미 투표를 완료하셨습니다. (1인 1표 제한)',
+          ...buildSummary({ ...memStore.counts }, memExisting, 'memory-temp')
         });
       }
       memStore.counts[typeId] = (memStore.counts[typeId] || 0) + 1;
-      memStore.votedByHash[ipHash] = typeId;
+      for (const h of ctx.hashes) memStore.votedByHash[h] = typeId;
       memStore.updatedAt = new Date().toISOString();
       return sendJson(res, 200, {
         ok: true,
