@@ -1,0 +1,1612 @@
+/* ==========================================================================
+   STN Design System — Type 2 Glassmorphic Dock & Responsive Theme Layer
+   Strictly uses --stn-* semantic tokens (zero raw hex/rgb/rgba literals).
+   Controlled via html[data-theme="light"] (default) / html[data-theme="dark"].
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Legacy Variable Bridge & Color Scheme
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) {
+  --bg: var(--stn-elevation-surface-0);
+  --panel: var(--stn-glass-sheet-bg);
+  --card: var(--stn-glass-card-bg);
+  --ink: var(--stn-text-primary);
+  --muted: var(--stn-text-tertiary);
+  --line: var(--stn-border-subtle);
+  --accent: var(--stn-primary);
+  --accent-soft: color-mix(in srgb, var(--stn-primary) 14%, transparent);
+  --nav: var(--stn-primary);
+  --nav-ink: var(--stn-on-color);
+  --sk-soft: var(--stn-chip-bg);
+  --sk-accentink: var(--stn-on-color);
+  --ok: var(--stn-feedback-success);
+  --ok-soft: color-mix(in srgb, var(--stn-feedback-success) 14%, transparent);
+  --warn: var(--stn-major);
+  --warn-soft: var(--stn-severity-major-bg);
+  --crit: var(--stn-critical);
+  --crit-soft: var(--stn-severity-critical-bg);
+  --font-body: var(--stn-font-body);
+}
+
+:is(html[data-theme='light'], html[data-mode='light'], html[data-skin][data-theme='light'][data-tone]) {
+  color-scheme: light;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) {
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   2. Ambient Canvas & Custom Scrollbar
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body {
+  background-color: var(--stn-elevation-surface-0);
+  background-image: var(--stn-gradient-l0-background);
+  background-attachment: fixed;
+  color: var(--stn-text-primary);
+  font-family: var(--stn-font-body);
+  font-size: var(--stn-text-body-md-size);
+  line-height: var(--stn-line-height-default);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) :focus-visible {
+  outline: var(--stn-focus-ring-width) solid var(--stn-focus-ring);
+  outline-offset: var(--stn-focus-ring-offset);
+}
+
+::-webkit-scrollbar {
+  width: var(--stn-space-8);
+  height: var(--stn-space-8);
+  background: var(--stn-scroll-track);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--stn-scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--stn-scroll-thumb);
+  border-radius: var(--stn-radius-circle);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--stn-scroll-thumb-hover);
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   3. Single-Row Glass Topbar (NO backdrop-filter on <header> so fixed dock works!)
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top {
+  position: sticky;
+  top: 0;
+  background: transparent;
+  border-bottom: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  z-index: var(--stn-elevation-z-1);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top .nav {
+  min-height: var(--stn-size-56);
+  height: var(--stn-size-56);
+  padding: 0 var(--stn-space-24);
+  background: var(--stn-glass-header-bg);
+  backdrop-filter: blur(var(--stn-blur-glass));
+  border-bottom: var(--stn-size-1) solid var(--stn-glass-border-outer);
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top .brand {
+  padding-left: 0 !important;
+  align-items: center;
+  align-self: center;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top h1 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--stn-space-10);
+  background: transparent;
+  color: var(--stn-text-primary);
+  font-family: var(--stn-font-display);
+  font-size: var(--stn-text-title-lg-size);
+  font-weight: var(--stn-font-weight-extrabold);
+  letter-spacing: -0.025em;
+  padding: 0;
+}
+
+/* Type 2 Cyan-Blue Network Node Emblem */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top h1::before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  flex: none;
+  background: var(--stn-dock-active-bg);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='4' r='2.5' fill='black'/%3E%3Ccircle cx='19' cy='8' r='2.3' fill='black'/%3E%3Ccircle cx='19' cy='16' r='2.3' fill='black'/%3E%3Ccircle cx='12' cy='20' r='2.5' fill='black'/%3E%3Ccircle cx='5' cy='16' r='2.3' fill='black'/%3E%3Ccircle cx='5' cy='8' r='2.3' fill='black'/%3E%3Ccircle cx='12' cy='12' r='3' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='4' r='2.5' fill='black'/%3E%3Ccircle cx='19' cy='8' r='2.3' fill='black'/%3E%3Ccircle cx='19' cy='16' r='2.3' fill='black'/%3E%3Ccircle cx='12' cy='20' r='2.5' fill='black'/%3E%3Ccircle cx='5' cy='16' r='2.3' fill='black'/%3E%3Ccircle cx='5' cy='8' r='2.3' fill='black'/%3E%3Ccircle cx='12' cy='12' r='3' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top .navr {
+  gap: var(--stn-space-10);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top #verTag {
+  display: none;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .toplive {
+  gap: var(--stn-space-10);
+}
+
+/* Floating Glass User Pill */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .usrchip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--stn-space-6);
+  height: var(--stn-size-34);
+  padding: 0 var(--stn-space-14);
+  border-radius: var(--stn-radius-circle) !important;
+  border: var(--stn-size-1) solid var(--stn-glass-border);
+  background: var(--stn-glass-pill-bg);
+  color: var(--stn-text-primary);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-semibold);
+  box-shadow: var(--stn-shadow-1);
+  transition: background var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    box-shadow var(--stn-motion-duration-fast) var(--stn-motion-ease-standard);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .usrchip:hover,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .usrchip[aria-expanded='true'] {
+  background: var(--stn-glass-card-hover-bg);
+  border-color: var(--stn-border-strong);
+  box-shadow: var(--stn-shadow-2);
+}
+
+/* Floating Glass Alarms Dot+Count Pill */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .toplive .btn.topalm {
+  height: var(--stn-size-34);
+  min-width: auto;
+  padding: 0 var(--stn-space-14);
+  gap: var(--stn-space-10);
+  border-radius: var(--stn-radius-circle) !important;
+  border: var(--stn-size-1) solid var(--stn-glass-border);
+  background: var(--stn-glass-pill-bg);
+  color: var(--stn-text-tertiary);
+  font-size: 0;
+  box-shadow: var(--stn-shadow-1);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .toplive .btn.topalm:hover {
+  background: var(--stn-glass-card-hover-bg);
+  border-color: var(--stn-border-strong);
+  box-shadow: var(--stn-shadow-2);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .topalm .ac {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--stn-space-4);
+  min-width: auto;
+  height: auto;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--stn-text-primary);
+  font-family: var(--stn-font-number);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-bold);
+  line-height: var(--stn-line-height-tight);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .topalm .ac::before {
+  content: '';
+  width: var(--stn-space-8);
+  height: var(--stn-space-8);
+  border-radius: var(--stn-radius-circle);
+  flex: none;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .topalm .ac.cr::before {
+  background: var(--stn-critical);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .topalm .ac.mj::before {
+  background: var(--stn-major);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .topalm .ac.mn::before {
+  background: var(--stn-minor);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .topalm .ac.wr::before {
+  background: var(--stn-warning);
+}
+
+/* Collapse legacy 2nd header row (.crumb) while keeping .mbar alive as Floating Bottom Dock */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .crumb {
+  height: 0;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  overflow: visible;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .crumb .bcw,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .crumb .crumbr {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   4. Floating Bottom Navigation Dock (.mbar) & Upward Frosted Mega-Menu (#mega)
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--stn-elevation-z-dock);
+  margin: 0;
+  padding: var(--stn-space-6);
+  gap: var(--stn-space-6);
+  border: var(--stn-size-1) solid var(--stn-glass-border);
+  border-radius: var(--stn-radius-16);
+  background: var(--stn-dock-bg);
+  backdrop-filter: blur(var(--stn-blur-glass)) saturate(160%);
+  box-shadow: var(--stn-dock-shadow);
+  align-items: center;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--stn-space-8);
+  min-height: var(--stn-size-36);
+  height: var(--stn-size-36);
+  padding: 0 var(--stn-space-16);
+  border: none;
+  border-right: none;
+  border-radius: var(--stn-radius-10);
+  background: transparent;
+  color: var(--stn-text-secondary);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-semibold);
+  text-transform: capitalize;
+  letter-spacing: 0;
+  white-space: nowrap;
+  transition: background var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    box-shadow var(--stn-motion-duration-fast) var(--stn-motion-ease-standard);
+}
+
+/* Dock Icons via CSS Mask (inherits currentColor — zero raw hex!) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar button::before {
+  content: '';
+  width: var(--stn-size-16);
+  height: var(--stn-size-16);
+  flex: none;
+  background: currentColor;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar button[data-mb='deploy']::before {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/%3E%3Cpolyline points='3.27 6.96 12 12.01 20.73 6.96'/%3E%3Cline x1='12' y1='22.08' x2='12' y2='12'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/%3E%3Cpolyline points='3.27 6.96 12 12.01 20.73 6.96'/%3E%3Cline x1='12' y1='22.08' x2='12' y2='12'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar button[data-mb='operate']::before {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='4' y1='21' x2='4' y2='14'/%3E%3Cline x1='4' y1='10' x2='4' y2='3'/%3E%3Cline x1='12' y1='21' x2='12' y2='12'/%3E%3Cline x1='12' y1='8' x2='12' y2='3'/%3E%3Cline x1='20' y1='21' x2='20' y2='16'/%3E%3Cline x1='20' y1='12' x2='20' y2='3'/%3E%3Cline x1='1' y1='14' x2='7' y2='14'/%3E%3Cline x1='9' y1='8' x2='15' y2='8'/%3E%3Cline x1='17' y1='16' x2='23' y2='16'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='4' y1='21' x2='4' y2='14'/%3E%3Cline x1='4' y1='10' x2='4' y2='3'/%3E%3Cline x1='12' y1='21' x2='12' y2='12'/%3E%3Cline x1='12' y1='8' x2='12' y2='3'/%3E%3Cline x1='20' y1='21' x2='20' y2='16'/%3E%3Cline x1='20' y1='12' x2='20' y2='3'/%3E%3Cline x1='1' y1='14' x2='7' y2='14'/%3E%3Cline x1='9' y1='8' x2='15' y2='8'/%3E%3Cline x1='17' y1='16' x2='23' y2='16'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar button[data-mb='admin']::before {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar button .cv {
+  display: inline-block;
+  font-size: var(--stn-text-label-xs-size);
+  transform: rotate(180deg);
+  opacity: 0.75;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar button:hover {
+  background: var(--stn-btn-ghost-bg-hover);
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar button.cur,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar button[aria-expanded='true'] {
+  background: var(--stn-dock-active-bg);
+  color: var(--stn-on-color);
+  box-shadow: var(--stn-dock-active-glow);
+  font-weight: var(--stn-font-weight-bold);
+}
+
+/* Upward Frosted Glass Mega-Menu (#mega) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega.mega {
+  position: fixed !important;
+  top: auto !important;
+  bottom: 78px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  width: min(1060px, calc(100vw - 32px));
+  max-height: none;
+  overflow: visible;
+  background: var(--stn-mega-glass-bg);
+  backdrop-filter: blur(var(--stn-blur-mega)) saturate(170%);
+  border: var(--stn-size-1) solid var(--stn-glass-border);
+  border-top: var(--stn-size-1) solid var(--stn-glass-border);
+  border-radius: var(--stn-radius-20) !important;
+  box-shadow: var(--stn-mega-shadow);
+  z-index: var(--stn-elevation-z-dropdown);
+}
+
+/* Downward pointer notch above Bottom Dock */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega.mega::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 14px;
+  height: 14px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--stn-mega-glass-bg);
+  border-right: var(--stn-size-1) solid var(--stn-glass-border);
+  border-bottom: var(--stn-size-1) solid var(--stn-glass-border);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega[hidden] {
+  display: none !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mpane {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--stn-space-16);
+  padding: var(--stn-space-20);
+  max-height: min(66vh, 540px);
+  overflow-y: auto;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mpane[hidden] {
+  display: none !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mpane[data-mp='deploy'] {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mpane section {
+  border-bottom: 0;
+  border-right: var(--stn-size-1) solid var(--stn-divider-border);
+  padding: 0 var(--stn-space-16) 0 0;
+  min-width: 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mpane section:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mpane h5 {
+  display: flex;
+  align-items: center;
+  gap: var(--stn-space-8);
+  margin: 0 0 var(--stn-space-12);
+  font-size: var(--stn-text-body-md-size);
+  font-weight: var(--stn-font-weight-bold);
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mpane h5::before {
+  content: '';
+  width: var(--stn-size-16);
+  height: var(--stn-size-16);
+  flex: none;
+  background: var(--stn-text-secondary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mgrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--stn-space-8);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mi {
+  width: 100%;
+  padding: var(--stn-space-10) var(--stn-space-12);
+  border-radius: var(--stn-radius-12) !important;
+  border: var(--stn-size-1) solid var(--stn-mega-item-border);
+  background: var(--stn-mega-item-bg);
+  color: var(--stn-text-primary);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-semibold);
+  box-shadow: var(--stn-shadow-1);
+  transition: background var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    border-color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    transform var(--stn-motion-duration-fast) var(--stn-motion-ease-standard);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mi small {
+  margin-top: var(--stn-space-2);
+  color: var(--stn-text-tertiary);
+  font-size: var(--stn-text-caption-sm-size);
+  font-weight: var(--stn-font-weight-regular);
+  line-height: var(--stn-line-height-reading-3);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mi:hover,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mi[aria-current='page'] {
+  background: var(--stn-mega-item-active-bg);
+  border-color: var(--stn-primary);
+  color: var(--stn-mega-item-active-fg);
+  box-shadow: inset 3px 0 0 var(--stn-primary), var(--stn-shadow-1);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mi[aria-current='page'] small {
+  color: var(--stn-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   5. Folder Tabs (#vtabs) + Main Frosted Glass Workspace Sheet (#view)
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) main.grid {
+  padding: var(--stn-space-16) var(--stn-space-24) 92px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) section.card {
+  background: transparent;
+  border: none;
+  border-radius: 0 !important;
+  box-shadow: none;
+  overflow: visible;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #vtabs.tabs {
+  position: static;
+  top: auto;
+  display: flex;
+  flex-wrap: nowrap;
+  overflow: visible;
+  background: transparent;
+  border-bottom: none;
+  padding: var(--stn-space-8) var(--stn-space-16) 0 var(--stn-space-24);
+  gap: var(--stn-space-8);
+  align-items: flex-end;
+}
+
+/* Inactive Folder Tabs: Seated directly on #view top rail (recessed behind sheet) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs [role='tab'].vt {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  min-width: 112px;
+  max-width: 220px;
+  height: 35px;
+  margin: 0;
+  padding: 0 var(--stn-space-12) 0 var(--stn-space-14);
+  border: var(--stn-size-1) solid var(--stn-glass-border-outer);
+  border-bottom: 0;
+  border-radius: var(--stn-radius-12) var(--stn-radius-12) 0 0;
+  background: var(--stn-tab-bg);
+  backdrop-filter: blur(var(--stn-blur-glass));
+  color: var(--stn-text-secondary);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-medium);
+  box-shadow: var(--stn-tab-recess-shadow);
+  transition: background var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    height var(--stn-motion-duration-fast) var(--stn-motion-ease-standard);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs [role='tab'].vt:hover {
+  background: var(--stn-tab-hover-bg);
+  color: var(--stn-text-primary);
+}
+
+/* Active Folder Tab: Seamless Concave Fillets + Continuous Fading Gradient Border */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs [role='tab'].vt[aria-selected='true'] {
+  position: relative;
+  height: 41px;
+  margin: 0 4px -2px 4px;
+  padding: 0 var(--stn-space-14) 2px var(--stn-space-16);
+  border: 1.5px solid transparent;
+  border-bottom: 0;
+  border-radius: 13px 13px 0 0;
+  background-image: var(--stn-tab-active-bg), var(--stn-tab-active-border-grad);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  backdrop-filter: none;
+  color: var(--stn-text-primary);
+  font-weight: var(--stn-font-weight-semibold);
+  box-shadow:
+    0 -4px 16px -2px var(--stn-tab-glow),
+    0 -1px 10px -2px var(--stn-tab-glow-soft);
+  /* Clip bottom at 0px so glow never bleeds onto #view while preserving top glow & 12px fillets */
+  clip-path: inset(-20px -16px 0px -16px);
+  z-index: 3;
+}
+
+/* Smooth 12px Concave Inverted Shoulder Fillets with Gradient-Fading Curved Border */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs [role='tab'].vt[aria-selected='true']::before,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs [role='tab'].vt[aria-selected='true']::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs [role='tab'].vt[aria-selected='true']::before {
+  left: -12px;
+  -webkit-mask-image: radial-gradient(circle at 0 0, transparent 10.2px, black 10.6px);
+  mask-image: radial-gradient(circle at 0 0, transparent 10.2px, black 10.6px);
+  background-image:
+    radial-gradient(circle at 0 0, transparent 11.7px, var(--stn-tab-sheet-merge) 12.1px),
+    var(--stn-tab-fillet-border-grad);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs [role='tab'].vt[aria-selected='true']::after {
+  right: -12px;
+  -webkit-mask-image: radial-gradient(circle at 100% 0, transparent 10.2px, black 10.6px);
+  mask-image: radial-gradient(circle at 100% 0, transparent 10.2px, black 10.6px);
+  background-image:
+    radial-gradient(circle at 100% 0, transparent 11.7px, var(--stn-tab-sheet-merge) 12.1px),
+    var(--stn-tab-fillet-border-grad);
+}
+
+/* Dashboard Grid Icon placed on .vl::before so tab ::before/::after stay free for fillets */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs .vt .vl {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--stn-space-8);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs .vt[data-v='dash'] .vl::before {
+  content: '';
+  width: 15px;
+  height: 15px;
+  flex: none;
+  background: var(--stn-primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='8' height='8' rx='2' fill='black'/%3E%3Crect x='13' y='3' width='8' height='8' rx='2' fill='black'/%3E%3Crect x='3' y='13' width='8' height='8' rx='2' fill='black'/%3E%3Crect x='13' y='13' width='8' height='8' rx='2' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='8' height='8' rx='2' fill='black'/%3E%3Crect x='13' y='3' width='8' height='8' rx='2' fill='black'/%3E%3Crect x='3' y='13' width='8' height='8' rx='2' fill='black'/%3E%3Crect x='13' y='13' width='8' height='8' rx='2' fill='black'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs .vt .x {
+  width: var(--stn-size-18);
+  height: var(--stn-size-18);
+  border-radius: var(--stn-radius-circle);
+  color: var(--stn-icon-fg-muted);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs .vt[aria-selected='true'] .x {
+  color: var(--stn-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs .vt .x:hover {
+  background: var(--stn-severity-critical-bg);
+  color: var(--stn-critical);
+}
+
+/* Main Glass Workspace Sheet (top seamlessly matches --stn-tab-sheet-merge) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #view.view {
+  position: relative;
+  z-index: 1;
+  padding: var(--stn-space-20) var(--stn-space-24);
+  max-height: none;
+  overflow: visible;
+  background: linear-gradient(180deg, var(--stn-tab-sheet-merge) 0%, var(--stn-glass-sheet-bg) 56px, var(--stn-glass-sheet-bg) 100%);
+  backdrop-filter: blur(var(--stn-blur-glass));
+  border: 1.5px solid var(--stn-glass-border);
+  border-radius: var(--stn-radius-16);
+  box-shadow: var(--stn-shadow-2);
+}
+
+/* --------------------------------------------------------------------------
+   6. Buttons — 8px Height Scale (Section 4.2)
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--stn-space-6);
+  height: var(--stn-size-32);
+  min-width: 60px;
+  padding: 0 var(--stn-space-14);
+  border-radius: var(--stn-radius-8) !important;
+  border: var(--stn-size-1) solid var(--stn-border-subtle);
+  background: var(--stn-btn-ghost-bg);
+  color: var(--stn-btn-ghost-fg);
+  font-family: var(--stn-font-body);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-semibold);
+  line-height: var(--stn-line-height-tight);
+  box-shadow: var(--stn-shadow-1);
+  transition: background var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    border-color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .btn:hover {
+  background: var(--stn-btn-ghost-bg-hover);
+  border-color: var(--stn-border-strong);
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .btn.primary {
+  border: none;
+  border-radius: var(--stn-radius-circle) !important;
+  background: var(--stn-btn-primary-bg);
+  color: var(--stn-on-color);
+  box-shadow: var(--stn-dock-active-glow);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .btn.primary:hover {
+  background: var(--stn-btn-primary-bg-hover);
+  color: var(--stn-on-color);
+}
+
+/* --------------------------------------------------------------------------
+   7. Dashboard KPI Glass Cards & Pill Legend Chips
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dash {
+  padding: 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dashh {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--stn-space-8) var(--stn-space-12);
+  margin: 0 0 var(--stn-space-16);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dashh b {
+  font-size: var(--stn-text-title-lg-size);
+  font-weight: var(--stn-font-weight-extrabold);
+  color: var(--stn-text-primary);
+  letter-spacing: -0.02em;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dashh .note,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .note {
+  font-size: var(--stn-text-caption-md-size);
+  color: var(--stn-text-tertiary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) [data-dash='refresh']::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-2.64-6.36'/%3E%3Cpolyline points='21 3 21 9 15 9'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 12a9 9 0 1 1-2.64-6.36'/%3E%3Cpolyline points='21 3 21 9 15 9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dashg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stn-space-10);
+  border: none;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.05fr) 112px 3.2fr;
+  align-items: center;
+  gap: var(--stn-space-4) var(--stn-space-24);
+  padding: var(--stn-space-14) var(--stn-space-20);
+  background: var(--stn-glass-card-bg);
+  border: var(--stn-size-1) solid var(--stn-glass-border) !important;
+  border-radius: var(--stn-radius-12) !important;
+  box-shadow: var(--stn-shadow-1);
+  transition: background var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    transform var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    box-shadow var(--stn-motion-duration-fast) var(--stn-motion-ease-standard);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dashg .dcard:first-child {
+  border-top: var(--stn-size-1) solid var(--stn-glass-border) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:hover {
+  background: var(--stn-glass-card-hover-bg);
+  transform: translateY(-1px);
+  box-shadow: var(--stn-shadow-2);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dct {
+  font-size: var(--stn-text-title-sm-size);
+  font-weight: var(--stn-font-weight-bold);
+  color: var(--stn-text-primary);
+  line-height: var(--stn-line-height-snug);
+  border-bottom: 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dct:hover {
+  color: var(--stn-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcs {
+  font-size: var(--stn-text-caption-md-size);
+  color: var(--stn-text-tertiary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skn {
+  justify-content: flex-end;
+  gap: var(--stn-space-4);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skn b {
+  font-family: var(--stn-font-number);
+  font-size: var(--stn-text-heading-lg-size);
+  font-weight: var(--stn-font-weight-extrabold);
+  color: var(--stn-text-primary);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skn i {
+  font-family: var(--stn-font-number);
+  font-size: var(--stn-text-title-md-size);
+  font-weight: var(--stn-font-weight-medium);
+  color: var(--stn-text-tertiary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skbar {
+  height: var(--stn-space-12);
+  gap: var(--stn-space-2);
+  border-radius: var(--stn-radius-circle);
+  overflow: hidden;
+  background: var(--stn-chip-bg);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skbar>div {
+  border-radius: var(--stn-radius-2);
+}
+
+/* Type 2 Signature Pill Legend Chips */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skl {
+  margin-top: var(--stn-space-8);
+  gap: var(--stn-space-6) var(--stn-space-8);
+  font-size: var(--stn-text-caption-sm-size);
+  color: var(--stn-text-secondary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skl>span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--stn-space-6);
+  padding: 3px var(--stn-space-10);
+  border-radius: var(--stn-radius-circle);
+  background: var(--stn-chip-bg);
+  border: var(--stn-size-1) solid var(--stn-chip-border);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skl i {
+  width: var(--stn-space-8);
+  height: var(--stn-space-8);
+  border-radius: var(--stn-radius-circle);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skl b {
+  color: var(--stn-text-primary);
+  font-weight: var(--stn-font-weight-bold);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skl em {
+  color: var(--stn-text-tertiary);
+}
+
+/* Semantic Bar & Legend Color Mapping */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skbar>div:nth-child(1),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skl>span:nth-child(1) i {
+  background: var(--stn-critical) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skbar>div:nth-child(2),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skl>span:nth-child(2) i {
+  background: var(--stn-major) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skbar>div:nth-child(3),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skl>span:nth-child(3) i {
+  background: var(--stn-minor) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skbar>div:nth-child(4),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skl>span:nth-child(4) i {
+  background: var(--stn-warning) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skbar>div:nth-child(1),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skl>span:nth-child(1) i {
+  background: var(--stn-chart-series-1) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skbar>div:nth-child(2),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skl>span:nth-child(2) i {
+  background: var(--stn-chart-series-2) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skbar>div:nth-child(3),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skl>span:nth-child(3) i {
+  background: var(--stn-chart-series-3) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skbar>div:nth-child(4),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skl>span:nth-child(4) i {
+  background: var(--stn-chart-series-4) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skbar>div:nth-child(5),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skl>span:nth-child(5) i {
+  background: var(--stn-chart-series-5) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skbar>div:nth-child(6),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skl>span:nth-child(6) i {
+  background: var(--stn-chart-series-6) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skbar>div:nth-child(7),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skl>span:nth-child(7) i {
+  background: var(--stn-chart-series-7) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Services View — Glass Filter Bar, KPI Tabs & STN Data Table
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn {
+  min-height: auto;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndsv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--stn-space-10) var(--stn-space-16);
+  background: var(--stn-glass-card-bg);
+  border: var(--stn-size-1) solid var(--stn-glass-border);
+  border-radius: var(--stn-radius-12);
+  padding: var(--stn-space-12) var(--stn-space-16);
+  box-shadow: var(--stn-shadow-1);
+  margin-bottom: var(--stn-space-12);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndsv b {
+  font-size: var(--stn-text-body-md-size);
+  font-weight: var(--stn-font-weight-bold);
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndrad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--stn-space-8) var(--stn-space-16);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndrad label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--stn-space-6);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-medium);
+  color: var(--stn-text-secondary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) input[type='checkbox'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) input[type='radio'] {
+  accent-color: var(--stn-primary);
+  cursor: pointer;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndtabs {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--stn-glass-card-bg);
+  border: var(--stn-size-1) solid var(--stn-glass-border);
+  border-radius: var(--stn-radius-12);
+  box-shadow: var(--stn-shadow-1);
+  margin-bottom: var(--stn-space-12);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndtabs::-webkit-scrollbar {
+  display: none;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndtabs button {
+  flex: 1 0 112px;
+  padding: var(--stn-space-10) var(--stn-space-16);
+  border-right: var(--stn-size-1) solid var(--stn-divider-border);
+  border-bottom: var(--stn-size-2) solid transparent;
+  background: transparent;
+  color: var(--stn-text-tertiary);
+  font-size: var(--stn-text-caption-sm-size);
+  font-weight: var(--stn-font-weight-semibold);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndtabs button:last-child {
+  border-right: 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndtabs button small {
+  font-family: var(--stn-font-number);
+  font-size: var(--stn-text-title-lg-size);
+  font-weight: var(--stn-font-weight-extrabold);
+  color: var(--stn-text-primary);
+  margin-top: var(--stn-space-2);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndtabs button[aria-selected='true'] {
+  background: var(--stn-mega-item-active-bg);
+  color: var(--stn-primary);
+  border-bottom-color: var(--stn-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cntb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--stn-space-8);
+  padding: var(--stn-space-6) 0 var(--stn-space-10);
+  border-bottom: 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--stn-size-32);
+  height: var(--stn-size-32);
+  padding: 0;
+  border-radius: var(--stn-radius-8) !important;
+  border: var(--stn-size-1) solid var(--stn-border-subtle);
+  background: var(--stn-btn-ghost-bg);
+  color: var(--stn-icon-fg);
+  box-shadow: var(--stn-shadow-1);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnbtn:hover,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnbtn.on {
+  border-color: var(--stn-primary);
+  color: var(--stn-primary);
+  background: var(--stn-btn-ghost-bg-hover);
+}
+
+/* STN Core Signature Data Table */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cntw {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--stn-glass-card-bg);
+  border: var(--stn-size-1) solid var(--stn-glass-border);
+  border-radius: var(--stn-radius-12);
+  padding: var(--stn-space-8);
+  box-shadow: var(--stn-shadow-1);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  background: transparent;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt thead tr:first-child th {
+  height: var(--stn-size-36);
+  padding: var(--stn-space-4) var(--stn-space-10);
+  background: var(--stn-table-th-bg);
+  color: var(--stn-table-th-fg);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-semibold);
+  border: none;
+  position: relative;
+  white-space: nowrap;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt thead tr:first-child th:first-child {
+  border-top-left-radius: var(--stn-radius-8);
+  border-bottom-left-radius: var(--stn-radius-8);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt thead tr:first-child th:last-child {
+  border-top-right-radius: var(--stn-radius-8);
+  border-bottom-right-radius: var(--stn-radius-8);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt thead tr:first-child th:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: var(--stn-space-8);
+  bottom: var(--stn-space-8);
+  right: 0;
+  border-right: var(--stn-size-1) solid var(--stn-table-th-border);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt .cnfr th {
+  background: transparent;
+  padding: var(--stn-space-6) var(--stn-space-4);
+  border-bottom: var(--stn-size-1) solid var(--stn-table-border);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt .cnfr input {
+  width: 100%;
+  height: var(--stn-size-32);
+  padding: 0 var(--stn-space-10);
+  border-radius: var(--stn-radius-6) !important;
+  border: var(--stn-size-1) solid var(--stn-input-border);
+  background: var(--stn-input-bg);
+  color: var(--stn-input-fg);
+  font-size: var(--stn-text-body-sm-size);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt tbody td {
+  height: var(--stn-size-38);
+  padding: var(--stn-space-4) var(--stn-space-10);
+  background: transparent;
+  border-bottom: var(--stn-size-1) solid var(--stn-table-border);
+  color: var(--stn-table-td-fg);
+  font-size: var(--stn-text-body-sm-size);
+  white-space: nowrap;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt tbody tr:hover td {
+  background: var(--stn-table-row-hover);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt tbody tr.on td {
+  background-color: transparent;
+  background-image: linear-gradient(180deg,
+      color-mix(in srgb, var(--stn-table-row-selected) 0%, transparent) 20%,
+      color-mix(in srgb, var(--stn-table-row-selected) 15%, transparent) 100%);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt tbody tr.on td:first-child {
+  box-shadow: inset 3px 0 0 var(--stn-table-row-selected);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnico.down {
+  background: var(--stn-critical);
+  color: var(--stn-on-color);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnft {
+  background: transparent;
+  border-top: none;
+  color: var(--stn-text-tertiary);
+  font-size: var(--stn-text-caption-md-size);
+  padding: var(--stn-space-10) var(--stn-space-4) 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnmenu,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnsub {
+  padding: var(--stn-space-6);
+  border-radius: var(--stn-radius-12) !important;
+  background: var(--stn-dropdown-menu-bg);
+  backdrop-filter: blur(var(--stn-blur-glass));
+  border: var(--stn-size-1) solid var(--stn-dropdown-menu-border);
+  box-shadow: var(--stn-dropdown-menu-shadow);
+  color: var(--stn-text-primary);
+  z-index: var(--stn-elevation-z-popover);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnmi {
+  padding: var(--stn-space-8) var(--stn-space-12);
+  border-radius: var(--stn-radius-8);
+  font-size: var(--stn-text-body-sm-size);
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnmi:hover {
+  background: var(--stn-dropdown-menu-hover-bg);
+  color: var(--stn-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnmi.danger {
+  color: var(--stn-critical);
+}
+
+/* --------------------------------------------------------------------------
+   9. Routing Display Frosted Glass Modal & End-To-End SVG
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal.modal {
+  background: var(--stn-dim-bg);
+  backdrop-filter: blur(var(--stn-dim-blur));
+  z-index: var(--stn-elevation-z-2);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal .box {
+  background: var(--stn-pop-surface);
+  backdrop-filter: blur(var(--stn-blur-mega));
+  border: var(--stn-size-1) solid var(--stn-pop-border);
+  border-radius: var(--stn-radius-20) !important;
+  box-shadow: var(--stn-pop-shadow);
+  padding: 0;
+  overflow: hidden;
+  max-width: min(1500px, calc(100vw - 40px));
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal .mhead {
+  position: static;
+  margin: 0;
+  min-height: var(--stn-size-56);
+  padding: var(--stn-space-12) var(--stn-space-20);
+  background: transparent;
+  border-bottom: var(--stn-size-1) solid var(--stn-pop-divider);
+  align-items: center;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal .mhead h4 {
+  margin: 0;
+  font-size: var(--stn-text-title-md-size);
+  font-weight: var(--stn-font-weight-bold);
+  color: var(--stn-pop-title);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal .mx {
+  width: var(--stn-size-32);
+  height: var(--stn-size-32);
+  margin: 0;
+  border-radius: var(--stn-radius-circle);
+  color: var(--stn-icon-fg-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal .mx:hover {
+  background: var(--stn-btn-ghost-bg-hover);
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mBody {
+  padding: var(--stn-space-20);
+  max-height: calc(90vh - 124px);
+  overflow: auto;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mBtns {
+  margin-top: 0 !important;
+  padding: var(--stn-space-12) var(--stn-space-20);
+  border-top: var(--stn-size-1) solid var(--stn-pop-divider);
+  gap: var(--stn-space-8);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdTb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--stn-space-6);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .pill {
+  display: inline-flex;
+  align-items: center;
+  height: var(--stn-size-24);
+  padding: var(--stn-space-4) var(--stn-space-10);
+  border-radius: var(--stn-radius-circle);
+  font-size: var(--stn-text-caption-sm-size);
+  font-weight: var(--stn-font-weight-bold);
+  line-height: var(--stn-line-height-tight);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .pill.ok {
+  background: color-mix(in srgb, var(--stn-grade-normal) 14%, transparent);
+  border: var(--stn-size-1) solid var(--stn-grade-normal);
+  color: var(--stn-severity-fg);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .pill.warn {
+  background: var(--stn-severity-major-bg);
+  border: var(--stn-size-1) solid var(--stn-severity-major-border);
+  color: var(--stn-severity-fg);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .pill.crit {
+  background: var(--stn-severity-critical-bg);
+  border: var(--stn-size-1) solid var(--stn-severity-critical-border);
+  color: var(--stn-severity-fg);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) [data-rd='ref'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) [data-rd='in'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) [data-rd='out'] {
+  width: var(--stn-size-32);
+  min-width: var(--stn-size-32);
+  height: var(--stn-size-32);
+  padding: 0;
+  border-radius: var(--stn-radius-8) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) [data-rd='fit'] {
+  height: var(--stn-size-32);
+  min-width: 56px;
+  padding: 0 var(--stn-space-12);
+  border-radius: var(--stn-radius-8) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) [data-rd='pmv'] {
+  height: var(--stn-size-32);
+  padding: 0 var(--stn-space-14);
+  border-radius: var(--stn-radius-circle) !important;
+  border: var(--stn-size-1) solid var(--stn-btn-outlined-border);
+  background: var(--stn-btn-outlined-bg);
+  color: var(--stn-btn-outlined-fg);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv {
+  border: var(--stn-size-1) solid var(--stn-border-subtle) !important;
+  background: var(--stn-routing-canvas-bg) !important;
+  border-radius: var(--stn-radius-12);
+  padding: var(--stn-space-8) 0;
+  cursor: grab;
+  touch-action: pan-x pan-y;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv.is-panning {
+  cursor: grabbing;
+  user-select: none;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg {
+  margin: 0 auto;
+  background: var(--stn-routing-canvas-bg) !important;
+  font-family: var(--stn-font-body) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg>rect[stroke-width='1.2'] {
+  fill: var(--stn-routing-node-bg);
+  stroke: var(--stn-routing-node-border);
+  rx: 8px;
+  ry: 8px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg>text[font-size='12'] {
+  fill: var(--stn-text-primary);
+  font-weight: var(--stn-font-weight-bold);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg g[data-rdn] rect {
+  fill: var(--stn-routing-card-bg);
+  stroke: var(--stn-routing-card-border);
+  rx: 5px;
+  ry: 5px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg g[data-rdn][data-rdk^='25/'] rect {
+  fill: var(--stn-routing-card-passive-bg);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg g[data-rdn] text {
+  fill: var(--stn-text-secondary);
+  font-weight: var(--stn-font-weight-medium);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg circle {
+  fill: var(--stn-routing-port-bg);
+  stroke: var(--stn-routing-port-border);
+  stroke-width: 1.5;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg>text[font-size='8'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg>text[font-size='15'] {
+  fill: var(--stn-text-secondary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg>rect[height='11'] {
+  fill: var(--stn-routing-canvas-bg);
+  rx: 3px;
+  ry: 3px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg>text[font-size='9'] {
+  fill: var(--stn-text-primary);
+  font-weight: var(--stn-font-weight-semibold);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg>text[font-size='8.5'] {
+  fill: var(--stn-routing-meta-fg);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg marker#rdA path {
+  fill: var(--stn-routing-fiber-stroke);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg marker#rdB path {
+  fill: var(--stn-text-secondary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg marker#rdAW path {
+  fill: var(--stn-routing-working-stroke);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg marker#rdAP path {
+  fill: var(--stn-routing-protection-stroke);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg path[stroke-dasharray='3 3'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg path[stroke-dasharray='4 3'] {
+  stroke: var(--stn-routing-fiber-stroke);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg path[data-leg='W'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg path[marker-end='url(#rdAW)'] {
+  stroke: var(--stn-routing-working-stroke);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg path[data-leg='P'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg path[marker-end='url(#rdAP)'] {
+  stroke: var(--stn-routing-protection-stroke);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdSt {
+  background: var(--stn-dock-active-bg) !important;
+  color: var(--stn-on-color) !important;
+  border-radius: var(--stn-radius-10);
+  padding: var(--stn-space-8) var(--stn-space-14) !important;
+  margin-top: var(--stn-space-10) !important;
+  font-size: var(--stn-text-body-sm-size) !important;
+  font-weight: var(--stn-font-weight-semibold);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mBody p.note {
+  margin-top: var(--stn-space-10) !important;
+  color: var(--stn-text-tertiary);
+  font-size: var(--stn-text-caption-md-size);
+}
+
+/* Toast & Tooltip */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #toast.toast {
+  bottom: 78px;
+  min-width: 280px;
+  padding: var(--stn-space-10) var(--stn-space-16);
+  border-radius: var(--stn-radius-12);
+  background: var(--stn-toast-bg);
+  color: var(--stn-toast-color);
+  border: var(--stn-size-1) solid var(--stn-toast-border);
+  box-shadow: var(--stn-shadow-3);
+  font-size: var(--stn-text-body-sm-size);
+  z-index: var(--stn-elevation-z-toast);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #tipbox {
+  background: var(--stn-tooltip-bg-neutral) !important;
+  color: var(--stn-tooltip-fg-neutral) !important;
+  border-radius: var(--stn-radius-8) !important;
+  padding: var(--stn-space-8) var(--stn-space-12) !important;
+  font-family: var(--stn-font-body) !important;
+  font-size: var(--stn-text-caption-md-size) !important;
+  box-shadow: var(--stn-shadow-3) !important;
+  z-index: var(--stn-elevation-z-popover) !important;
+}
+
+/* ==========================================================================
+   10. RESPONSIVE WEB RULES (Tablet <= 1199px & Mobile <= 767px)
+   ========================================================================== */
+
+/* Tablet (768px ~ 1199px) */
+@media (max-width: 1199px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top .nav {
+    padding: 0 var(--stn-space-16);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) main.grid {
+    padding: var(--stn-space-12) var(--stn-space-16) 88px;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #view.view {
+    padding: var(--stn-space-16);
+  }
+
+  /* 2-row KPI Card Grid on Tablet: Top = Title + KPI, Bottom = Full-width Bar + Chips */
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--stn-space-4) var(--stn-space-16);
+    padding: var(--stn-space-14) var(--stn-space-16);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dct {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcs {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skn {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    justify-content: flex-end;
+    align-self: center;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skb {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: var(--stn-space-8);
+  }
+
+  /* 2-Column Frosted Mega-Menu on Tablet */
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mpane {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--stn-space-16);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mpane section {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal .box {
+    max-width: calc(100vw - 24px);
+  }
+}
+
+/* Mobile (<= 767px) */
+@media (max-width: 767px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top .nav {
+    height: auto;
+    min-height: var(--stn-size-44);
+    padding: var(--stn-space-8) var(--stn-space-12);
+    flex-wrap: wrap;
+    gap: var(--stn-space-8);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top h1 {
+    font-size: var(--stn-text-title-md-size);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top .navr {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .toplive {
+    width: 100%;
+    justify-content: space-between;
+    gap: var(--stn-space-6);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .usrchip,
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .toplive .btn.topalm {
+    height: var(--stn-size-32);
+    padding: 0 var(--stn-space-10);
+    gap: var(--stn-space-6);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) main.grid {
+    padding: var(--stn-space-10) var(--stn-space-10) 84px;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #vtabs.tabs {
+    position: relative;
+    z-index: 3;
+    padding: var(--stn-space-8) var(--stn-space-12) 2px var(--stn-space-16);
+    margin-bottom: -2px;
+    gap: var(--stn-space-6);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs [role='tab'].vt {
+    min-width: 96px;
+    padding: 0 var(--stn-space-10) 0 var(--stn-space-12);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #view.view {
+    padding: var(--stn-space-12);
+    border-radius: var(--stn-radius-12);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dashh {
+    gap: var(--stn-space-6);
+    margin-bottom: var(--stn-space-12);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dashh>span[style*='flex:1'] {
+    display: none;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard {
+    padding: var(--stn-space-12);
+    gap: var(--stn-space-4) var(--stn-space-10);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skn b {
+    font-size: var(--stn-text-heading-md-size);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skl>span {
+    padding: 2px var(--stn-space-8);
+  }
+
+  /* Mobile Full-Width Safe Bottom Dock */
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar {
+    bottom: var(--stn-space-10);
+    width: calc(100vw - 20px);
+    max-width: 420px;
+    padding: var(--stn-space-4);
+    gap: var(--stn-space-4);
+    justify-content: space-between;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar button {
+    flex: 1 1 0;
+    height: var(--stn-size-40);
+    min-height: var(--stn-size-40);
+    padding: 0 var(--stn-space-8);
+    gap: var(--stn-space-4);
+    font-size: var(--stn-text-caption-md-size);
+  }
+
+  /* Mobile Bottom Sheet Mega-Menu (1 Column) */
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega.mega {
+    bottom: 66px !important;
+    width: calc(100vw - 16px);
+    border-radius: var(--stn-radius-16) !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mega .mpane {
+    grid-template-columns: 1fr;
+    gap: var(--stn-space-14);
+    padding: var(--stn-space-14);
+    max-height: 68vh;
+  }
+
+  /* Mobile Routing Display Full Sheet */
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal.modal {
+    padding: var(--stn-space-8);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal .box {
+    max-width: calc(100vw - 16px);
+    max-height: 92vh;
+    border-radius: var(--stn-radius-16) !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal .mhead {
+    padding: var(--stn-space-10) var(--stn-space-14);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal .mhead h4 {
+    font-size: var(--stn-text-body-md-size);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mBody {
+    padding: var(--stn-space-12);
+    max-height: calc(92vh - 116px);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mBtns {
+    padding: var(--stn-space-10) var(--stn-space-14);
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdSt {
+    white-space: normal !important;
+    line-height: var(--stn-line-height-reading-3);
+  }
+}

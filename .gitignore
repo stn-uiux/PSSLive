@@ -1,0 +1,15 @@
+# Local anonymous voting storage & temp files
+votes.json
+votes.json.tmp
+
+# Environment & deployment metadata
+.env
+.env.local
+.env.*.local
+.vercel
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+node_modules/

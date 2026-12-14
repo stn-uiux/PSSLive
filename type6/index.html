@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko" data-skin="console" data-theme="light" data-tone="slate" style="--hdrH: 80px;">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSS Live — Executive Hero &amp; Spectrum NOC (Type 6)</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="">
+  <link
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    rel="stylesheet">
+  <!-- STN Design System Type 2 standalone tokens -->
+  <link rel="stylesheet" href="css/stn-tokens.css">
+  <!-- Original PSS Live stylesheets (preserved verbatim, separated by layer) -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/services.css">
+  <link rel="stylesheet" href="css/skin.css">
+  <!-- STN Design System Type 2 Glassmorphic Dock & Responsive theme layer -->
+  <link rel="stylesheet" href="css/stn-theme.css">
+  <!-- Type 6 Top Pill Nav + Executive Deep-Navy Hero + Wavelength Spectrum Overlay -->
+  <link rel="stylesheet" href="css/type6.css">
+</head>
+
+<body class="live t6-shell" data-initial-view="dashboard" data-variant="type6">
+  <div class="app">
+    <header class="top">
+      <div class="nav">
+        <div class="brand" style="padding-left:12px">
+          <h1>PSS Live</h1><span class="sub" data-base=""></span>
+        </div>
+        <div class="navr">
+          <span id="verTag" title="PSS-Live 버전 (화면 20261204v37)"
+            style="color: rgba(255, 255, 255, 0.8); font-size: 12px; font-weight: 600; white-space: nowrap; margin-right: 6px; align-self: center;">v0.88</span>
+          <span id="topLive" class="toplive">
+            <button type="button" id="usrChip" class="usrchip" title="계정 정보 · 로그아웃" aria-haspopup="dialog"><stn-icon name="lucide:user" size="15"></stn-icon>
+              <b>admin</b> <stn-icon name="lucide:chevron-down" size="13"></stn-icon></button>
+            <label class="toplv hot" title="적용 단계 — 장비로 보낼 수 있는 명령 범위" style="display: none;">적용 단계 <select
+                id="topLevel">
+                <option value="0">0 · 조회 전용</option>
+                <option value="1">1 · 선로·파워</option>
+                <option value="2">2 · 서비스</option>
+                <option value="3">3 · 장비 구성</option>
+              </select></label>
+            <label class="toplv" title="자동 진행" style="display: none;"><input type="checkbox" id="topAuto" checked=""> 자동
+              진행</label>
+            <button class="btn topalm almflash" id="bLive" type="button"
+              title="등급별 현재 경보 수 — 누르면 Fault Management&#10;마지막 갱신 오후 12:03:31 · 15초마다 alm 조회 + SNMP Trap 즉시 반영"
+              data-sig="19,7,3,42">Alarms<span class="ac cr" title="Critical 19개">19</span><span class="ac mj"
+                title="Major 7개">7</span><span class="ac mn" title="Minor 3개">3</span><span class="ac wr"
+                title="Warning 42개">42</span></button>
+          </span>
+          <button class="navbtn txt" id="bProj" type="button" hidden="" title="고객사 정보 · 장비 버전">R25.12</button>
+          <button class="navbtn txt" id="bNews" type="button" title="현재 버전 20261204v37" hidden="">What's NEW</button>
+        </div>
+      </div>
+      <div class="crumb">
+        <div class="bcw">
+          <div class="bc" id="bc">Operate | Network Status</div>
+          <div class="pt" id="pt">Dashboard</div>
+        </div>
+        <nav class="mbar" id="mbar" aria-label="메뉴">
+          <button type="button" data-mb="design" aria-expanded="false" aria-controls="mega"
+            style="display: none;">DESIGN <span class="cv">▾</span></button>
+          <button type="button" data-mb="deploy" aria-expanded="false" aria-controls="mega">DEPLOY <span
+              class="cv">▾</span></button>
+          <button type="button" data-mb="operate" aria-expanded="false" aria-controls="mega" class="cur">OPERATE <span
+              class="cv">▾</span></button>
+          <button type="button" data-mb="admin" aria-expanded="false" aria-controls="mega">ADMINISTER <span
+              class="cv">▾</span></button>
+          <span class="dock-sep" aria-hidden="true"></span>
+          <button type="button" id="bOverview" class="dock-overview" aria-pressed="false"
+            title="열린 카드 전체보기 (Win+Tab 스타일)">전체보기 <span class="dock-cnt" id="dockCnt">4</span></button>
+        </nav>
+        <div class="crumbr">
+          <button type="button" id="bVirt" class="ico virtb" hidden="" aria-pressed="false" title="가상 모드 OFF (실장비)"><i
+              class="vsw"></i><span>가상 OFF</span></button>
+        </div>
+      </div>
+      <div class="mega" id="mega" hidden="" style="top: 79px; left: 319.547px;">
+        <div class="mtabs" role="tablist">
+          <button type="button" role="tab" data-mt="design" aria-selected="false">DESIGN</button>
+          <button type="button" role="tab" data-mt="deploy" aria-selected="false">DEPLOY</button>
+          <button type="button" role="tab" data-mt="operate" aria-selected="true">OPERATE</button>
+          <button type="button" role="tab" data-mt="admin" aria-selected="false">ADMINISTER</button>
+        </div>
+        <div class="mpane" data-mp="deploy" hidden="">
+          <section>
+            <div class="mgrid one">
+              <button class="mi" type="button" data-goto="npc" data-new="npc">New Physical Connection <small>OTS 선로 ·
+                  OPS 포트 연결 · Interworking</small></button>
+              <button class="mi" type="button" data-goto="ninf" data-new="ninf">New Infrastructure <small>OCh Trail ·
+                  트랜스폰더 Line ↔ Mux/Demux ↔ 선로</small></button>
+              <button class="mi" type="button" data-goto="nsvc" data-new="nsvc">New Service <small>Client 서비스
+                  (Infrastructure 위 Client 포트 연결)</small></button>
+              <button class="mi" type="button" data-goto="nl2" data-new="nl2">New L2 Service <small>VPLS · 11OPE8 ·
+                  11QCE12X</small></button>
+            </div>
+          </section>
+        </div>
+        <div class="mpane" data-mp="operate">
+          <section>
+            <h5>Network Status</h5>
+            <div class="mgrid">
+              <button class="mi" type="button" data-goto="dash">Dashboard <small>경보·연결·하드웨어 현황</small></button>
+              <button class="mi" type="button" data-goto="net">Map <small>노드·선로 지도</small></button>
+              <button class="mi" type="button" data-goto="subn">Subnetworks <small>구름으로 묶기 · 장비 넣기/빼기</small></button>
+              <button class="mi liveonly" type="button" data-goto="fm">Fault Management <small>실시간 경보 · alm + SNMP
+                  Trap</small></button>
+            </div>
+          </section>
+          <section>
+            <h5>Connections</h5>
+            <div class="mgrid">
+              <button class="mi" type="button" data-goto="pcon">Physical Connections <small>노드 간 선로</small></button>
+              <button class="mi" type="button" data-goto="icon">Infrastructure Connections <small>OCh Trail · 개통
+                  점검</small></button>
+              <button class="mi" type="button" data-goto="scon">Services <small>Client 서비스</small></button>
+              <button class="mi" type="button" data-goto="esm">Ethernet Service Manager <small>L2 ·
+                  VPLS</small></button>
+            </div>
+          </section>
+          <section>
+            <h5>Network Equipment</h5>
+            <div class="mgrid">
+              <button class="mi liveonly" type="button" data-goto="nodes">Nodes <small>장비 등록 · SNMP 감시</small></button>
+              <button class="mi" type="button" data-goto="eq">Equipment Manager <small>셸프·카드·모듈</small></button>
+              <button class="mi" type="button" data-goto="hwinv">Hardware Inventory <small>노드별 셸프·카드·광모듈
+                  목록</small></button>
+            </div>
+          </section>
+          <section>
+            <h5>Tools</h5>
+            <div class="mgrid">
+              <button class="mi" type="button" data-goto="cpb">Commission and Power Balance <small>EPT·Commissioning 파일로
+                  장비 등록·Topology·파워 내리기</small></button>
+              <button class="mi liveonly" type="button" data-goto="trend">Optical Power Trend <small>포트 광 파워 주기 수집 · 추이
+                  그래프</small></button>
+              <button class="mi liveonly" type="button" data-goto="audit">Design Audit <small>설계 ↔ 장비 비교 (카드 · 노드 내
+                  Fiber · XC, 조회만)</small></button>
+              <button class="mi" type="button" data-goto="cap">Wavelength &amp; Capacity <small>선로별 사용 채널 · Mux · 트랜스폰더
+                  포트 사용</small></button>
+              <button class="mi" type="button" data-goto="report">점검 보고서 <small>기간별 알람 · 노드 · 광 파워 · 서비스 · 용량 한
+                  문서로</small></button>
+            </div>
+          </section>
+        </div>
+        <div class="mpane" data-mp="admin" hidden="">
+          <section>
+            <h5>Configuration</h5>
+            <div class="mgrid">
+              <button class="mi liveonly" type="button" data-goto="ntp">NTP 설정 <small>장비에 NTP 서버 IP 설정</small></button>
+              <button class="mi liveonly" type="button" data-goto="trap">SNMP Trap 설정 <small>장비에 Trap 받을 서버 IP
+                  설정</small></button>
+              <button class="mi liveonly" type="button" data-goto="netz">Set NE(s) Time Zone <small>장비 시각을 KST 등으로 보정해
+                  표시 (장비로 보내지 않음)</small></button>
+            </div>
+          </section>
+          <section>
+            <h5>System and Security</h5>
+            <div class="mgrid">
+              <button class="mi liveonly" type="button" data-goto="sysadm">System Administration <small>서버 상태 · System
+                  Control (Administrator)</small></button>
+              <button class="mi liveonly" type="button" data-goto="nbi">NMS 연동 (REST API) <small>조회 전용 API · Webhook
+                  (Administrator)</small></button>
+              <button class="mi liveonly" type="button" data-goto="users">User Management <small>사용자·Profile·비밀번호
+                  (Administrator)</small></button>
+              <button class="mi liveonly" type="button" data-goto="sess">Session Management <small>접속 중인 세션 보기 · 끊기
+                  (Administrator)</small></button>
+              <button class="mi liveonly" type="button" data-goto="logs">Log History <small>계정별 로그인·명령·변경
+                  기록</small></button>
+              <button class="mi liveonly" type="button" data-goto="nebk">NE 백업 · 리스토어 <small>장비 Database 백업·복원 (SFTP,
+                  Administrator)</small></button>
+              <button class="mi liveonly" type="button" data-goto="lic">License <small>Server ID · 라이선스 설치 · 포인트
+                  사용량</small></button>
+              <button class="mi" type="button" data-act="db">Database 백업 · 리스토어 <small>설계·화면 설정·Nodes 전체
+                  (.json)</small></button>
+            </div>
+          </section>
+          <section>
+            <h5>Commands</h5>
+            <div class="mgrid">
+              <button class="mi" type="button" data-act="cli">CLI 창 보이기·숨기기 <small>노드별 CLI·TL1 터미널</small></button>
+              <button class="mi" id="bPush" type="button">최종 CLI 확인 <small>노드별 전체 명령</small></button>
+            </div>
+          </section>
+          <section>
+            <h5>Help</h5>
+            <div class="mgrid">
+              <button class="mi" type="button" data-goto="help">PSS Live 사용설명서 <small>화면별 사용법 · 검색</small></button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid nocli">
+      <section class="card" aria-label="작업판">
+        <div class="tabs" role="tablist" id="vtabs"></div>
+        <div class="view" id="view"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Routing Display & general modal container (original DOM structure) -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="box">
+      <div class="mhead">
+        <h4 id="mTitle"></h4>
+        <button type="button" class="mx" id="mX" title="닫기" aria-label="닫기">×</button>
+      </div>
+      <div id="mBody"></div>
+      <div class="row" style="justify-content:flex-end;margin-top:12px" id="mBtns"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <div id="tipbox" role="tooltip"
+    style="position: fixed; z-index: 9999; max-width: 460px; padding: 7px 9px; border-radius: 7px; background: rgb(31, 41, 55); color: rgb(249, 250, 251); font-size: 12px; line-height: 1.45; white-space: pre-line; box-shadow: rgba(0, 0, 0, 0.25) 0px 4px 14px; pointer-events: none; display: none;">
+  </div>
+
+  <!-- Offline Lucide Icon Component Package (100% Air-Gapped / 폐쇄망 대응) -->
+  <script src="components/stn-icons/lucide-registry.js"></script>
+  <script src="components/stn-icons/stn-icon.js"></script>
+  <script src="js/mock-data.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/services.js"></script>
+  <script src="js/routing-display.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

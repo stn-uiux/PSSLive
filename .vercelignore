@@ -1,0 +1,6 @@
+# Prevent leaking local vote data or server helper files in Vercel static bundle
+votes.json
+votes.json.tmp
+server.js
+backup-before-stn
+reference

@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSS Live — UI 리팩토링 시안 비교 &amp; 익명 투표</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="type4/css/stn-tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--stn-font-body);
+      background: var(--stn-gradient-l0-background);
+      color: var(--stn-text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sc-app {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .sc-app.is-locked {
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ---- Top Showcase Bar ---- */
+    .sc-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: var(--stn-elevation-surface-1);
+      background-image: var(--stn-glass-sheen);
+      border-bottom: 1px solid var(--stn-glass-border-outer);
+      box-shadow: var(--stn-shadow-1);
+      isolation: isolate;
+      transform: translateZ(0);
+      flex-wrap: wrap;
+    }
+    .sc-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sc-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--stn-obsidian-800), var(--stn-cyan-400));
+      color: var(--stn-static-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--stn-cyan-400) 28%, transparent);
+    }
+    .sc-brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sc-brand small {
+      display: block;
+      font-size: 11px;
+      color: var(--stn-text-tertiary);
+      font-weight: 600;
+    }
+
+    .sc-modes {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--stn-glass-pill-bg);
+      border: 1px solid var(--stn-glass-border-outer);
+    }
+    .sc-mbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--stn-text-secondary);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .sc-mbtn[aria-pressed='true'] {
+      background: var(--stn-obsidian);
+      color: var(--stn-obsidian-fg);
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--stn-obsidian-800) 24%, transparent);
+    }
+
+    .sc-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sc-pill-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--stn-glass-border-outer);
+      background: var(--stn-glass-pill-bg);
+      color: var(--stn-text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .sc-pill-btn:hover { border-color: var(--stn-secondary); }
+    .sc-pill-btn.is-primary {
+      background: var(--stn-obsidian);
+      color: var(--stn-obsidian-fg);
+      border-color: transparent;
+    }
+    .sc-pill-btn.is-vote {
+      background: linear-gradient(90deg, var(--stn-cyan-500), var(--stn-blue-500));
+      color: var(--stn-static-white);
+      border-color: transparent;
+    }
+    .sc-pill-btn:disabled {
+      opacity: 0.56;
+      cursor: not-allowed;
+    }
+
+    /* ---- Live Anonymous Voting Sidebar (Left Sticky on Desktop) ---- */
+    .sc-gallery-layout {
+      display: grid;
+      grid-template-columns: 288px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 1180px) {
+      .sc-gallery-layout { grid-template-columns: 1fr; }
+    }
+
+    .sc-vote-panel {
+      position: sticky;
+      top: 74px;
+      background: var(--stn-elevation-surface-1);
+      background-image: var(--stn-glass-sheen);
+      border: 1px solid var(--stn-glass-border);
+      border-radius: 16px;
+      box-shadow: var(--stn-glass-rim), var(--stn-shadow-2);
+      isolation: isolate;
+      transform: translateZ(0);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (max-width: 1180px) {
+      .sc-vote-panel { position: static; }
+    }
+    .sc-vp-head {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--stn-divider-border);
+    }
+    .sc-vp-title {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      width: 100%;
+    }
+    .sc-vp-title h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--stn-text-primary);
+    }
+    .sc-vp-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: color-mix(in srgb, var(--stn-grade-normal) 14%, transparent);
+      color: var(--stn-grade-normal);
+      border: 1px solid color-mix(in srgb, var(--stn-grade-normal) 34%, transparent);
+    }
+    .sc-vp-status.is-local {
+      background: color-mix(in srgb, var(--stn-major) 14%, transparent);
+      color: var(--stn-major);
+      border-color: color-mix(in srgb, var(--stn-major) 34%, transparent);
+    }
+    .sc-vp-status i {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+    .sc-vp-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--stn-text-secondary);
+      flex-wrap: wrap;
+    }
+    .sc-vp-meta b { color: var(--stn-text-primary); font-weight: 800; font-size: 14px; }
+    .sc-vp-voted {
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--stn-cyan-400) 18%, transparent);
+      color: var(--stn-accent-blue);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .sc-vp-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    @media (max-width: 1180px) {
+      .sc-vp-bars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .sc-vp-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .sc-vb-item {
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--stn-glass-pill-bg);
+      border: 1px solid var(--stn-glass-border-outer);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .sc-vb-item:hover {
+      border-color: var(--stn-secondary);
+    }
+    .sc-vb-item.is-lead {
+      border-color: var(--stn-cyan-400);
+      background: color-mix(in srgb, var(--stn-cyan-400) 10%, var(--stn-glass-pill-bg));
+    }
+    .sc-vb-item.is-mine {
+      border-color: var(--stn-blue-400);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--stn-cyan-400) 24%, transparent);
+    }
+    .sc-vb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .sc-vb-top b { font-variant-numeric: tabular-nums; color: var(--stn-text-primary); }
+    .sc-vb-top em { font-style: normal; font-size: 10.5px; color: var(--stn-text-tertiary); margin-left: 4px; }
+    .sc-vb-track {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--stn-border-subtle);
+      overflow: hidden;
+    }
+    .sc-vb-track i {
+      display: block;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--stn-blue-400), var(--stn-cyan-400));
+      transition: width 320ms ease;
+    }
+
+    /* ---- Mode 1: Gallery Grid (3×2 Clean Finalist Layout) ---- */
+    .sc-gallery-wrap {
+      padding: 18px 24px 36px;
+      max-width: 1680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .sc-hero-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .sc-hero-note h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sc-hero-note p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--stn-text-secondary);
+    }
+    .sc-screen-toggle {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--stn-glass-pill-bg);
+      border: 1px solid var(--stn-glass-border-outer);
+    }
+    .sc-st-btn {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 0;
+      background: transparent;
+      color: var(--stn-text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sc-st-btn[aria-pressed='true'] {
+      background: var(--stn-obsidian);
+      color: var(--stn-obsidian-fg);
+    }
+
+    .sc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 1120px) { .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .sc-grid { grid-template-columns: 1fr; } }
+
+    .sc-card {
+      background: var(--stn-elevation-surface-1);
+      background-image: var(--stn-glass-sheen);
+      border: 1px solid var(--stn-glass-border);
+      border-radius: 16px;
+      box-shadow: var(--stn-glass-rim), var(--stn-shadow-2);
+      isolation: isolate;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+    .sc-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--stn-secondary);
+      box-shadow: var(--stn-glass-rim), var(--stn-shadow-3);
+    }
+    .sc-card.is-voted-mine {
+      border-color: var(--stn-cyan-400);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--stn-cyan-400) 32%, transparent), var(--stn-shadow-3);
+    }
+
+    .sc-thumb {
+      display: block;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      contain: strict;
+      isolation: isolate;
+      background: var(--stn-obsidian-900);
+      border-bottom: 1px solid var(--stn-divider-border);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .sc-thumb iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1440px;
+      height: 900px;
+      border: 0;
+      transform-origin: top left;
+      pointer-events: none;
+    }
+    .sc-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 58%, color-mix(in srgb, var(--stn-obsidian-950) 58%, transparent) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 12px;
+      opacity: 0;
+      transition: opacity 160ms ease;
+    }
+    .sc-thumb:hover .sc-thumb-overlay { opacity: 1; }
+    .sc-thumb-cta {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--stn-cyan-400);
+      color: var(--stn-obsidian-950);
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .sc-card-body {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1 1 auto;
+    }
+    .sc-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .sc-card-top h3 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--stn-text-primary);
+    }
+    .sc-badges { display: inline-flex; gap: 5px; align-items: center; }
+    .sc-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      background: var(--stn-chip-bg);
+      border: 1px solid var(--stn-chip-border);
+      color: var(--stn-text-secondary);
+    }
+    .sc-badge.is-dark {
+      background: var(--stn-obsidian-800);
+      color: var(--stn-cyan-300);
+      border-color: color-mix(in srgb, var(--stn-cyan-400) 40%, transparent);
+    }
+    .sc-badge.is-new {
+      background: color-mix(in srgb, var(--stn-cyan-400) 18%, transparent);
+      color: var(--stn-accent-blue);
+      border-color: color-mix(in srgb, var(--stn-cyan-400) 44%, transparent);
+    }
+    .sc-badge.is-votes {
+      background: color-mix(in srgb, var(--stn-blue-400) 16%, transparent);
+      color: var(--stn-accent-blue);
+      border-color: color-mix(in srgb, var(--stn-blue-400) 34%, transparent);
+    }
+    .sc-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .sc-tag {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--stn-badge-subtle-bg);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--stn-text-tertiary);
+    }
+    .sc-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--stn-divider-border);
+    }
+    .sc-btn {
+      height: 31px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--stn-glass-border-outer);
+      background: var(--stn-glass-pill-bg);
+      color: var(--stn-text-primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .sc-btn:hover { border-color: var(--stn-secondary); }
+    .sc-btn.is-fill {
+      background: var(--stn-obsidian);
+      color: var(--stn-obsidian-fg);
+      border-color: transparent;
+    }
+    .sc-btn.is-vote-cta {
+      flex: 1 1 auto;
+      background: linear-gradient(90deg, var(--stn-blue-500), var(--stn-cyan-500));
+      color: var(--stn-static-white);
+      border-color: transparent;
+    }
+    .sc-btn.is-vote-cta:hover { filter: brightness(1.08); }
+    .sc-btn.is-vote-cta.is-mine {
+      background: var(--stn-grade-normal);
+      color: var(--stn-obsidian-950);
+    }
+    .sc-btn.is-vote-cta:disabled:not(.is-mine) {
+      background: var(--stn-btn-disabled-bg);
+      color: var(--stn-btn-disabled-fg);
+      cursor: not-allowed;
+    }
+
+    /* ---- Mode 2: Side-by-Side Compare ---- */
+    .sc-select {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--stn-input-border);
+      background: var(--stn-glass-pill-bg);
+      color: var(--stn-text-primary);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .sc-compare {
+      flex: 1 1 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 12px 16px 16px;
+      min-height: 0;
+    }
+    @media (max-width: 1100px) { .sc-compare { grid-template-columns: 1fr; } }
+    .sc-cmp-pane {
+      display: flex;
+      flex-direction: column;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--stn-glass-border-outer);
+      background: var(--stn-glass-card-bg);
+      box-shadow: var(--stn-shadow-2);
+      min-height: 0;
+    }
+    .sc-cmp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--stn-divider-border);
+    }
+    .sc-cmp-pane iframe { flex: 1 1 0; width: 100%; border: 0; }
+
+    /* ---- Confirm Modal & Toast ---- */
+    .sc-modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: var(--stn-dim-bg);
+      backdrop-filter: blur(var(--stn-dim-blur));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .sc-modal {
+      width: min(420px, 100%);
+      border-radius: 18px;
+      padding: 20px 22px;
+      background: var(--stn-pop-surface);
+      border: 1px solid var(--stn-glass-border);
+      box-shadow: var(--stn-glass-rim), var(--stn-pop-shadow);
+      backdrop-filter: blur(28px) saturate(180%);
+    }
+    .sc-modal h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; color: var(--stn-text-primary); }
+    .sc-modal p { margin: 0 0 16px; font-size: 13px; line-height: 1.55; color: var(--stn-text-secondary); }
+    .sc-modal-acts { display: flex; justify-content: flex-end; gap: 8px; }
+
+    .sc-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      z-index: 1300;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--stn-toast-bg);
+      color: var(--stn-toast-color);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--stn-shadow-3);
+      pointer-events: none;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="sc-app" id="scApp">
+    <header class="sc-bar">
+      <div class="sc-brand">
+        <span class="sc-logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 28 28" fill="none">
+            <path d="M4 21L10.5 7L17.5 21L24 7" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="14" cy="14" r="2.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <div>
+          <h1>PSS Live UI 시안 비교 &amp; 익명 투표</h1>
+          <small>6종 리팩토링 디자인 시안 한눈에 비교 · IP 기준 1인 1표</small>
+        </div>
+      </div>
+
+      <div class="sc-modes" role="group" aria-label="보기 모드">
+        <button type="button" class="sc-mbtn" data-mode="gallery" aria-pressed="true">전체 갤러리 (6종)</button>
+        <button type="button" class="sc-mbtn" data-mode="compare" aria-pressed="false">좌우 비교 (2종)</button>
+      </div>
+
+      <div class="sc-tools">
+        <button type="button" class="sc-pill-btn" id="scThemeBtn">다크 모드</button>
+      </div>
+    </header>
+
+    <!-- Mode 1: Left Sticky Voting Sidebar + Right 3×2 Gallery Grid -->
+    <main class="sc-gallery-wrap" id="paneGallery">
+      <div class="sc-gallery-layout">
+        <aside class="sc-vote-panel" aria-label="실시간 익명 투표 현황">
+          <div class="sc-vp-head">
+            <div class="sc-vp-title">
+              <h3>실시간 익명 시안 투표</h3>
+              <span class="sc-vp-status" id="voteModeBadge"><i></i>연결 확인 중…</span>
+            </div>
+            <div class="sc-vp-meta">
+              <span>총 투표 <b id="voteTotal">0</b>표</span>
+              <span class="sc-vp-voted" id="myVoteTag" hidden></span>
+            </div>
+          </div>
+          <div class="sc-vp-bars" id="voteBars"></div>
+        </aside>
+
+        <div class="sc-gallery-main">
+          <div class="sc-hero-note">
+            <div>
+              <h2>PSS Live 리팩토링 최종 후보 시안 (6종)</h2>
+              <p>모든 시안은 동일한 PSS Live 실데이터·기능을 유지하며 UX/UI만 다르게 구성했습니다. 마음에 드는 시안에 익명으로 투표해 주세요.</p>
+            </div>
+            <div class="sc-screen-toggle" role="group" aria-label="미리보기 화면 선택">
+              <button type="button" class="sc-st-btn" data-screen="dash" aria-pressed="true">Dashboard</button>
+              <button type="button" class="sc-st-btn" data-screen="routing" aria-pressed="false">Routing Display</button>
+            </div>
+          </div>
+          <div class="sc-grid" id="scGrid"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Mode 2: Side-by-Side Compare -->
+    <section class="sc-compare" id="paneCompare" hidden>
+      <div class="sc-cmp-pane">
+        <div class="sc-cmp-head">
+          <select class="sc-select" id="cmpSelA" aria-label="좌측 비교 타입"></select>
+          <a class="sc-btn" id="cmpOpenA" href="#" target="_blank" rel="noopener">새 창 ↗</a>
+        </div>
+        <iframe id="cmpFrameA" title="좌측 비교 화면"></iframe>
+      </div>
+      <div class="sc-cmp-pane">
+        <div class="sc-cmp-head">
+          <select class="sc-select" id="cmpSelB" aria-label="우측 비교 타입"></select>
+          <a class="sc-btn" id="cmpOpenB" href="#" target="_blank" rel="noopener">새 창 ↗</a>
+        </div>
+        <iframe id="cmpFrameB" title="우측 비교 화면"></iframe>
+      </div>
+    </section>
+  </div>
+
+  <!-- Anonymous Vote Confirmation Modal -->
+  <div class="sc-modal-bg" id="voteModalBg" hidden>
+    <div class="sc-modal" role="dialog" aria-modal="true" aria-labelledby="vmTitle">
+      <h3 id="vmTitle">익명 투표 확인</h3>
+      <p id="vmDesc"></p>
+      <div class="sc-modal-acts">
+        <button type="button" class="sc-btn" id="vmCancel">취소</button>
+        <button type="button" class="sc-btn is-fill" id="vmConfirm">투표 확정</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sc-toast" id="scToast" role="status" hidden></div>
+
+  <script>
+    (function () {
+      const TYPES = [
+        {
+          id: 'type2',
+          name: '클래식 글래스 독',
+          theme: 'Dark (기본)',
+          isDark: true,
+          isNew: false,
+          dash: 'type2/index.html',
+          routing: 'type2/routing-display.html',
+          desc: '기존 구조를 살린 글래스모피즘 하단 독, 상향 메가메뉴, 오목 필렛 그라데이션 탭, 휠 줌/팬 & 반응형 UI.',
+          tags: ['다크모드 기본', '하단 독', '오목 필렛 탭']
+        },
+        {
+          id: 'type4',
+          name: '미니멀 플로우 보드',
+          theme: 'Light / Dark',
+          isDark: false,
+          isNew: false,
+          dash: 'type4/index.html',
+          routing: 'type4/routing-display.html',
+          desc: 'FlowTune 오픈 공간형 OS, 좌측 즐겨찾기 레일, 접기/펼치기 노드-그래프 토폴로지 & 통합 미니맵.',
+          tags: ['미니멀 보드', '노드-그래프', '글래스모피즘']
+        },
+        {
+          id: 'type5',
+          name: '딥 네이비 사이드바',
+          theme: 'Light / Dark',
+          isDark: false,
+          isNew: false,
+          dash: 'type5/index.html',
+          routing: 'type5/routing-display.html',
+          desc: '좌측 풀하이트 딥 네이비(#051D39) 엔터프라이즈 사이드바, 그라데이션 폴더 탭, 4열 KPI & 반원형 게이지.',
+          tags: ['딥 네이비 사이드바', '폴더 탭', '반원 게이지']
+        },
+        {
+          id: 'type6',
+          name: '이그제큐티브 히어로',
+          theme: 'Light / Dark',
+          isDark: false,
+          isNew: false,
+          dash: 'type6/index.html',
+          routing: 'type6/routing-display.html',
+          desc: '사이드바 없는 상단 중앙 캡슐 필 네비게이션, 좌측 딥 네이비 이그제큐티브 히어로 카드 + 3열 벤토 그리드.',
+          tags: ['상단 캡슐 필', '히어로 건전성 카드', '3열 벤토']
+        },
+        {
+          id: 'type7',
+          name: '코스믹 네온 NOC',
+          theme: 'Dark (기본)',
+          isDark: true,
+          isNew: false,
+          dash: 'type7/index.html',
+          routing: 'type7/routing-display.html',
+          desc: '코스믹 딥 네이비 다크 네온 사이버-글래스 NOC, 5열 네온 KPI, 발광 곡선 토폴로지 & 네온 이퀄라이저.',
+          tags: ['다크모드 기본', '네온 글로우', '사이버 NOC']
+        },
+        {
+          id: 'type8',
+          name: '3D 홀로그래픽 콘솔',
+          theme: 'Dark (기본)',
+          isDark: true,
+          isNew: true,
+          dash: 'type8/index.html',
+          routing: 'type8/routing-display.html',
+          desc: '커브드 파노라마 홀로그래픽 글래스 콘솔, 3D 아이소메트릭 ROADM 큐브 스테이지 & 하단 분할 독.',
+          tags: ['3D 아이소메트릭', '파노라마 콘솔', '하단 분할 독']
+        }
+      ];
+
+      const LOCAL_VOTE_KEY = 'pss_showcase_local_votes_v1';
+      const state = {
+        mode: 'gallery',
+        screen: 'dash',
+        cmpA: 'type4',
+        cmpB: 'type8',
+        pendingVoteId: null,
+        voteMode: 'checking', // 'server-ip' | 'vercel-ip' | 'local-fallback'
+        voteStorage: 'none',  // 'redis' | 'memory-temp' | 'file' | 'local'
+        counts: { type2: 0, type4: 0, type5: 0, type6: 0, type7: 0, type8: 0 },
+        total: 0,
+        hasVoted: false,
+        votedType: null
+      };
+
+      const appEl = document.getElementById('scApp');
+      const paneGallery = document.getElementById('paneGallery');
+      const paneCompare = document.getElementById('paneCompare');
+      const gridEl = document.getElementById('scGrid');
+      const cmpSelA = document.getElementById('cmpSelA');
+      const cmpSelB = document.getElementById('cmpSelB');
+      const cmpFrameA = document.getElementById('cmpFrameA');
+      const cmpFrameB = document.getElementById('cmpFrameB');
+      const cmpOpenA = document.getElementById('cmpOpenA');
+      const cmpOpenB = document.getElementById('cmpOpenB');
+      const voteBarsEl = document.getElementById('voteBars');
+      const voteTotalEl = document.getElementById('voteTotal');
+      const myVoteTagEl = document.getElementById('myVoteTag');
+      const voteModeBadgeEl = document.getElementById('voteModeBadge');
+      const modalBg = document.getElementById('voteModalBg');
+      const vmDesc = document.getElementById('vmDesc');
+      const toastEl = document.getElementById('scToast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastEl.hidden = true; }, 2800);
+      }
+
+      function getType(id) {
+        return TYPES.find((t) => t.id === id) || TYPES[0];
+      }
+
+      function urlFor(t, screen) {
+        return screen === 'routing' ? t.routing : t.dash;
+      }
+
+      function loadLocalFallback() {
+        try {
+          const raw = localStorage.getItem(LOCAL_VOTE_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            for (const t of TYPES) state.counts[t.id] = Number(p.counts && p.counts[t.id]) || 0;
+            state.votedType = p.votedType || null;
+            state.hasVoted = Boolean(state.votedType);
+            state.total = TYPES.reduce((s, t) => s + state.counts[t.id], 0);
+            return;
+          }
+        } catch (_) {}
+      }
+
+      function saveLocalFallback() {
+        try {
+          localStorage.setItem(LOCAL_VOTE_KEY, JSON.stringify({ counts: state.counts, votedType: state.votedType }));
+        } catch (_) {}
+      }
+
+      async function fetchVotes() {
+        try {
+          const res = await fetch('/api/votes', { cache: 'no-store' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!data || !data.counts) throw new Error('Invalid response');
+          state.voteMode = data.mode || 'server-ip';
+          state.voteStorage = data.storage || 'file';
+          for (const t of TYPES) state.counts[t.id] = Number(data.counts[t.id]) || 0;
+          state.total = Number(data.total) || TYPES.reduce((s, t) => s + state.counts[t.id], 0);
+          state.hasVoted = Boolean(data.hasVoted);
+          state.votedType = data.votedType || null;
+        } catch (_) {
+          state.voteMode = 'local-fallback';
+          state.voteStorage = 'local';
+          loadLocalFallback();
+        }
+        renderVotePanel();
+        syncVoteButtons();
+      }
+
+      async function submitVote(typeId) {
+        if (state.hasVoted) {
+          showToast('이미 투표를 완료하셨습니다. (IP당 1회 제한)');
+          return;
+        }
+        if (state.voteMode === 'server-ip' || state.voteMode === 'vercel-ip') {
+          try {
+            const res = await fetch('/api/votes', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ typeId })
+            });
+            const data = await res.json();
+            if (data && data.counts) {
+              for (const t of TYPES) state.counts[t.id] = Number(data.counts[t.id]) || 0;
+              state.total = Number(data.total) || 0;
+              state.hasVoted = Boolean(data.hasVoted);
+              state.votedType = data.votedType || null;
+            }
+            if (!res.ok) {
+              showToast(data.error || '이미 이 IP에서 투표하셨습니다.');
+            } else {
+              showToast(getType(typeId).name + '에 익명 투표가 완료되었습니다!');
+            }
+          } catch (_) {
+            showToast('투표 서버 통신 오류가 발생했습니다.');
+          }
+        } else {
+          state.counts[typeId] = (state.counts[typeId] || 0) + 1;
+          state.total = TYPES.reduce((s, t) => s + state.counts[t.id], 0);
+          state.hasVoted = true;
+          state.votedType = typeId;
+          saveLocalFallback();
+          showToast(getType(typeId).name + '에 익명 투표가 완료되었습니다!');
+        }
+        renderVotePanel();
+        syncVoteButtons();
+      }
+
+      function renderVotePanel() {
+        voteTotalEl.textContent = String(state.total);
+        if (state.voteMode === 'vercel-ip' || state.voteMode === 'server-ip') {
+          voteModeBadgeEl.className = 'sc-vp-status';
+          voteModeBadgeEl.innerHTML = '<i></i>익명 투표 진행 중 · 1인 1표';
+          voteModeBadgeEl.title =
+            state.voteStorage === 'redis'
+              ? 'Vercel Upstash Redis 영구 저장 연동됨'
+              : state.voteStorage === 'memory-temp'
+                ? 'Vercel 임시 메모리 모드 (영구 저장은 Upstash Redis 연동 권장)'
+                : '로컬 IP 투표 서버 연결됨';
+        } else {
+          voteModeBadgeEl.className = 'sc-vp-status is-local';
+          voteModeBadgeEl.innerHTML = '<i></i>익명 투표 진행 중 · 1인 1표 (미리보기)';
+          voteModeBadgeEl.title = '정적 미리보기 모드 — Vercel 배포 시 전체 공유 집계 활성화';
+        }
+        if (state.hasVoted && state.votedType) {
+          myVoteTagEl.hidden = false;
+          myVoteTagEl.textContent = '✓ 내 투표: ' + getType(state.votedType).name;
+        } else {
+          myVoteTagEl.hidden = true;
+        }
+
+        const maxVotes = Math.max(1, ...TYPES.map((t) => state.counts[t.id] || 0));
+        voteBarsEl.innerHTML = TYPES.map((t) => {
+          const cnt = state.counts[t.id] || 0;
+          const pct = state.total ? Math.round((cnt / state.total) * 100) : 0;
+          const barW = state.total ? Math.round((cnt / maxVotes) * 100) : 0;
+          const isLead = state.total > 0 && cnt === maxVotes;
+          const isMine = state.votedType === t.id;
+          const url = urlFor(t, state.screen);
+          return (
+            '<a class="sc-vb-item' + (isLead ? ' is-lead' : '') + (isMine ? ' is-mine' : '') + '" href="' + url + '" target="_blank" rel="noopener" title="' + t.name + ' 새 창으로 열기">' +
+            '<div class="sc-vb-top"><span>' + t.name + '</span><span><b>' + cnt + '표</b><em>' + pct + '%</em></span></div>' +
+            '<div class="sc-vb-track"><i style="width:' + barW + '%"></i></div>' +
+            '</a>'
+          );
+        }).join('');
+      }
+
+      function syncVoteButtons() {
+        document.querySelectorAll('[data-vote-card]').forEach((card) => {
+          const id = card.dataset.voteCard;
+          const isMine = state.votedType === id;
+          card.classList.toggle('is-voted-mine', isMine);
+          const badge = card.querySelector('[data-vote-cnt]');
+          if (badge) badge.textContent = (state.counts[id] || 0) + '표';
+          const btn = card.querySelector('[data-vote-type]');
+          if (btn) {
+            btn.classList.toggle('is-mine', isMine);
+            btn.disabled = state.hasVoted;
+            btn.textContent = isMine ? '✓ 투표 완료' : state.hasVoted ? '투표 마감 (1인 1표)' : '이 시안에 투표';
+          }
+        });
+      }
+
+      function openVoteConfirm(typeId) {
+        if (state.hasVoted) {
+          showToast('이미 ' + getType(state.votedType).name + '에 투표하셨습니다. (IP당 1회 제한)');
+          return;
+        }
+        state.pendingVoteId = typeId;
+        const t = getType(typeId);
+        vmDesc.innerHTML =
+          '<strong>' + t.name + '</strong> 시안에 익명으로 투표하시겠습니까?<br>' +
+          '투표는 완전 익명(IP 단방향 해시)으로 처리되며, <b>IP당 1회만 투표 가능하고 변경할 수 없습니다.</b>';
+        modalBg.hidden = false;
+      }
+
+      function scaleThumbs() {
+        document.querySelectorAll('.sc-thumb').forEach((box) => {
+          const ifr = box.querySelector('iframe');
+          if (!ifr) return;
+          const w = box.clientWidth;
+          if (!w) return;
+          ifr.style.transform = 'scale(' + (w / 1440).toFixed(4) + ')';
+        });
+      }
+
+      function renderGallery() {
+        gridEl.innerHTML = TYPES.map((t) => {
+          const url = urlFor(t, state.screen);
+          return (
+            '<article class="sc-card" data-vote-card="' + t.id + '">' +
+            '<a class="sc-thumb" href="' + url + '" target="_blank" rel="noopener">' +
+            '<iframe src="' + url + '" loading="lazy" tabindex="-1" title="' + t.name + ' 미리보기"></iframe>' +
+            '<div class="sc-thumb-overlay"><span class="sc-badge is-dark">' + t.theme + '</span><span class="sc-thumb-cta">새 창으로 열기 ↗</span></div>' +
+            '</a>' +
+            '<div class="sc-card-body">' +
+            '<div class="sc-card-top">' +
+            '<h3>' + t.name + '</h3>' +
+            '<div class="sc-badges">' +
+            (t.isNew ? '<span class="sc-badge is-new">NEW</span>' : '') +
+            '<span class="sc-badge is-votes" data-vote-cnt>' + (state.counts[t.id] || 0) + '표</span>' +
+            '<span class="sc-badge' + (t.isDark ? ' is-dark' : '') + '">' + t.theme + '</span>' +
+            '</div>' +
+            '</div>' +
+            '<div class="sc-tags">' + t.tags.map((tag) => '<span class="sc-tag">' + tag + '</span>').join('') + '</div>' +
+            '<div class="sc-actions">' +
+            '<button type="button" class="sc-btn is-vote-cta" data-vote-type="' + t.id + '">이 시안에 투표</button>' +
+            '<a class="sc-btn is-fill" href="' + t.dash + '" target="_blank" rel="noopener">Dash ↗</a>' +
+            '<a class="sc-btn" href="' + t.routing + '" target="_blank" rel="noopener">Routing ↗</a>' +
+            '</div>' +
+            '</div>' +
+            '</article>'
+          );
+        }).join('');
+        syncVoteButtons();
+        requestAnimationFrame(scaleThumbs);
+      }
+
+      function renderCompare() {
+        const opts = TYPES.map((t) => '<option value="' + t.id + '">' + t.name + '</option>').join('');
+        if (!cmpSelA.innerHTML) {
+          cmpSelA.innerHTML = opts;
+          cmpSelB.innerHTML = opts;
+        }
+        cmpSelA.value = state.cmpA;
+        cmpSelB.value = state.cmpB;
+        const uA = urlFor(getType(state.cmpA), state.screen);
+        const uB = urlFor(getType(state.cmpB), state.screen);
+        if (cmpFrameA.getAttribute('src') !== uA) cmpFrameA.setAttribute('src', uA);
+        if (cmpFrameB.getAttribute('src') !== uB) cmpFrameB.setAttribute('src', uB);
+        cmpOpenA.setAttribute('href', uA);
+        cmpOpenB.setAttribute('href', uB);
+      }
+
+      function setMode(next) {
+        state.mode = next === 'compare' ? 'compare' : 'gallery';
+        document.querySelectorAll('.sc-mbtn').forEach((b) =>
+          b.setAttribute('aria-pressed', b.dataset.mode === state.mode ? 'true' : 'false')
+        );
+        appEl.classList.toggle('is-locked', state.mode === 'compare');
+        paneGallery.hidden = state.mode !== 'gallery';
+        paneCompare.hidden = state.mode !== 'compare';
+        if (state.mode === 'gallery') renderGallery();
+        else renderCompare();
+      }
+
+      document.addEventListener('click', (e) => {
+        const mbtn = e.target.closest('.sc-mbtn[data-mode]');
+        if (mbtn) { setMode(mbtn.dataset.mode); return; }
+
+        const stBtn = e.target.closest('.sc-st-btn[data-screen]');
+        if (stBtn) {
+          state.screen = stBtn.dataset.screen;
+          document.querySelectorAll('.sc-st-btn').forEach((b) =>
+            b.setAttribute('aria-pressed', b.dataset.screen === state.screen ? 'true' : 'false')
+          );
+          renderGallery();
+          renderVotePanel();
+          return;
+        }
+
+        const voteBtn = e.target.closest('[data-vote-type]');
+        if (voteBtn) {
+          openVoteConfirm(voteBtn.dataset.voteType);
+          return;
+        }
+      });
+
+      document.getElementById('vmCancel').addEventListener('click', () => { modalBg.hidden = true; state.pendingVoteId = null; });
+      modalBg.addEventListener('click', (e) => { if (e.target === modalBg) { modalBg.hidden = true; state.pendingVoteId = null; } });
+      document.getElementById('vmConfirm').addEventListener('click', () => {
+        const id = state.pendingVoteId;
+        modalBg.hidden = true;
+        state.pendingVoteId = null;
+        if (id) submitVote(id);
+      });
+
+      cmpSelA.addEventListener('change', () => { state.cmpA = cmpSelA.value; renderCompare(); });
+      cmpSelB.addEventListener('change', () => { state.cmpB = cmpSelB.value; renderCompare(); });
+
+      const themeBtn = document.getElementById('scThemeBtn');
+      themeBtn.addEventListener('click', () => {
+        const html = document.documentElement;
+        const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', next);
+        themeBtn.textContent = next === 'dark' ? '라이트 모드' : '다크 모드';
+      });
+
+      window.addEventListener('resize', scaleThumbs);
+      renderGallery();
+      fetchVotes();
+      setInterval(() => { if (state.voteMode === 'server-ip' || state.voteMode === 'vercel-ip') fetchVotes(); }, 15000);
+    })();
+  </script>
+</body>
+</html>

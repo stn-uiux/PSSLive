@@ -1,0 +1,649 @@
+/* ==========================================================================
+   STN Design System — Standalone Tokens
+   Type 4: Spatial Topology Command OS (Soft-Mist Lavender · Obsidian · Royal Indigo)
+   ========================================================================== */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+/* 1. Color Primitives */
+:root {
+  --stn-static-white: #ffffff;
+  --stn-static-black: #000000;
+
+  /* Architectural Mist-Lavender Neutral Ramp */
+  --stn-gray-25: #f8f9fd;
+  --stn-gray-50: #f3f5fb;
+  --stn-gray-75: #eceff8;
+  --stn-gray-100: #e3e7f3;
+  --stn-gray-150: #d6dceb;
+  --stn-gray-200: #c7cee0;
+  --stn-gray-250: #b5bdd3;
+  --stn-gray-300: #9da6bf;
+  --stn-gray-350: #8790aa;
+  --stn-gray-400: #727b94;
+  --stn-gray-450: #5f677f;
+  --stn-gray-500: #4e566c;
+  --stn-gray-550: #41485c;
+  --stn-gray-600: #293b52;
+  --stn-gray-650: #1f3148;
+  --stn-gray-700: #16283e;
+  --stn-gray-750: #10233a;
+  --stn-gray-800: #0b2038;
+  --stn-gray-850: #071e38;
+  --stn-gray-900: #051d39;
+  --stn-gray-950: #031224;
+
+  /* STN Brand Deep Navy Obsidian Ramp (#051D39 Anchored at 800 — Hue 212°) */
+  --stn-obsidian-700: #0c3059;
+  --stn-obsidian-800: #051d39;
+  --stn-obsidian-900: #031326;
+  --stn-obsidian-950: #020b17;
+
+  /* Deep Marine Navy Surfaces (Dark Mode Ramp — Harmonized to #051D39 Hue 212°) */
+  --stn-navy-600: #143861;
+  --stn-navy-650: #0e2c4f;
+  --stn-navy-700: #092342;
+  --stn-navy-750: #071e39;
+  --stn-navy-800: #051d39;
+  --stn-navy-850: #04152b;
+  --stn-navy-900: #031021;
+  --stn-navy-950: #020a16;
+  --stn-ice-rim: #7cc4f8;
+
+  /* Royal Indigo / Electric Periwinkle (Type 4 Signature Brand) */
+  --stn-blue-50: #eef2ff;
+  --stn-blue-100: #dce4ff;
+  --stn-blue-200: #b7c6fe;
+  --stn-blue-250: #91a6fc;
+  --stn-blue-300: #6c85fa;
+  --stn-blue-350: #536ef8;
+  --stn-blue-400: #3e5af2;
+  --stn-blue-450: #314be0;
+  --stn-blue-500: #253dc7;
+  --stn-blue-550: #1e32a8;
+  --stn-blue-600: #18288a;
+  --stn-blue-700: #13206b;
+
+  /* Soft Lavender & Cobalt Ambient Accent */
+  --stn-cobalt-75: #e4e1fc;
+  --stn-cobalt-250: #6e86fa;
+  --stn-cobalt-350: #4c66f5;
+  --stn-cobalt-400: #3851e3;
+  --stn-cobalt-450: #2940c7;
+  --stn-cobalt-500: #1e33ad;
+  --stn-cobalt-550: #16278a;
+
+  /* Violet (PANTONE Violet C #440099 Base — Cool Royal Violet, Hue 267°) */
+  --stn-violet-50: #f4ecff;
+  --stn-violet-250: #b888ff;
+  --stn-violet-300: #9c5cff;
+  --stn-violet-350: #8338f5;
+  --stn-violet-400: #6b1ce0;
+  --stn-violet-500: #560cc2;
+  --stn-violet-600: #440099;
+
+  /* Purple (PANTONE Purple C #BB29BA Base — Warm Magenta-Purple, Hue 300° · Protection Path) */
+  --stn-purple-50: #fceefa;
+  --stn-purple-250: #efa1ee;
+  --stn-purple-300: #df69de;
+  --stn-purple-350: #ce48cd;
+  --stn-purple-400: #bb29ba;
+  --stn-purple-500: #991e98;
+  --stn-purple-600: #781577;
+
+  /* Coral Rose (Critical / Alert Pill — Reference Image 1 Signature) */
+  --stn-red-50: #fff0f4;
+  --stn-red-300: #f76d94;
+  --stn-red-350: #f45381;
+  --stn-red-400: #eb3d6f;
+  --stn-red-500: #cf2858;
+  --stn-red-550: #b31d48;
+  --stn-red-600: #911438;
+
+  /* Warm Amber Gold (Major / Warn Pill — Reference Image 1 Signature) */
+  --stn-orange-50: #fff7e6;
+  --stn-orange-250: #ffb648;
+  --stn-orange-300: #f8a427;
+  --stn-orange-350: #ef9213;
+  --stn-orange-400: #db7d06;
+  --stn-orange-500: #b86204;
+  --stn-orange-550: #944d04;
+
+  /* Soft Sunshine Yellow (Minor) */
+  --stn-yellow-50: #fffce8;
+  --stn-yellow-250: #ffe46b;
+  --stn-yellow-300: #fbd53d;
+  --stn-yellow-350: #f2c318;
+  --stn-yellow-400: #e0af06;
+  --stn-yellow-500: #be9102;
+  --stn-yellow-600: #997300;
+
+  /* Mint Emerald & Aqua (Healthy / Active Nodes — Reference Image 1 & 2 Signature) */
+  --stn-teal-50: #e8fbf5;
+  --stn-teal-250: #36d9a8;
+  --stn-teal-300: #22c796;
+  --stn-teal-350: #16b082;
+  --stn-teal-400: #119870;
+  --stn-teal-500: #0d7d5c;
+  --stn-teal-600: #0a6349;
+
+  /* Cyan (STN Brand Cyan #00AEEF Base — Hue 196°) */
+  --stn-cyan-50: #e6f8ff;
+  --stn-cyan-250: #7cd8fb;
+  --stn-cyan-300: #4cc9f8;
+  --stn-cyan-350: #22bcf4;
+  --stn-cyan-400: #00aeef;
+  --stn-cyan-500: #008ec4;
+  --stn-cyan-600: #006f99;
+  --stn-green-50: #ecfdf3;
+  --stn-green-300: #4ade80;
+  --stn-green-350: #2dd178;
+  --stn-green-400: #22be6a;
+  --stn-green-500: #159952;
+
+  /* Opacity Primitives */
+  --stn-opacity-black-0: rgba(0, 0, 0, 0);
+  --stn-opacity-black-5: rgba(20, 24, 52, 0.045);
+  --stn-opacity-black-10: rgba(20, 24, 52, 0.08);
+  --stn-opacity-black-15: rgba(20, 24, 52, 0.12);
+  --stn-opacity-black-20: rgba(20, 24, 52, 0.18);
+  --stn-opacity-black-25: rgba(20, 24, 52, 0.24);
+  --stn-opacity-black-35: rgba(12, 15, 34, 0.36);
+  --stn-opacity-black-45: rgba(12, 15, 34, 0.48);
+  --stn-opacity-black-60: rgba(10, 12, 26, 0.64);
+
+  --stn-opacity-white-5: rgba(255, 255, 255, 0.05);
+  --stn-opacity-white-10: rgba(255, 255, 255, 0.1);
+  --stn-opacity-white-15: rgba(255, 255, 255, 0.15);
+  --stn-opacity-white-25: rgba(255, 255, 255, 0.25);
+  --stn-opacity-white-45: rgba(255, 255, 255, 0.48);
+  --stn-opacity-white-65: rgba(255, 255, 255, 0.72);
+  --stn-opacity-white-80: rgba(255, 255, 255, 0.86);
+  --stn-opacity-white-90: rgba(255, 255, 255, 0.95);
+
+  /* 2. Typography */
+  --stn-font-family-pretendard: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --stn-font-display: var(--stn-font-family-pretendard);
+  --stn-font-body: var(--stn-font-family-pretendard);
+  --stn-font-number: var(--stn-font-family-pretendard);
+
+  --stn-font-size-base: 16px;
+  --stn-font-size-base-lg: 15px;
+  --stn-font-size-base-md: 14px;
+  --stn-font-size-10: calc(var(--stn-font-size-base) * 10 / 16);
+  --stn-font-size-11: calc(var(--stn-font-size-base) * 11 / 16);
+  --stn-font-size-12: calc(var(--stn-font-size-base) * 12 / 16);
+  --stn-font-size-13: calc(var(--stn-font-size-base) * 13 / 16);
+  --stn-font-size-14: calc(var(--stn-font-size-base) * 14 / 16);
+  --stn-font-size-15: calc(var(--stn-font-size-base) * 15 / 16);
+  --stn-font-size-16: var(--stn-font-size-base);
+  --stn-font-size-18: calc(var(--stn-font-size-base) * 18 / 16);
+  --stn-font-size-20: calc(var(--stn-font-size-base) * 20 / 16);
+  --stn-font-size-24: calc(var(--stn-font-size-base) * 24 / 16);
+  --stn-font-size-28: calc(var(--stn-font-size-base) * 28 / 16);
+  --stn-font-size-32: calc(var(--stn-font-size-base) * 32 / 16);
+
+  --stn-font-weight-regular: 400;
+  --stn-font-weight-medium: 500;
+  --stn-font-weight-semibold: 600;
+  --stn-font-weight-bold: 700;
+  --stn-font-weight-extrabold: 800;
+
+  --stn-line-height-tight: 1;
+  --stn-line-height-snug: 1.25;
+  --stn-line-height-reading-3: 1.35;
+  --stn-line-height-default: 1.48;
+
+  /* Semantic Typography */
+  --stn-text-heading-lg-size: var(--stn-font-size-28);
+  --stn-text-heading-md-size: var(--stn-font-size-24);
+  --stn-text-title-lg-size: var(--stn-font-size-18);
+  --stn-text-title-md-size: var(--stn-font-size-16);
+  --stn-text-title-sm-size: var(--stn-font-size-15);
+  --stn-text-body-md-size: var(--stn-font-size-14);
+  --stn-text-body-sm-size: var(--stn-font-size-13);
+  --stn-text-caption-md-size: var(--stn-font-size-12);
+  --stn-text-caption-sm-size: var(--stn-font-size-11);
+  --stn-text-label-xs-size: var(--stn-font-size-10);
+
+  /* 3. Spacing, Size & Radius */
+  --stn-space-0: 0px;
+  --stn-space-2: 2px;
+  --stn-space-4: 4px;
+  --stn-space-6: 6px;
+  --stn-space-8: 8px;
+  --stn-space-10: 10px;
+  --stn-space-12: 12px;
+  --stn-space-14: 14px;
+  --stn-space-16: 16px;
+  --stn-space-20: 20px;
+  --stn-space-24: 24px;
+  --stn-space-32: 32px;
+
+  --stn-size-1: 1px;
+  --stn-size-2: 2px;
+  --stn-size-16: 16px;
+  --stn-size-18: 18px;
+  --stn-size-20: 20px;
+  --stn-size-24: 24px;
+  --stn-size-28: 28px;
+  --stn-size-32: 32px;
+  --stn-size-34: 34px;
+  --stn-size-36: 36px;
+  --stn-size-38: 38px;
+  --stn-size-40: 40px;
+  --stn-size-44: 44px;
+  --stn-size-56: 56px;
+
+  --stn-radius-0: 0;
+  --stn-radius-2: 2px;
+  --stn-radius-4: 4px;
+  --stn-radius-6: 6px;
+  --stn-radius-8: 8px;
+  --stn-radius-10: 10px;
+  --stn-radius-12: 12px;
+  --stn-radius-16: 16px;
+  --stn-radius-20: 20px;
+  --stn-radius-24: 24px;
+  --stn-radius-circle: 999px;
+
+  /* 4. Elevation, Blur & Motion */
+  --stn-elevation-z-0: 0;
+  --stn-elevation-z-1: 100;
+  --stn-elevation-z-dock: 140;
+  --stn-elevation-z-dropdown: 160;
+  --stn-elevation-z-2: 200;
+  --stn-elevation-z-popover: 250;
+  --stn-elevation-z-toast: 300;
+
+  --stn-blur-glass: 22px;
+  --stn-blur-mega: 28px;
+
+  --stn-motion-duration-fast: 160ms;
+  --stn-motion-duration-normal: 240ms;
+  --stn-motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --stn-bp-sm: 768px;
+  --stn-bp-md: 1024px;
+  --stn-bp-lg: 1200px;
+  --stn-bp-xl: 1440px;
+}
+
+@media (max-width: 1439px) {
+  :root {
+    --stn-font-size-base: var(--stn-font-size-base-lg);
+  }
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --stn-font-size-base: var(--stn-font-size-base-md);
+  }
+}
+
+/* ==========================================================================
+   5. Semantic Tokens — LIGHT OPEN SPATIAL MODE (STN Deep Navy · Sky Cyan · Blue)
+   ========================================================================== */
+:root,
+[data-theme='light'],
+[data-mode='light'] {
+  color-scheme: light;
+
+  --stn-primary: var(--stn-obsidian-800);
+  --stn-secondary: var(--stn-cyan-400);
+  --stn-accent-blue: var(--stn-blue-400);
+  --stn-on-color: var(--stn-static-white);
+  --stn-on-primary: var(--stn-static-white);
+  --stn-obsidian: var(--stn-obsidian-800);
+  --stn-obsidian-hover: var(--stn-obsidian-700);
+  --stn-obsidian-fg: var(--stn-static-white);
+  --stn-focus-ring: var(--stn-cyan-400);
+  --stn-focus-ring-width: 2px;
+  --stn-focus-ring-offset: 2px;
+
+  /* Soft-Mist Lavender Architectural Ambient Canvas */
+  --stn-gradient-l0-background:
+    radial-gradient(circle at 14% 10%, color-mix(in srgb, var(--stn-blue-100) 56%, transparent) 0%, transparent 46%),
+    radial-gradient(circle at 86% 84%, color-mix(in srgb, var(--stn-cobalt-75) 68%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 52% 48%, color-mix(in srgb, var(--stn-static-white) 72%, transparent) 0%, transparent 62%),
+    linear-gradient(155deg, var(--stn-gray-25) 0%, var(--stn-gray-50) 48%, var(--stn-gray-75) 100%);
+
+  --stn-canvas-dot: color-mix(in srgb, var(--stn-gray-300) 42%, transparent);
+  --stn-canvas-wire: color-mix(in srgb, var(--stn-gray-300) 68%, transparent);
+
+  /* Severity & Status (Coral Alert · Amber Warn · Yellow Minor · Blue Warning · Mint Healthy) */
+  --stn-critical: var(--stn-red-400);
+  --stn-major: var(--stn-orange-350);
+  --stn-minor: var(--stn-yellow-350);
+  --stn-warning: var(--stn-blue-400);
+  --stn-grade-normal: var(--stn-green-400);
+  --stn-grade-neutral: var(--stn-gray-350);
+
+  --stn-feedback-success: var(--stn-green-400);
+  --stn-feedback-info: var(--stn-blue-400);
+  --stn-feedback-warning: var(--stn-orange-350);
+  --stn-feedback-error: var(--stn-red-400);
+
+  --stn-severity-fg: var(--stn-gray-800);
+  --stn-severity-critical-bg: var(--stn-red-50);
+  --stn-severity-critical-border: var(--stn-red-300);
+  --stn-severity-major-bg: var(--stn-orange-50);
+  --stn-severity-major-border: var(--stn-orange-300);
+  --stn-severity-minor-bg: var(--stn-yellow-50);
+  --stn-severity-minor-border: var(--stn-yellow-400);
+  --stn-severity-warning-bg: var(--stn-blue-50);
+  --stn-severity-warning-border: var(--stn-blue-300);
+
+  --stn-text-primary: var(--stn-gray-900);
+  --stn-text-secondary: var(--stn-gray-550);
+  --stn-text-tertiary: var(--stn-gray-400);
+  --stn-text-muted: var(--stn-gray-350);
+  --stn-icon-fg: var(--stn-gray-600);
+  --stn-icon-fg-muted: var(--stn-gray-350);
+
+  --stn-border-subtle: color-mix(in srgb, var(--stn-gray-200) 62%, transparent);
+  --stn-border-strong: var(--stn-gray-200);
+  --stn-divider-border: color-mix(in srgb, var(--stn-gray-200) 52%, transparent);
+
+  --stn-elevation-surface-0: var(--stn-gray-50);
+  --stn-elevation-surface-widget: var(--stn-opacity-white-80);
+  --stn-elevation-surface-2: var(--stn-static-white);
+
+  /* Authentic Frosted Glassmorphism Surfaces (Light Mode — High Clarity + Specular Rim) */
+  --stn-glass-header-bg: color-mix(in srgb, var(--stn-static-white) 48%, transparent);
+  --stn-glass-sheet-bg: color-mix(in srgb, var(--stn-static-white) 50%, transparent);
+  --stn-glass-card-bg: color-mix(in srgb, var(--stn-static-white) 64%, transparent);
+  --stn-glass-card-hover-bg: color-mix(in srgb, var(--stn-static-white) 82%, transparent);
+  --stn-glass-pill-bg: color-mix(in srgb, var(--stn-static-white) 62%, transparent);
+  --stn-glass-border: color-mix(in srgb, var(--stn-static-white) 84%, transparent);
+  --stn-glass-border-outer: color-mix(in srgb, var(--stn-gray-200) 48%, transparent);
+  --stn-glass-rim: inset 0 1px 0 var(--stn-opacity-white-90), inset 0 0 0 1px color-mix(in srgb, var(--stn-static-white) 44%, transparent);
+  --stn-glass-sheen: linear-gradient(145deg, color-mix(in srgb, var(--stn-static-white) 38%, transparent) 0%, color-mix(in srgb, var(--stn-static-white) 6%, transparent) 55%, color-mix(in srgb, var(--stn-cyan-50) 16%, transparent) 100%);
+
+  --stn-tab-bg: color-mix(in srgb, var(--stn-gray-100) 64%, var(--stn-static-white));
+  --stn-tab-hover-bg: var(--stn-static-white);
+  --stn-tab-sheet-merge: var(--stn-static-white);
+  --stn-tab-active-bg: var(--stn-static-white);
+  --stn-tab-border-top: var(--stn-cyan-400);
+  --stn-tab-border-mid: color-mix(in srgb, var(--stn-cyan-300) 48%, var(--stn-glass-border));
+  --stn-tab-active-border: var(--stn-glass-border-outer);
+  --stn-tab-active-border-grad: linear-gradient(180deg, var(--stn-glass-border-outer) 0%, var(--stn-glass-border) 100%);
+  --stn-tab-fillet-border-grad: linear-gradient(180deg, var(--stn-glass-border) 0%, var(--stn-glass-border) 100%);
+  --stn-tab-glow: color-mix(in srgb, var(--stn-cyan-400) 24%, transparent);
+  --stn-tab-glow-soft: color-mix(in srgb, var(--stn-cyan-300) 14%, transparent);
+  --stn-tab-recess-shadow: inset 0 -4px 8px -5px var(--stn-opacity-black-10);
+
+  /* STN Deep Navy Active Dock & Frosted Glass Mega-Menu */
+  --stn-dock-bg: color-mix(in srgb, var(--stn-static-white) 58%, transparent);
+  --stn-dock-shadow: 0 12px 34px var(--stn-opacity-black-15), 0 2px 6px var(--stn-opacity-black-5);
+  --stn-dock-active-bg: var(--stn-obsidian);
+  --stn-dock-active-glow: 0 6px 18px color-mix(in srgb, var(--stn-obsidian-800) 28%, transparent);
+
+  --stn-mega-glass-bg: color-mix(in srgb, var(--stn-static-white) 68%, transparent);
+  --stn-mega-shadow: 0 24px 56px var(--stn-opacity-black-15), 0 4px 12px var(--stn-opacity-black-5);
+  --stn-mega-item-bg: color-mix(in srgb, var(--stn-static-white) 62%, transparent);
+  --stn-mega-item-border: color-mix(in srgb, var(--stn-static-white) 76%, var(--stn-gray-200));
+  --stn-mega-item-hover-bg: color-mix(in srgb, var(--stn-static-white) 86%, transparent);
+  --stn-mega-item-active-bg: color-mix(in srgb, var(--stn-cyan-50) 76%, transparent);
+  --stn-mega-item-active-fg: var(--stn-obsidian-800);
+
+  --stn-chip-bg: color-mix(in srgb, var(--stn-gray-50) 84%, var(--stn-static-white));
+  --stn-chip-border: color-mix(in srgb, var(--stn-gray-200) 58%, transparent);
+
+  --stn-dim-bg: color-mix(in srgb, var(--stn-gray-900) 22%, transparent);
+  --stn-dim-blur: 6px;
+  --stn-shadow-1: 0 4px 14px var(--stn-opacity-black-5);
+  --stn-shadow-2: 0 12px 30px var(--stn-opacity-black-10), 0 2px 6px var(--stn-opacity-black-5);
+  --stn-shadow-3: 0 18px 44px var(--stn-opacity-black-10);
+  --stn-shadow-4: 0 26px 60px var(--stn-opacity-black-15);
+
+  /* Deep Navy Primary & Sky Cyan Outlined Buttons */
+  --stn-btn-primary-bg: var(--stn-obsidian);
+  --stn-btn-primary-bg-hover: var(--stn-obsidian-hover);
+  --stn-btn-primary-bg-pressed: var(--stn-obsidian-900);
+  --stn-btn-outlined-border: color-mix(in srgb, var(--stn-cyan-400) 44%, transparent);
+  --stn-btn-outlined-border-hover: var(--stn-cyan-400);
+  --stn-btn-outlined-bg: color-mix(in srgb, var(--stn-cyan-50) 82%, var(--stn-static-white));
+  --stn-btn-outlined-fg: var(--stn-obsidian-800);
+  --stn-btn-ghost-bg: color-mix(in srgb, var(--stn-static-white) 90%, transparent);
+  --stn-btn-ghost-bg-hover: var(--stn-static-white);
+  --stn-btn-ghost-bg-pressed: var(--stn-gray-50);
+  --stn-btn-ghost-fg: var(--stn-gray-750);
+  --stn-btn-disabled-bg: var(--stn-gray-100);
+  --stn-btn-disabled-fg: var(--stn-gray-350);
+
+  --stn-input-bg: var(--stn-static-white);
+  --stn-input-border: color-mix(in srgb, var(--stn-gray-200) 72%, transparent);
+  --stn-input-fg: var(--stn-gray-850);
+  --stn-input-placeholder: var(--stn-gray-350);
+  --stn-input-focus: 1px solid var(--stn-cyan-400);
+  --stn-input-focus-bg: var(--stn-static-white);
+  --stn-input-focus-fg: var(--stn-gray-900);
+
+  --stn-dropdown-menu-bg: color-mix(in srgb, var(--stn-static-white) 94%, transparent);
+  --stn-dropdown-menu-border: color-mix(in srgb, var(--stn-gray-200) 64%, transparent);
+  --stn-dropdown-menu-hover-bg: var(--stn-cyan-50);
+  --stn-dropdown-menu-shadow: 0 16px 40px var(--stn-opacity-black-15);
+
+  --stn-table-th-bg: color-mix(in srgb, var(--stn-gray-50) 86%, var(--stn-static-white));
+  --stn-table-th-fg: var(--stn-gray-550);
+  --stn-table-th-border: color-mix(in srgb, var(--stn-gray-200) 45%, transparent);
+  --stn-table-td-fg: var(--stn-gray-800);
+  --stn-table-border: color-mix(in srgb, var(--stn-gray-150) 65%, transparent);
+  --stn-table-row-hover: color-mix(in srgb, var(--stn-cyan-50) 58%, var(--stn-static-white));
+  --stn-table-row-selected: var(--stn-cyan-400);
+
+  --stn-pop-surface: color-mix(in srgb, var(--stn-static-white) 76%, transparent);
+  --stn-pop-border: var(--stn-glass-border);
+  --stn-pop-divider: var(--stn-gray-100);
+  --stn-pop-title: var(--stn-gray-900);
+  --stn-pop-shadow: 0 28px 68px var(--stn-opacity-black-20);
+  --stn-toast-bg: var(--stn-obsidian);
+  --stn-toast-color: var(--stn-static-white);
+  --stn-toast-border: var(--stn-obsidian-700);
+  --stn-tooltip-bg-neutral: var(--stn-obsidian);
+  --stn-tooltip-fg-neutral: var(--stn-static-white);
+
+  --stn-badge-subtle-bg: var(--stn-opacity-black-5);
+  --stn-scroll-track: transparent;
+  --stn-scroll-thumb: color-mix(in srgb, var(--stn-gray-300) 55%, transparent);
+  --stn-scroll-thumb-hover: color-mix(in srgb, var(--stn-gray-450) 75%, transparent);
+
+  /* Chart & Spatial Topology Semantic Tokens (Light) */
+  --stn-chart-series-1: var(--stn-blue-400);
+  --stn-chart-series-2: var(--stn-cyan-350);
+  --stn-chart-series-3: var(--stn-violet-350);
+  --stn-chart-series-4: var(--stn-green-400);
+  --stn-chart-series-5: var(--stn-orange-300);
+  --stn-chart-series-6: var(--stn-red-350);
+  --stn-chart-series-7: var(--stn-gray-350);
+
+  --stn-routing-canvas-bg: var(--stn-gray-25);
+  --stn-routing-node-bg: color-mix(in srgb, var(--stn-static-white) 94%, var(--stn-blue-50));
+  --stn-routing-node-border: color-mix(in srgb, var(--stn-blue-250) 68%, transparent);
+  --stn-routing-card-bg: var(--stn-static-white);
+  --stn-routing-card-passive-bg: var(--stn-gray-50);
+  --stn-routing-card-border: var(--stn-gray-150);
+  --stn-routing-working-stroke: var(--stn-blue-400);
+  --stn-routing-protection-stroke: var(--stn-purple-400);
+  --stn-routing-fiber-stroke: var(--stn-green-400);
+  --stn-routing-port-bg: var(--stn-green-400);
+  --stn-routing-port-border: var(--stn-static-white);
+  --stn-routing-meta-fg: var(--stn-gray-500);
+}
+
+/* ==========================================================================
+   6. Semantic Tokens — DARK FLOWTUNE NAVY-CYAN MODE (data-theme="dark")
+   ========================================================================== */
+[data-theme='dark'],
+[data-mode='dark'] {
+  color-scheme: dark;
+
+  --stn-primary: var(--stn-cyan-300);
+  --stn-secondary: var(--stn-blue-300);
+  --stn-accent-blue: var(--stn-blue-300);
+  --stn-on-primary: var(--stn-obsidian-950);
+  --stn-obsidian: var(--stn-cyan-400);
+  --stn-obsidian-hover: var(--stn-cyan-350);
+  --stn-obsidian-fg: var(--stn-obsidian-950);
+  --stn-focus-ring: var(--stn-cyan-300);
+
+  /* Deep Midnight Navy Spatial Canvas (Zero Dots, FlowTune Dark Depth) */
+  --stn-gradient-l0-background:
+    radial-gradient(circle at 14% 8%, color-mix(in srgb, var(--stn-cyan-600) 24%, transparent) 0%, transparent 44%),
+    radial-gradient(circle at 86% 88%, color-mix(in srgb, var(--stn-blue-600) 28%, transparent) 0%, transparent 48%),
+    linear-gradient(155deg, var(--stn-obsidian-950) 0%, var(--stn-navy-850) 48%, var(--stn-obsidian-900) 100%);
+
+  --stn-canvas-dot: color-mix(in srgb, var(--stn-ice-rim) 20%, transparent);
+  --stn-canvas-wire: color-mix(in srgb, var(--stn-ice-rim) 30%, transparent);
+
+  --stn-critical: var(--stn-red-350);
+  --stn-major: var(--stn-orange-300);
+  --stn-minor: var(--stn-yellow-350);
+  --stn-warning: var(--stn-blue-300);
+  --stn-grade-normal: var(--stn-green-350);
+  --stn-grade-neutral: var(--stn-gray-350);
+
+  --stn-severity-fg: var(--stn-static-white);
+  --stn-severity-critical-bg: color-mix(in srgb, var(--stn-red-400) 18%, var(--stn-navy-850));
+  --stn-severity-critical-border: var(--stn-red-350);
+  --stn-severity-major-bg: color-mix(in srgb, var(--stn-orange-350) 18%, var(--stn-navy-850));
+  --stn-severity-major-border: var(--stn-orange-300);
+  --stn-severity-minor-bg: color-mix(in srgb, var(--stn-yellow-350) 18%, var(--stn-navy-850));
+  --stn-severity-minor-border: var(--stn-yellow-300);
+  --stn-severity-warning-bg: color-mix(in srgb, var(--stn-blue-400) 20%, var(--stn-navy-850));
+  --stn-severity-warning-border: var(--stn-blue-300);
+
+  --stn-text-primary: var(--stn-gray-25);
+  --stn-text-secondary: color-mix(in srgb, var(--stn-blue-100) 36%, var(--stn-gray-250));
+  --stn-text-tertiary: color-mix(in srgb, var(--stn-blue-200) 28%, var(--stn-gray-350));
+  --stn-text-muted: var(--stn-gray-400);
+  --stn-icon-fg: color-mix(in srgb, var(--stn-blue-100) 36%, var(--stn-gray-200));
+  --stn-icon-fg-muted: var(--stn-gray-400);
+
+  --stn-border-subtle: color-mix(in srgb, var(--stn-ice-rim) 16%, transparent);
+  --stn-border-strong: color-mix(in srgb, var(--stn-ice-rim) 30%, transparent);
+  --stn-divider-border: color-mix(in srgb, var(--stn-ice-rim) 14%, transparent);
+
+  --stn-elevation-surface-0: var(--stn-navy-900);
+  --stn-elevation-surface-widget: color-mix(in srgb, var(--stn-navy-750) 84%, transparent);
+  --stn-elevation-surface-2: var(--stn-navy-700);
+
+  /* Authentic Smoked-Navy Frosted Glassmorphism Surfaces (Dark Mode) */
+  --stn-glass-header-bg: color-mix(in srgb, var(--stn-navy-800) 52%, transparent);
+  --stn-glass-sheet-bg: color-mix(in srgb, var(--stn-navy-800) 48%, transparent);
+  --stn-glass-card-bg: color-mix(in srgb, var(--stn-navy-700) 56%, transparent);
+  --stn-glass-card-hover-bg: color-mix(in srgb, var(--stn-navy-650) 74%, transparent);
+  --stn-glass-pill-bg: color-mix(in srgb, var(--stn-navy-700) 56%, transparent);
+  --stn-glass-border: color-mix(in srgb, var(--stn-ice-rim) 28%, transparent);
+  --stn-glass-border-outer: color-mix(in srgb, var(--stn-ice-rim) 18%, transparent);
+  --stn-glass-rim: inset 0 1px 0 color-mix(in srgb, var(--stn-ice-rim) 34%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--stn-static-white) 6%, transparent);
+  --stn-glass-sheen: linear-gradient(145deg, color-mix(in srgb, var(--stn-ice-rim) 13%, transparent) 0%, color-mix(in srgb, var(--stn-static-white) 2%, transparent) 55%, color-mix(in srgb, var(--stn-cyan-400) 7%, transparent) 100%);
+
+  --stn-tab-bg: color-mix(in srgb, var(--stn-navy-850) 80%, transparent);
+  --stn-tab-hover-bg: color-mix(in srgb, var(--stn-navy-650) 90%, transparent);
+  --stn-tab-sheet-merge: var(--stn-navy-750);
+  --stn-tab-active-bg: color-mix(in srgb, var(--stn-obsidian-700) 92%, var(--stn-cyan-600));
+  --stn-tab-border-top: var(--stn-cyan-300);
+  --stn-tab-border-mid: color-mix(in srgb, var(--stn-cyan-400) 50%, var(--stn-glass-border));
+  --stn-tab-active-border: var(--stn-cyan-300);
+  --stn-tab-active-border-grad: linear-gradient(180deg, var(--stn-cyan-300) 0%, var(--stn-glass-border) 100%);
+  --stn-tab-fillet-border-grad: linear-gradient(180deg, var(--stn-glass-border) 0%, var(--stn-glass-border) 100%);
+  --stn-tab-glow: color-mix(in srgb, var(--stn-cyan-400) 38%, transparent);
+  --stn-tab-glow-soft: color-mix(in srgb, var(--stn-cyan-300) 20%, transparent);
+  --stn-tab-recess-shadow: inset 0 -5px 10px -5px var(--stn-opacity-black-45);
+
+  --stn-dock-bg: color-mix(in srgb, var(--stn-obsidian-800) 56%, transparent);
+  --stn-dock-shadow: 0 14px 38px var(--stn-opacity-black-60), 0 0 0 1px color-mix(in srgb, var(--stn-cyan-300) 18%, transparent);
+  --stn-dock-active-bg: var(--stn-cyan-400);
+  --stn-dock-active-glow: 0 6px 22px color-mix(in srgb, var(--stn-cyan-400) 42%, transparent);
+
+  --stn-mega-glass-bg: color-mix(in srgb, var(--stn-obsidian-800) 64%, transparent);
+  --stn-mega-shadow: 0 26px 64px var(--stn-opacity-black-60), 0 0 0 1px color-mix(in srgb, var(--stn-cyan-300) 20%, transparent);
+  --stn-mega-item-bg: color-mix(in srgb, var(--stn-obsidian-700) 48%, transparent);
+  --stn-mega-item-border: color-mix(in srgb, var(--stn-ice-rim) 22%, transparent);
+  --stn-mega-item-hover-bg: color-mix(in srgb, var(--stn-navy-600) 68%, transparent);
+  --stn-mega-item-active-bg: color-mix(in srgb, var(--stn-cyan-400) 24%, color-mix(in srgb, var(--stn-obsidian-700) 58%, transparent));
+  --stn-mega-item-active-fg: var(--stn-static-white);
+
+  --stn-chip-bg: color-mix(in srgb, var(--stn-obsidian-900) 76%, transparent);
+  --stn-chip-border: color-mix(in srgb, var(--stn-ice-rim) 18%, transparent);
+
+  --stn-dim-bg: color-mix(in srgb, var(--stn-obsidian-950) 68%, transparent);
+  --stn-dim-blur: 8px;
+  --stn-shadow-1: 0 4px 14px var(--stn-opacity-black-25);
+  --stn-shadow-2: 0 12px 30px var(--stn-opacity-black-35);
+  --stn-shadow-3: 0 18px 46px var(--stn-opacity-black-45);
+  --stn-shadow-4: 0 26px 60px var(--stn-opacity-black-60);
+
+  --stn-btn-primary-bg: var(--stn-cyan-400);
+  --stn-btn-primary-bg-hover: var(--stn-cyan-350);
+  --stn-btn-primary-bg-pressed: var(--stn-cyan-500);
+  --stn-btn-outlined-border: color-mix(in srgb, var(--stn-cyan-300) 42%, transparent);
+  --stn-btn-outlined-border-hover: var(--stn-cyan-250);
+  --stn-btn-outlined-bg: color-mix(in srgb, var(--stn-cyan-500) 20%, var(--stn-obsidian-800));
+  --stn-btn-outlined-fg: var(--stn-cyan-250);
+  --stn-btn-ghost-bg: color-mix(in srgb, var(--stn-obsidian-700) 74%, transparent);
+  --stn-btn-ghost-bg-hover: color-mix(in srgb, var(--stn-navy-600) 88%, transparent);
+  --stn-btn-ghost-bg-pressed: var(--stn-obsidian-800);
+  --stn-btn-ghost-fg: var(--stn-gray-25);
+  --stn-btn-disabled-bg: var(--stn-navy-800);
+  --stn-btn-disabled-fg: var(--stn-gray-400);
+
+  --stn-input-bg: var(--stn-obsidian-900);
+  --stn-input-border: color-mix(in srgb, var(--stn-ice-rim) 22%, transparent);
+  --stn-input-fg: var(--stn-gray-25);
+  --stn-input-placeholder: var(--stn-gray-350);
+  --stn-input-focus: 1px solid var(--stn-cyan-300);
+  --stn-input-focus-bg: color-mix(in srgb, var(--stn-cyan-400) 14%, var(--stn-obsidian-900));
+  --stn-input-focus-fg: var(--stn-static-white);
+
+  --stn-dropdown-menu-bg: color-mix(in srgb, var(--stn-obsidian-800) 95%, transparent);
+  --stn-dropdown-menu-border: color-mix(in srgb, var(--stn-cyan-300) 22%, transparent);
+  --stn-dropdown-menu-hover-bg: var(--stn-obsidian-700);
+  --stn-dropdown-menu-shadow: 0 18px 42px var(--stn-opacity-black-60);
+
+  --stn-table-th-bg: var(--stn-obsidian-700);
+  --stn-table-th-fg: var(--stn-gray-100);
+  --stn-table-th-border: color-mix(in srgb, var(--stn-ice-rim) 18%, transparent);
+  --stn-table-td-fg: var(--stn-gray-50);
+  --stn-table-border: color-mix(in srgb, var(--stn-ice-rim) 12%, transparent);
+  --stn-table-row-hover: color-mix(in srgb, var(--stn-cyan-500) 16%, transparent);
+  --stn-table-row-selected: var(--stn-cyan-400);
+
+  --stn-pop-surface: color-mix(in srgb, var(--stn-obsidian-800) 72%, transparent);
+  --stn-pop-border: color-mix(in srgb, var(--stn-cyan-300) 22%, transparent);
+  --stn-pop-divider: color-mix(in srgb, var(--stn-ice-rim) 14%, transparent);
+  --stn-pop-title: var(--stn-static-white);
+  --stn-pop-shadow: 0 28px 68px var(--stn-opacity-black-60);
+  --stn-toast-bg: var(--stn-obsidian-700);
+  --stn-toast-color: var(--stn-static-white);
+  --stn-toast-border: color-mix(in srgb, var(--stn-cyan-300) 28%, transparent);
+  --stn-tooltip-bg-neutral: var(--stn-obsidian-700);
+  --stn-tooltip-fg-neutral: var(--stn-static-white);
+
+  --stn-badge-subtle-bg: color-mix(in srgb, var(--stn-ice-rim) 14%, transparent);
+  --stn-scroll-track: transparent;
+  --stn-scroll-thumb: color-mix(in srgb, var(--stn-ice-rim) 28%, transparent);
+  --stn-scroll-thumb-hover: color-mix(in srgb, var(--stn-ice-rim) 48%, transparent);
+
+  --stn-chart-series-1: var(--stn-blue-300);
+  --stn-chart-series-2: var(--stn-cyan-350);
+  --stn-chart-series-3: var(--stn-violet-300);
+  --stn-chart-series-4: var(--stn-green-350);
+  --stn-chart-series-5: var(--stn-orange-300);
+  --stn-chart-series-6: var(--stn-red-350);
+  --stn-chart-series-7: var(--stn-gray-350);
+
+  --stn-routing-canvas-bg: var(--stn-navy-900);
+  --stn-routing-node-bg: color-mix(in srgb, var(--stn-navy-700) 92%, var(--stn-blue-700));
+  --stn-routing-node-border: color-mix(in srgb, var(--stn-ice-rim) 30%, transparent);
+  --stn-routing-card-bg: var(--stn-navy-750);
+  --stn-routing-card-passive-bg: var(--stn-navy-800);
+  --stn-routing-card-border: color-mix(in srgb, var(--stn-ice-rim) 22%, transparent);
+  --stn-routing-working-stroke: var(--stn-blue-300);
+  --stn-routing-protection-stroke: var(--stn-purple-300);
+  --stn-routing-fiber-stroke: var(--stn-green-350);
+  --stn-routing-port-bg: var(--stn-green-350);
+  --stn-routing-port-border: var(--stn-navy-900);
+  --stn-routing-meta-fg: color-mix(in srgb, var(--stn-blue-100) 34%, var(--stn-gray-300));
+}

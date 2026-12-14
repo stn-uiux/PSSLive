@@ -1,0 +1,651 @@
+/* ==========================================================================
+   STN Design System — Standalone Tokens (Dark Default + Light Mode)
+   ========================================================================== */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+/* 1. Color Primitives */
+:root {
+  --stn-static-white: #ffffff;
+  --stn-static-black: #000000;
+
+  /* Cool Slate Gray */
+  --stn-gray-25: #f7f9fb;
+  --stn-gray-50: #f2f5f8;
+  --stn-gray-75: #edf1f5;
+  --stn-gray-100: #e6ebf0;
+  --stn-gray-150: #d8dee6;
+  --stn-gray-200: #c8d0d9;
+  --stn-gray-250: #b8c1cc;
+  --stn-gray-300: #a8b2be;
+  --stn-gray-350: #98a3af;
+  --stn-gray-400: #87929e;
+  --stn-gray-450: #77818d;
+  --stn-gray-500: #66707b;
+  --stn-gray-550: #59626d;
+  --stn-gray-600: #4c545e;
+  --stn-gray-650: #40474f;
+  --stn-gray-700: #353b42;
+  --stn-gray-750: #2a2f35;
+  --stn-gray-800: #21252a;
+  --stn-gray-850: #191d21;
+  --stn-gray-900: #121518;
+  --stn-gray-950: #0b0e11;
+
+  /* Blue (Primary Brand) */
+  --stn-blue-50: #e8f3fa;
+  --stn-blue-100: #c2e1f5;
+  --stn-blue-200: #87c6ef;
+  --stn-blue-250: #66b8ec;
+  --stn-blue-300: #45a9ed;
+  --stn-blue-350: #229bec;
+  --stn-blue-400: #0091ef;
+  --stn-blue-450: #0088da;
+  --stn-blue-500: #007fc5;
+  --stn-blue-550: #0b70b0;
+  --stn-blue-600: #126398;
+  --stn-blue-700: #16476b;
+
+  /* Cobalt (Primary Gradient Pair) */
+  --stn-cobalt-75: #d9e5ff;
+  --stn-cobalt-250: #6d91ff;
+  --stn-cobalt-350: #2a58e6;
+  --stn-cobalt-400: #003bd2;
+  --stn-cobalt-450: #0035c2;
+  --stn-cobalt-500: #002fb0;
+  --stn-cobalt-550: #00299c;
+
+  /* Purple (Secondary) */
+  --stn-purple-50: #f5f3ff;
+  --stn-purple-250: #b5a2fc;
+  --stn-purple-300: #a78bfa;
+  --stn-purple-350: #9974f8;
+  --stn-purple-400: #8b5cf6;
+  --stn-purple-500: #6d28d9;
+  --stn-purple-600: #5b21b6;
+
+  /* Red (Critical / Error) */
+  --stn-red-50: #ffedee;
+  --stn-red-300: #f14d5f;
+  --stn-red-350: #e6374c;
+  --stn-red-400: #d61f3a;
+  --stn-red-500: #bf1d33;
+  --stn-red-550: #b6172c;
+  --stn-red-600: #931222;
+
+  /* Orange (Major) */
+  --stn-orange-50: #fff3e8;
+  --stn-orange-250: #ff922b;
+  --stn-orange-300: #f97316;
+  --stn-orange-350: #f76707;
+  --stn-orange-400: #ea580c;
+  --stn-orange-500: #c2410c;
+  --stn-orange-550: #a9380a;
+
+  /* Yellow (Minor / Feedback Warning) */
+  --stn-yellow-50: #fffdf0;
+  --stn-yellow-250: #ffe372;
+  --stn-yellow-300: #ffdc53;
+  --stn-yellow-350: #ffd633;
+  --stn-yellow-400: #ffcf1a;
+  --stn-yellow-500: #e8b800;
+  --stn-yellow-600: #c79800;
+
+  /* Teal (Severity Warning / Accent) */
+  --stn-teal-50: #e6fbf8;
+  --stn-teal-250: #26c7a8;
+  --stn-teal-300: #14b8a6;
+  --stn-teal-350: #0fa899;
+  --stn-teal-400: #0d9488;
+  --stn-teal-500: #0f766e;
+  --stn-teal-600: #115850;
+
+  /* Cyan & Green (Success / Normal) */
+  --stn-cyan-350: #00a9c7;
+  --stn-cyan-400: #0891b2;
+  --stn-green-50: #ecfdf3;
+  --stn-green-300: #3ab76a;
+  --stn-green-350: #2cb15c;
+  --stn-green-400: #1fa550;
+  --stn-green-500: #0f7a37;
+
+  /* Opacity Primitives */
+  --stn-opacity-black-0: rgba(0, 0, 0, 0);
+  --stn-opacity-black-5: rgba(0, 0, 0, 0.05);
+  --stn-opacity-black-10: rgba(0, 0, 0, 0.1);
+  --stn-opacity-black-15: rgba(0, 0, 0, 0.15);
+  --stn-opacity-black-20: rgba(0, 0, 0, 0.2);
+  --stn-opacity-black-25: rgba(0, 0, 0, 0.25);
+  --stn-opacity-black-30: rgba(0, 0, 0, 0.3);
+  --stn-opacity-black-35: rgba(0, 0, 0, 0.35);
+  --stn-opacity-black-40: rgba(0, 0, 0, 0.4);
+  --stn-opacity-black-45: rgba(0, 0, 0, 0.45);
+  --stn-opacity-black-50: rgba(0, 0, 0, 0.5);
+  --stn-opacity-black-60: rgba(0, 0, 0, 0.6);
+  --stn-opacity-black-70: rgba(0, 0, 0, 0.7);
+  --stn-opacity-black-100: rgba(0, 0, 0, 1);
+
+  --stn-opacity-white-0: rgba(255, 255, 255, 0);
+  --stn-opacity-white-5: rgba(255, 255, 255, 0.05);
+  --stn-opacity-white-10: rgba(255, 255, 255, 0.1);
+  --stn-opacity-white-15: rgba(255, 255, 255, 0.15);
+  --stn-opacity-white-20: rgba(255, 255, 255, 0.2);
+  --stn-opacity-white-25: rgba(255, 255, 255, 0.25);
+  --stn-opacity-white-40: rgba(255, 255, 255, 0.4);
+  --stn-opacity-white-50: rgba(255, 255, 255, 0.5);
+  --stn-opacity-white-60: rgba(255, 255, 255, 0.6);
+  --stn-opacity-white-65: rgba(255, 255, 255, 0.65);
+  --stn-opacity-white-90: rgba(255, 255, 255, 0.9);
+  --stn-opacity-white-95: rgba(255, 255, 255, 0.95);
+
+  /* 2. Typography */
+  --stn-font-family-pretendard: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --stn-font-display: var(--stn-font-family-pretendard);
+  --stn-font-body: var(--stn-font-family-pretendard);
+  --stn-font-number: var(--stn-font-family-pretendard);
+
+  --stn-font-size-base: 16px;
+  --stn-font-size-base-lg: 15px;
+  --stn-font-size-base-md: 14px;
+  --stn-font-size-10: calc(var(--stn-font-size-base) * 10 / 16);
+  --stn-font-size-11: calc(var(--stn-font-size-base) * 11 / 16);
+  --stn-font-size-12: calc(var(--stn-font-size-base) * 12 / 16);
+  --stn-font-size-13: calc(var(--stn-font-size-base) * 13 / 16);
+  --stn-font-size-14: calc(var(--stn-font-size-base) * 14 / 16);
+  --stn-font-size-15: calc(var(--stn-font-size-base) * 15 / 16);
+  --stn-font-size-16: var(--stn-font-size-base);
+  --stn-font-size-18: calc(var(--stn-font-size-base) * 18 / 16);
+  --stn-font-size-20: calc(var(--stn-font-size-base) * 20 / 16);
+  --stn-font-size-22: calc(var(--stn-font-size-base) * 22 / 16);
+  --stn-font-size-24: calc(var(--stn-font-size-base) * 24 / 16);
+  --stn-font-size-32: calc(var(--stn-font-size-base) * 32 / 16);
+  --stn-font-size-40: calc(var(--stn-font-size-base) * 40 / 16);
+
+  --stn-font-weight-regular: 400;
+  --stn-font-weight-medium: 500;
+  --stn-font-weight-semibold: 600;
+  --stn-font-weight-bold: 700;
+
+  --stn-line-height-tight: 1;
+  --stn-line-height-snug: 1.25;
+  --stn-line-height-reading-3: 1.3;
+  --stn-line-height-default: 1.48;
+  --stn-line-height-reading-2: 1.58;
+  --stn-line-height-reading-1: 1.7;
+
+  /* Semantic Typography */
+  --stn-text-heading-lg-size: var(--stn-font-size-32);
+  --stn-text-heading-md-size: var(--stn-font-size-24);
+  --stn-text-heading-sm-size: var(--stn-font-size-22);
+  --stn-text-title-lg-size: var(--stn-font-size-20);
+  --stn-text-title-md-size: var(--stn-font-size-18);
+  --stn-text-title-sm-size: var(--stn-font-size-16);
+  --stn-text-body-xl-size: var(--stn-font-size-16);
+  --stn-text-body-lg-size: var(--stn-font-size-15);
+  --stn-text-body-md-size: var(--stn-font-size-14);
+  --stn-text-body-sm-size: var(--stn-font-size-13);
+  --stn-text-caption-md-size: var(--stn-font-size-12);
+  --stn-text-caption-sm-size: var(--stn-font-size-11);
+  --stn-text-label-xs-size: var(--stn-font-size-10);
+
+  /* 3. Spacing, Size & Radius */
+  --stn-space-0: 0px;
+  --stn-space-2: 2px;
+  --stn-space-4: 4px;
+  --stn-space-6: 6px;
+  --stn-space-8: 8px;
+  --stn-space-10: 10px;
+  --stn-space-12: 12px;
+  --stn-space-14: 14px;
+  --stn-space-16: 16px;
+  --stn-space-20: 20px;
+  --stn-space-24: 24px;
+  --stn-space-32: 32px;
+  --stn-space-40: 40px;
+  --stn-space-48: 48px;
+
+  --stn-size-1: 1px;
+  --stn-size-2: 2px;
+  --stn-size-16: 16px;
+  --stn-size-18: 18px;
+  --stn-size-20: 20px;
+  --stn-size-24: 24px;
+  --stn-size-28: 28px;
+  --stn-size-32: 32px;
+  --stn-size-36: 36px;
+  --stn-size-38: 38px;
+  --stn-size-40: 40px;
+  --stn-size-44: 44px;
+  --stn-size-56: 56px;
+  --stn-size-64: 64px;
+  --stn-size-80: 80px;
+  --stn-size-100: 100px;
+  --stn-size-120: 120px;
+  --stn-size-140: 140px;
+  --stn-size-160: 160px;
+  --stn-size-180: 180px;
+  --stn-size-200: 200px;
+  --stn-size-240: 240px;
+
+  --stn-radius-0: 0;
+  --stn-radius-2: 2px;
+  --stn-radius-4: 4px;
+  --stn-radius-6: 6px;
+  --stn-radius-8: 8px;
+  --stn-radius-10: 10px;
+  --stn-radius-12: 12px;
+  --stn-radius-16: 16px;
+  --stn-radius-circle: 999px;
+
+  /* 4. Elevation (z-index) & Motion & Breakpoints */
+  --stn-elevation-z-0: 0;
+  --stn-elevation-z-1: 100;
+  --stn-elevation-z-banner: 120;
+  --stn-elevation-z-dropdown: 150;
+  --stn-elevation-z-drawer: 180;
+  --stn-elevation-z-2: 200;
+  --stn-elevation-z-popover: 250;
+  --stn-elevation-z-toast: 300;
+
+  --stn-motion-duration-fast: 150ms;
+  --stn-motion-duration-normal: 250ms;
+  --stn-motion-duration-slow: 400ms;
+  --stn-motion-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --stn-motion-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --stn-motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --stn-bp-sm: 768px;
+  --stn-bp-md: 1024px;
+  --stn-bp-lg: 1280px;
+  --stn-bp-xl: 1440px;
+}
+
+/* Responsive Font Scale */
+@media (max-width: 1439px) {
+  :root { --stn-font-size-base: var(--stn-font-size-base-lg); }
+}
+@media (max-width: 1279px) {
+  :root { --stn-font-size-base: var(--stn-font-size-base-md); }
+}
+
+/* ==========================================================================
+   5. Semantic Tokens — DARK MODE (Default)
+   ========================================================================== */
+:root,
+[data-theme='dark'],
+[data-mode='dark'] {
+  color-scheme: dark;
+
+  /* Brand & Accent */
+  --stn-primary: var(--stn-blue-400);
+  --stn-secondary: var(--stn-purple-400);
+  --stn-on-color: var(--stn-static-white);
+  --stn-shade: var(--stn-gray-950);
+  --stn-focus-ring: var(--stn-blue-350);
+  --stn-focus-ring-width: 2px;
+  --stn-focus-ring-offset: 2px;
+
+  /* Gradients */
+  --stn-gradient-l0-background: linear-gradient(135deg, var(--stn-gray-750) 0%, var(--stn-gray-900) 100%);
+  --stn-gradient-main: linear-gradient(135deg, var(--stn-blue-300) 0%, var(--stn-purple-250) 100%);
+  --stn-gradient-primary: linear-gradient(135deg, var(--stn-blue-500) 0%, var(--stn-blue-350) 100%);
+  --stn-gradient-secondary: linear-gradient(135deg, var(--stn-purple-500) 0%, var(--stn-purple-300) 100%);
+
+  /* Severity & Feedback */
+  --stn-critical: var(--stn-red-400);
+  --stn-major: var(--stn-orange-250);
+  --stn-minor: var(--stn-yellow-300);
+  --stn-warning: var(--stn-teal-400);
+  --stn-grade-normal: var(--stn-green-400);
+  --stn-grade-neutral: var(--stn-gray-450);
+
+  --stn-feedback-success: var(--stn-green-400);
+  --stn-feedback-info: var(--stn-blue-400);
+  --stn-feedback-warning: var(--stn-yellow-400);
+  --stn-feedback-error: var(--stn-red-400);
+  --stn-feedback-discovery: var(--stn-purple-400);
+
+  --stn-severity-fg: var(--stn-static-white);
+  --stn-severity-critical-bg: color-mix(in srgb, var(--stn-red-400) 10%, transparent);
+  --stn-severity-critical-border: var(--stn-red-350);
+  --stn-severity-major-bg: color-mix(in srgb, var(--stn-orange-400) 10%, transparent);
+  --stn-severity-major-border: var(--stn-orange-350);
+  --stn-severity-minor-bg: color-mix(in srgb, var(--stn-yellow-350) 10%, transparent);
+  --stn-severity-minor-border: var(--stn-yellow-350);
+  --stn-severity-warning-bg: color-mix(in srgb, var(--stn-teal-400) 10%, transparent);
+  --stn-severity-warning-border: var(--stn-teal-350);
+
+  /* Text & Icon */
+  --stn-text-primary: var(--stn-gray-100);
+  --stn-text-secondary: var(--stn-gray-200);
+  --stn-text-tertiary: var(--stn-gray-400);
+  --stn-text-muted: var(--stn-gray-500);
+  --stn-text-re-primary: var(--stn-gray-850);
+  --stn-text-re-secondary: var(--stn-gray-750);
+  --stn-icon-fg: var(--stn-gray-200);
+  --stn-icon-fg-muted: var(--stn-gray-400);
+
+  /* Borders & Dividers */
+  --stn-border-subtle: var(--stn-gray-800);
+  --stn-border-strong: var(--stn-gray-700);
+  --stn-divider-border: var(--stn-gray-750);
+
+  /* Elevation Surfaces (L0 -> L1 -> L2) */
+  --stn-elevation-surface-0: var(--stn-gray-950);
+  --stn-elevation-surface-1: var(--stn-opacity-black-0);
+  --stn-elevation-surface-widget: var(--stn-gray-850);
+  --stn-elevation-surface-2: var(--stn-gray-800);
+  --stn-dim-bg: color-mix(in srgb, var(--stn-gray-950) 50%, transparent);
+  --stn-dim-blur: 4px;
+
+  /* Shadows */
+  --stn-shadow-1: 0 2px 4px 0 color-mix(in srgb, var(--stn-gray-900) 10%, transparent), 0 0 2px 0 color-mix(in srgb, var(--stn-gray-900) 5%, transparent);
+  --stn-shadow-2: 0 4px 8px 0 color-mix(in srgb, var(--stn-gray-900) 10%, transparent), 0 0 4px 0 color-mix(in srgb, var(--stn-gray-900) 5%, transparent);
+  --stn-shadow-3: 0 8px 12px 0 color-mix(in srgb, var(--stn-gray-900) 20%, transparent), 0 0 8px 0 color-mix(in srgb, var(--stn-gray-900) 5%, transparent);
+  --stn-shadow-4: 0 8px 28px 0 color-mix(in srgb, var(--stn-gray-900) 18%, transparent), 0 0 8px 0 color-mix(in srgb, var(--stn-gray-900) 8%, transparent);
+  --stn-widget-neumo-shadow: -2px -2px 4px 0 var(--stn-gray-750), 2px 2px 4px 0 var(--stn-gray-850);
+
+  /* Common Surface 5-Set */
+  --stn-surface-solid-bg: color-mix(in srgb, var(--stn-gray-850) 92%, transparent);
+  --stn-surface-solid-border: var(--stn-border-subtle);
+  --stn-surface-solid-shadow: var(--stn-widget-neumo-shadow);
+  --stn-surface-line-bg: transparent;
+  --stn-surface-line-border: var(--stn-gray-700);
+  --stn-surface-translucent-bg: color-mix(in srgb, var(--stn-gray-850) 28%, transparent);
+  --stn-surface-translucent-border: var(--stn-opacity-white-10);
+  --stn-surface-overlay-bg: var(--stn-opacity-black-45);
+  --stn-surface-overlay-border: color-mix(in srgb, var(--stn-static-white) 14%, transparent);
+  --stn-surface-overlay-shadow: 0 4px 20px 0 var(--stn-opacity-black-40);
+
+  /* Button */
+  --stn-btn-primary-bg: linear-gradient(90deg, var(--stn-blue-350) 0%, var(--stn-cobalt-350) 100%);
+  --stn-btn-primary-bg-hover: linear-gradient(90deg, var(--stn-blue-400) 0%, var(--stn-cobalt-400) 100%);
+  --stn-btn-primary-bg-pressed: linear-gradient(90deg, var(--stn-blue-450) 0%, var(--stn-cobalt-450) 100%);
+  --stn-btn-outlined-border: var(--stn-blue-250);
+  --stn-btn-outlined-border-hover: var(--stn-blue-350);
+  --stn-btn-outlined-bg: var(--stn-opacity-white-10);
+  --stn-btn-outlined-fg: var(--stn-blue-350);
+  --stn-btn-ghost-bg: var(--stn-opacity-white-5);
+  --stn-btn-ghost-bg-hover: var(--stn-opacity-white-10);
+  --stn-btn-ghost-bg-pressed: var(--stn-opacity-white-15);
+  --stn-btn-ghost-fg: var(--stn-gray-100);
+  --stn-btn-text-fg: var(--stn-text-secondary);
+  --stn-btn-text-fg-hover: var(--stn-primary);
+  --stn-btn-disabled-bg: var(--stn-gray-750);
+  --stn-btn-disabled-fg: var(--stn-gray-400);
+
+  /* Inputs & Form Controls */
+  --stn-input-bg: var(--stn-gray-900);
+  --stn-input-border: var(--stn-gray-600);
+  --stn-input-fg: var(--stn-gray-150);
+  --stn-input-placeholder: var(--stn-gray-400);
+  --stn-input-focus: 1px solid var(--stn-blue-300);
+  --stn-input-focus-bg: color-mix(in srgb, var(--stn-blue-250) 10%, transparent);
+  --stn-input-focus-fg: var(--stn-blue-300);
+  --stn-input-filled-bg: var(--stn-gray-900);
+  --stn-input-filled-border: transparent;
+  --stn-input-disabled-opacity: 0.55;
+
+  --stn-dropdown-menu-bg: var(--stn-gray-850);
+  --stn-dropdown-menu-border: var(--stn-gray-700);
+  --stn-dropdown-menu-hover-bg: var(--stn-gray-800);
+  --stn-dropdown-menu-shadow: 0 4px 12px var(--stn-opacity-black-25);
+
+  --stn-checkbox-bg: var(--stn-gray-900);
+  --stn-checkbox-border: var(--stn-gray-650);
+  --stn-checkbox-check: var(--stn-blue-350);
+  --stn-checkbox-label: var(--stn-gray-150);
+  --stn-radio-border: var(--stn-gray-650);
+  --stn-radio-checked-border: var(--stn-blue-250);
+  --stn-radio-dot: var(--stn-cyan-350);
+  --stn-switch-track: var(--stn-gray-600);
+  --stn-switch-track-checked: var(--stn-blue-400);
+  --stn-switch-thumb-bg: var(--stn-static-white);
+
+  /* Data Table */
+  --stn-table-th-bg: var(--stn-gray-750);
+  --stn-table-th-fg: var(--stn-gray-150);
+  --stn-table-th-border: var(--stn-gray-650);
+  --stn-table-td-fg: var(--stn-gray-50);
+  --stn-table-border: var(--stn-gray-700);
+  --stn-table-row-hover: var(--stn-gray-900);
+  --stn-table-row-selected: var(--stn-blue-400);
+  --stn-table-row-visited: var(--stn-purple-500);
+  --stn-table-row-highlighted: var(--stn-teal-250);
+
+  /* Card & Overlays */
+  --stn-card-bg-flat: var(--stn-gray-850);
+  --stn-card-bg-flat-hover: var(--stn-gray-800);
+  --stn-card-bg-elevated: var(--stn-gray-800);
+  --stn-card-bg-floating: color-mix(in srgb, var(--stn-gray-750) 90%, transparent);
+  --stn-card-border-color: var(--stn-gray-700);
+  --stn-card-border-hover: var(--stn-gray-600);
+  --stn-card-shadow: var(--stn-shadow-2);
+  --stn-card-shadow-hover: var(--stn-shadow-3);
+
+  --stn-pop-surface: var(--stn-gray-850);
+  --stn-pop-border: var(--stn-gray-700);
+  --stn-pop-divider: var(--stn-gray-700);
+  --stn-pop-title: var(--stn-static-white);
+  --stn-pop-shadow: 0 0 10px var(--stn-opacity-black-100);
+  --stn-drawer-bg: var(--stn-gray-850);
+  --stn-drawer-border: var(--stn-gray-600);
+  --stn-toast-bg: var(--stn-gray-850);
+  --stn-toast-color: var(--stn-static-white);
+  --stn-toast-border: var(--stn-gray-650);
+  --stn-tooltip-bg-neutral: var(--stn-gray-700);
+  --stn-tooltip-fg-neutral: var(--stn-static-white);
+
+  /* Navigation, Pagination, Badge & Scrollbar */
+  --stn-side-nav-bg: var(--stn-gray-900);
+  --stn-side-nav-border: var(--stn-gray-800);
+  --stn-side-nav-shadow: 1px 1px 10px 0 var(--stn-gray-850);
+  --stn-nav-menu-fg: var(--stn-gray-250);
+  --stn-nav-menu-hover-bg: color-mix(in srgb, var(--stn-gray-700) 16%, transparent);
+  --stn-nav-menu-active-bg: var(--stn-opacity-black-10);
+  --stn-nav-menu-active-border: var(--stn-blue-350);
+  --stn-side-nav-item-active-fg: var(--stn-blue-350);
+
+  --stn-pagination-color: var(--stn-gray-50);
+  --stn-pagination-active-bg: var(--stn-opacity-white-10);
+  --stn-pagination-active-color: var(--stn-gray-50);
+  --stn-badge-subtle-bg: var(--stn-opacity-white-10);
+  --stn-scroll-track: var(--stn-opacity-white-5);
+  --stn-scroll-thumb: var(--stn-gray-650);
+  --stn-scroll-thumb-hover: var(--stn-gray-550);
+
+  /* Domain Semantic Tokens — Optical Routing Diagram & Chart Ramp */
+  --stn-routing-canvas-bg: var(--stn-gray-950);
+  --stn-routing-node-bg: color-mix(in srgb, var(--stn-blue-700) 24%, var(--stn-gray-850));
+  --stn-routing-node-border: var(--stn-blue-600);
+  --stn-routing-card-bg: var(--stn-gray-800);
+  --stn-routing-card-passive-bg: var(--stn-gray-750);
+  --stn-routing-card-border: var(--stn-gray-600);
+  --stn-routing-working-stroke: var(--stn-blue-350);
+  --stn-routing-protection-stroke: var(--stn-purple-300);
+  --stn-routing-fiber-stroke: var(--stn-green-350);
+  --stn-routing-port-bg: var(--stn-green-350);
+  --stn-routing-port-border: var(--stn-gray-900);
+  --stn-routing-meta-fg: var(--stn-gray-300);
+
+  --stn-chart-series-1: var(--stn-blue-350);
+  --stn-chart-series-2: var(--stn-cyan-350);
+  --stn-chart-series-3: var(--stn-purple-300);
+  --stn-chart-series-4: var(--stn-teal-300);
+  --stn-chart-series-5: var(--stn-green-350);
+  --stn-chart-series-6: var(--stn-yellow-300);
+  --stn-chart-series-7: var(--stn-red-350);
+}
+
+/* ==========================================================================
+   6. Semantic Tokens — LIGHT MODE ([data-mode='light'])
+   ========================================================================== */
+[data-theme='light'],
+[data-mode='light'] {
+  color-scheme: light;
+
+  /* Brand & Accent */
+  --stn-primary: var(--stn-blue-500);
+  --stn-secondary: var(--stn-purple-500);
+  --stn-focus-ring: var(--stn-blue-500);
+
+  /* Gradients */
+  --stn-gradient-l0-background: linear-gradient(224.38deg, color-mix(in srgb, var(--stn-gray-50) 50%, transparent) 0%, color-mix(in srgb, var(--stn-gray-25) 50%, transparent) 67.15%), linear-gradient(90deg, var(--stn-gray-25) 0%, var(--stn-gray-25) 100%);
+  --stn-gradient-main: linear-gradient(135deg, var(--stn-blue-400) 0%, var(--stn-purple-400) 100%);
+  --stn-gradient-primary: linear-gradient(135deg, var(--stn-blue-600) 0%, var(--stn-blue-400) 100%);
+  --stn-gradient-secondary: linear-gradient(135deg, var(--stn-purple-600) 0%, var(--stn-purple-400) 100%);
+
+  /* Severity & Feedback */
+  --stn-critical: var(--stn-red-500);
+  --stn-major: var(--stn-orange-400);
+  --stn-minor: var(--stn-yellow-400);
+  --stn-warning: var(--stn-teal-500);
+  --stn-grade-normal: var(--stn-green-500);
+
+  --stn-feedback-success: var(--stn-green-500);
+  --stn-feedback-info: var(--stn-blue-500);
+  --stn-feedback-warning: var(--stn-yellow-400);
+  --stn-feedback-error: var(--stn-red-500);
+  --stn-feedback-discovery: var(--stn-purple-500);
+
+  --stn-severity-fg: var(--stn-gray-750);
+  --stn-severity-critical-bg: var(--stn-red-50);
+  --stn-severity-critical-border: var(--stn-red-300);
+  --stn-severity-major-bg: var(--stn-orange-50);
+  --stn-severity-major-border: var(--stn-orange-300);
+  --stn-severity-minor-bg: var(--stn-yellow-50);
+  --stn-severity-minor-border: var(--stn-yellow-500);
+  --stn-severity-warning-bg: var(--stn-teal-50);
+  --stn-severity-warning-border: var(--stn-teal-300);
+
+  /* Text & Icon */
+  --stn-text-primary: var(--stn-gray-900);
+  --stn-text-secondary: var(--stn-gray-500);
+  --stn-text-tertiary: var(--stn-gray-500);
+  --stn-text-muted: var(--stn-gray-400);
+  --stn-text-re-primary: var(--stn-static-white);
+  --stn-text-re-secondary: var(--stn-gray-100);
+  --stn-icon-fg: var(--stn-gray-600);
+  --stn-icon-fg-muted: var(--stn-gray-400);
+
+  /* Borders & Dividers */
+  --stn-border-subtle: var(--stn-gray-200);
+  --stn-border-strong: var(--stn-gray-300);
+  --stn-divider-border: var(--stn-gray-200);
+
+  /* Elevation Surfaces */
+  --stn-elevation-surface-0: var(--stn-gray-25);
+  --stn-elevation-surface-widget: var(--stn-static-white);
+  --stn-elevation-surface-2: var(--stn-static-white);
+  --stn-dim-bg: color-mix(in srgb, var(--stn-gray-900) 20%, transparent);
+  --stn-dim-blur: 2px;
+  --stn-widget-neumo-shadow: -2px -2px 4px 0 var(--stn-gray-75), 2px 2px 4px 0 var(--stn-gray-100);
+
+  /* Common Surface 5-Set */
+  --stn-surface-solid-bg: color-mix(in srgb, var(--stn-static-white) 92%, transparent);
+  --stn-surface-solid-border: var(--stn-border-subtle);
+  --stn-surface-solid-shadow: var(--stn-widget-neumo-shadow);
+  --stn-surface-line-border: var(--stn-gray-150);
+  --stn-surface-translucent-bg: color-mix(in srgb, var(--stn-static-white) 24%, transparent);
+  --stn-surface-translucent-border: color-mix(in srgb, var(--stn-gray-400) 35%, transparent);
+  --stn-surface-overlay-bg: var(--stn-opacity-white-40);
+  --stn-surface-overlay-border: var(--stn-static-white);
+  --stn-surface-overlay-shadow: var(--stn-widget-neumo-shadow);
+
+  /* Button */
+  --stn-btn-primary-bg: linear-gradient(90deg, var(--stn-blue-500) 0%, var(--stn-cobalt-450) 100%);
+  --stn-btn-primary-bg-hover: linear-gradient(90deg, var(--stn-blue-550) 0%, var(--stn-cobalt-500) 100%);
+  --stn-btn-primary-bg-pressed: linear-gradient(90deg, var(--stn-blue-600) 0%, var(--stn-cobalt-550) 100%);
+  --stn-btn-ghost-bg: var(--stn-gray-25);
+  --stn-btn-ghost-bg-hover: var(--stn-gray-50);
+  --stn-btn-ghost-bg-pressed: var(--stn-gray-75);
+  --stn-btn-ghost-fg: var(--stn-gray-650);
+  --stn-btn-disabled-bg: var(--stn-gray-100);
+  --stn-btn-disabled-fg: var(--stn-gray-400);
+
+  /* Inputs & Form Controls */
+  --stn-input-bg: var(--stn-static-white);
+  --stn-input-border: var(--stn-gray-200);
+  --stn-input-fg: var(--stn-gray-600);
+  --stn-input-focus: 2px solid var(--stn-gray-200);
+  --stn-input-focus-bg: var(--stn-static-white);
+  --stn-input-focus-fg: var(--stn-gray-600);
+  --stn-input-filled-bg: var(--stn-gray-50);
+
+  --stn-dropdown-menu-bg: var(--stn-static-white);
+  --stn-dropdown-menu-border: var(--stn-gray-200);
+  --stn-dropdown-menu-hover-bg: var(--stn-gray-100);
+  --stn-dropdown-menu-shadow: 0 4px 12px var(--stn-opacity-black-15);
+
+  --stn-checkbox-bg: var(--stn-static-white);
+  --stn-checkbox-border: var(--stn-gray-200);
+  --stn-checkbox-label: var(--stn-gray-650);
+  --stn-radio-border: var(--stn-gray-200);
+  --stn-switch-track: var(--stn-gray-300);
+
+  /* Data Table */
+  --stn-table-th-bg: var(--stn-gray-75);
+  --stn-table-th-fg: var(--stn-gray-700);
+  --stn-table-th-border: color-mix(in srgb, var(--stn-gray-250) 30%, transparent);
+  --stn-table-td-fg: var(--stn-gray-750);
+  --stn-table-border: var(--stn-gray-100);
+  --stn-table-row-hover: var(--stn-gray-25);
+
+  /* Card & Overlays */
+  --stn-card-bg-flat: var(--stn-gray-75);
+  --stn-card-bg-flat-hover: var(--stn-gray-100);
+  --stn-card-bg-elevated: var(--stn-static-white);
+  --stn-card-bg-floating: var(--stn-static-white);
+  --stn-card-border-color: var(--stn-border-subtle);
+  --stn-card-border-hover: var(--stn-gray-300);
+
+  --stn-pop-surface: var(--stn-static-white);
+  --stn-pop-border: var(--stn-gray-150);
+  --stn-pop-divider: var(--stn-gray-200);
+  --stn-pop-title: var(--stn-gray-900);
+  --stn-pop-shadow: 0 0 12px color-mix(in srgb, var(--stn-static-black) 12%, transparent);
+  --stn-drawer-bg: var(--stn-static-white);
+  --stn-drawer-border: var(--stn-border-subtle);
+  --stn-toast-bg: var(--stn-static-white);
+  --stn-toast-color: var(--stn-gray-900);
+  --stn-toast-border: var(--stn-gray-200);
+  --stn-tooltip-bg-neutral: var(--stn-gray-600);
+
+  /* Navigation, Pagination, Badge & Scrollbar */
+  --stn-side-nav-bg: var(--stn-opacity-white-95);
+  --stn-side-nav-border: var(--stn-gray-150);
+  --stn-side-nav-shadow: 1px 1px 10px 0 var(--stn-gray-150);
+  --stn-nav-menu-fg: var(--stn-gray-700);
+  --stn-nav-menu-hover-bg: color-mix(in srgb, var(--stn-gray-200) 16%, transparent);
+  --stn-nav-menu-active-bg: var(--stn-opacity-white-65);
+  --stn-side-nav-item-active-fg: var(--stn-blue-500);
+
+  --stn-pagination-color: var(--stn-gray-700);
+  --stn-pagination-active-bg: var(--stn-opacity-black-5);
+  --stn-pagination-active-color: var(--stn-gray-900);
+  --stn-badge-subtle-bg: var(--stn-opacity-black-5);
+  --stn-scroll-track: var(--stn-opacity-black-5);
+  --stn-scroll-thumb: var(--stn-gray-400);
+  --stn-scroll-thumb-hover: var(--stn-gray-500);
+
+  /* Domain Semantic Tokens — Optical Routing Diagram & Chart Ramp (Light) */
+  --stn-routing-canvas-bg: var(--stn-gray-25);
+  --stn-routing-node-bg: var(--stn-blue-50);
+  --stn-routing-node-border: var(--stn-blue-250);
+  --stn-routing-card-bg: var(--stn-static-white);
+  --stn-routing-card-passive-bg: var(--stn-gray-50);
+  --stn-routing-card-border: var(--stn-gray-250);
+  --stn-routing-working-stroke: var(--stn-blue-500);
+  --stn-routing-protection-stroke: var(--stn-purple-500);
+  --stn-routing-fiber-stroke: var(--stn-green-500);
+  --stn-routing-port-bg: var(--stn-green-400);
+  --stn-routing-port-border: var(--stn-static-white);
+  --stn-routing-meta-fg: var(--stn-gray-550);
+
+  --stn-chart-series-1: var(--stn-blue-500);
+  --stn-chart-series-2: var(--stn-cyan-400);
+  --stn-chart-series-3: var(--stn-purple-500);
+  --stn-chart-series-4: var(--stn-teal-500);
+  --stn-chart-series-5: var(--stn-green-500);
+  --stn-chart-series-6: var(--stn-yellow-500);
+  --stn-chart-series-7: var(--stn-red-500);
+}

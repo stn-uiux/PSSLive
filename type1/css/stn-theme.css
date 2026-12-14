@@ -1,0 +1,1251 @@
+/* ==========================================================================
+   STN Design System — Minimal-Diff Theme Layer for PSS Live
+   Applies STN Section 3 & 4 recipes strictly via --stn-* semantic tokens.
+   Zero raw hex/rgb/rgba color literals; Dark default + Light via [data-theme].
+   Uses :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) so all
+   rules cleanly outrank legacy skin.css selectors while staying skin-agnostic.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Legacy Variable Bridge (remaps legacy PSS Live skin tokens to --stn-*)
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) {
+  --bg: var(--stn-elevation-surface-0);
+  --panel: var(--stn-elevation-surface-widget);
+  --card: var(--stn-elevation-surface-widget);
+  --ink: var(--stn-text-primary);
+  --muted: var(--stn-text-tertiary);
+  --line: var(--stn-border-subtle);
+  --accent: var(--stn-primary);
+  --accent-soft: color-mix(in srgb, var(--stn-primary) 14%, transparent);
+  --nav: var(--stn-primary);
+  --nav-ink: var(--stn-on-color);
+  --sk-soft: var(--stn-card-bg-elevated);
+  --sk-accentink: var(--stn-on-color);
+  --ok: var(--stn-feedback-success);
+  --ok-soft: color-mix(in srgb, var(--stn-feedback-success) 14%, transparent);
+  --warn: var(--stn-major);
+  --warn-soft: var(--stn-severity-major-bg);
+  --crit: var(--stn-critical);
+  --crit-soft: var(--stn-severity-critical-bg);
+  --font-body: var(--stn-font-body);
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) {
+  color-scheme: dark;
+}
+
+:is(html[data-theme='light'], html[data-mode='light'], html[data-skin][data-theme='light'][data-tone]) {
+  color-scheme: light;
+}
+
+/* --------------------------------------------------------------------------
+   2. Page Base & Custom Scrollbar (Section 4.1)
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body {
+  background-color: var(--stn-elevation-surface-0);
+  background-image: var(--stn-gradient-l0-background);
+  background-attachment: fixed;
+  color: var(--stn-text-primary);
+  font-family: var(--stn-font-body);
+  font-size: var(--stn-text-body-md-size);
+  line-height: var(--stn-line-height-default);
+  -webkit-font-smoothing: antialiased;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) :focus-visible {
+  outline: var(--stn-focus-ring-width) solid var(--stn-focus-ring);
+  outline-offset: var(--stn-focus-ring-offset);
+}
+
+::-webkit-scrollbar {
+  width: var(--stn-space-8);
+  height: var(--stn-space-8);
+  background: var(--stn-scroll-track);
+}
+::-webkit-scrollbar-track {
+  background: var(--stn-scroll-track);
+  border-radius: var(--stn-radius-circle);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--stn-scroll-thumb);
+  border-radius: var(--stn-radius-4);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--stn-scroll-thumb-hover);
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   3. Top Header, Breadcrumb, Navigation & Mega-Menu (Section 4.13 & 4.4)
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top {
+  background: var(--stn-side-nav-bg);
+  border-bottom: var(--stn-size-1) solid var(--stn-border-subtle);
+  box-shadow: var(--stn-shadow-1);
+  z-index: var(--stn-elevation-z-1);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top .nav {
+  min-height: var(--stn-size-44);
+  height: var(--stn-size-44);
+  padding: 0 var(--stn-space-24) 0 0;
+  background: transparent;
+  color: var(--stn-text-primary);
+  border-bottom: var(--stn-size-1) solid var(--stn-border-subtle);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top .brand {
+  padding-left: 0 !important;
+  align-items: stretch;
+  align-self: stretch;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top h1 {
+  background: var(--stn-btn-primary-bg);
+  color: var(--stn-on-color);
+  font-family: var(--stn-font-display);
+  font-size: var(--stn-text-title-sm-size);
+  font-weight: var(--stn-font-weight-bold);
+  letter-spacing: -0.02em;
+  padding: 0 var(--stn-space-20);
+  display: flex;
+  align-items: center;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top .navr {
+  gap: var(--stn-space-8);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) header.top #verTag {
+  color: var(--stn-text-tertiary) !important;
+  font-size: var(--stn-text-caption-md-size) !important;
+  font-weight: var(--stn-font-weight-medium) !important;
+  margin-right: var(--stn-space-4) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .toplive {
+  gap: var(--stn-space-8);
+}
+
+/* 8px-aligned 32px md header controls */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .usrchip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--stn-space-6);
+  height: var(--stn-size-32);
+  padding: 0 var(--stn-space-12);
+  border-radius: var(--stn-radius-circle) !important;
+  border: var(--stn-size-1) solid var(--stn-border-subtle);
+  background: var(--stn-btn-ghost-bg);
+  color: var(--stn-text-primary);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-medium);
+  transition: background var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    border-color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .usrchip:hover,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .usrchip[aria-expanded='true'] {
+  background: var(--stn-btn-ghost-bg-hover);
+  border-color: var(--stn-border-strong);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .toplive .btn.topalm {
+  height: var(--stn-size-32);
+  min-width: auto;
+  padding: 0 var(--stn-space-12);
+  gap: var(--stn-space-6);
+  border-radius: var(--stn-radius-circle) !important;
+  background: var(--stn-btn-ghost-bg);
+  border: var(--stn-size-1) solid var(--stn-border-subtle);
+  color: var(--stn-text-primary);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-semibold);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .toplive .btn.topalm:hover {
+  background: var(--stn-btn-ghost-bg-hover);
+  border-color: var(--stn-border-strong);
+}
+
+/* Severity 4-Grade Badges in Header Alarms Pill (Section 4.9) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .topalm .ac {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--stn-size-20);
+  height: var(--stn-size-20);
+  padding: 0 var(--stn-space-6);
+  border-radius: var(--stn-radius-circle);
+  font-family: var(--stn-font-number);
+  font-size: var(--stn-text-caption-sm-size);
+  font-weight: var(--stn-font-weight-bold);
+  line-height: var(--stn-line-height-tight);
+  color: var(--stn-severity-fg);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .topalm .ac.cr {
+  background: var(--stn-severity-critical-bg);
+  border: var(--stn-size-1) solid var(--stn-severity-critical-border);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .topalm .ac.mj {
+  background: var(--stn-severity-major-bg);
+  border: var(--stn-size-1) solid var(--stn-severity-major-border);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .topalm .ac.mn {
+  background: var(--stn-severity-minor-bg);
+  border: var(--stn-size-1) solid var(--stn-severity-minor-border);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .topalm .ac.wr {
+  background: var(--stn-severity-warning-bg);
+  border: var(--stn-size-1) solid var(--stn-severity-warning-border);
+}
+
+/* Breadcrumb + Top Navigation Bar */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .crumb {
+  min-height: var(--stn-size-44);
+  padding: 0 var(--stn-space-24);
+  gap: var(--stn-space-16);
+  background: transparent;
+  border-bottom: 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .bcw {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--stn-space-4) 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .crumb .bc {
+  font-size: var(--stn-text-caption-md-size);
+  color: var(--stn-text-tertiary);
+  line-height: var(--stn-line-height-reading-3);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .crumb .pt {
+  font-size: var(--stn-text-title-sm-size);
+  font-weight: var(--stn-font-weight-semibold);
+  color: var(--stn-text-primary);
+  line-height: var(--stn-line-height-snug);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar {
+  margin-left: var(--stn-space-8);
+  padding: var(--stn-space-6) 0;
+  gap: var(--stn-space-4);
+  border-left: none;
+  align-items: center;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar button {
+  min-height: var(--stn-size-32);
+  height: var(--stn-size-32);
+  padding: 0 var(--stn-space-14);
+  border: none;
+  border-right: none;
+  border-radius: var(--stn-radius-8);
+  background: transparent;
+  color: var(--stn-nav-menu-fg);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-semibold);
+  letter-spacing: 0.02em;
+  transition: background var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar button:hover {
+  background: var(--stn-nav-menu-hover-bg);
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar button.cur {
+  background: var(--stn-nav-menu-active-bg);
+  color: var(--stn-side-nav-item-active-fg);
+  box-shadow: inset 0 -2px 0 var(--stn-nav-menu-active-border);
+  font-weight: var(--stn-font-weight-bold);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mbar button[aria-expanded='true'] {
+  background: var(--stn-btn-primary-bg);
+  color: var(--stn-on-color);
+  box-shadow: none;
+}
+
+/* Mega-Menu Dropdown (Section 4.4) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mega {
+  background: var(--stn-dropdown-menu-bg);
+  border: var(--stn-size-1) solid var(--stn-dropdown-menu-border);
+  border-top: var(--stn-size-2) solid var(--stn-primary);
+  border-radius: var(--stn-radius-10);
+  box-shadow: var(--stn-shadow-4);
+  z-index: var(--stn-elevation-z-dropdown);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mpane {
+  padding: var(--stn-space-12) var(--stn-space-20) var(--stn-space-16);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mpane section {
+  border-bottom: var(--stn-size-1) solid var(--stn-divider-border);
+  padding: var(--stn-space-12) 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mpane section:last-child {
+  border-bottom: 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mpane h5 {
+  margin: 0 0 var(--stn-space-8);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-bold);
+  color: var(--stn-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mi {
+  padding: var(--stn-space-8) var(--stn-space-10);
+  border-radius: var(--stn-radius-6) !important;
+  color: var(--stn-text-primary);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-medium);
+  transition: background var(--stn-motion-duration-fast) var(--stn-motion-ease-standard);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mi small {
+  color: var(--stn-text-tertiary);
+  font-size: var(--stn-text-caption-md-size);
+  font-weight: var(--stn-font-weight-regular);
+  margin-top: var(--stn-space-2);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .mi:hover {
+  background: var(--stn-dropdown-menu-hover-bg);
+  color: var(--stn-primary);
+}
+
+/* --------------------------------------------------------------------------
+   4. Main Workspace Surface & Line Tabs (Section 4.7 & 4.8)
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) main.grid {
+  padding: var(--stn-space-16) var(--stn-space-24) var(--stn-space-24);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) section.card {
+  background: var(--stn-elevation-surface-widget);
+  border: var(--stn-size-1) solid var(--stn-border-subtle);
+  border-radius: var(--stn-radius-12) !important;
+  box-shadow: var(--stn-shadow-2);
+  overflow: hidden;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #vtabs.tabs {
+  position: static;
+  top: auto;
+  background: var(--stn-elevation-surface-widget);
+  border-bottom: var(--stn-size-1) solid var(--stn-border-subtle);
+  padding: 0 var(--stn-space-20);
+  gap: var(--stn-space-4);
+  align-items: center;
+  border-radius: 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs [role='tab'].vt {
+  flex: 0 1 200px;
+  height: var(--stn-size-38);
+  padding: 0 var(--stn-space-12) 0 var(--stn-space-16);
+  margin: 0;
+  border: 0;
+  border-right: 0;
+  border-top: 0;
+  border-bottom: var(--stn-size-2) solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--stn-text-tertiary);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-medium);
+  transition: color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    background var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    border-color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs [role='tab'].vt:hover {
+  background: var(--stn-nav-menu-hover-bg);
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs [role='tab'].vt[aria-selected='true'] {
+  background: transparent;
+  color: var(--stn-primary);
+  border-top: 0;
+  border-bottom: var(--stn-size-2) solid var(--stn-primary);
+  font-weight: var(--stn-font-weight-semibold);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs .vt .x {
+  width: var(--stn-size-20);
+  height: var(--stn-size-20);
+  border-radius: var(--stn-radius-circle);
+  color: var(--stn-icon-fg-muted);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .tabs .vt .x:hover {
+  background: var(--stn-severity-critical-bg);
+  color: var(--stn-critical);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .view {
+  padding: var(--stn-space-20) var(--stn-space-24);
+  max-height: none;
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   5. Buttons — 8px Height Scale & STN Signature Primary Pill (Section 4.2)
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--stn-space-6);
+  height: var(--stn-size-32);
+  min-width: 60px;
+  padding: 0 var(--stn-space-16);
+  border-radius: var(--stn-radius-circle) !important;
+  border: var(--stn-size-1) solid var(--stn-border-subtle);
+  background: var(--stn-btn-ghost-bg);
+  color: var(--stn-btn-ghost-fg);
+  font-family: var(--stn-font-body);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-medium);
+  line-height: var(--stn-line-height-tight);
+  cursor: pointer;
+  transition: background var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    border-color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .btn:hover {
+  background: var(--stn-btn-ghost-bg-hover);
+  border-color: var(--stn-border-strong);
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .btn:active {
+  background: var(--stn-btn-ghost-bg-pressed);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .btn:disabled {
+  background: var(--stn-btn-disabled-bg);
+  color: var(--stn-btn-disabled-fg);
+  border-color: transparent;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .btn.small {
+  height: var(--stn-size-32);
+  padding: 0 var(--stn-space-14);
+  font-size: var(--stn-text-body-sm-size);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .btn.primary {
+  border: none;
+  background: var(--stn-btn-primary-bg);
+  color: var(--stn-on-color);
+  font-weight: var(--stn-font-weight-semibold);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .btn.primary:hover {
+  background: var(--stn-btn-primary-bg-hover);
+  color: var(--stn-on-color);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .btn.primary:active {
+  background: var(--stn-btn-primary-bg-pressed);
+}
+
+/* --------------------------------------------------------------------------
+   6. Dashboard Screen — L1 Widgets & Semantic Segmented Bars (Section 4.7)
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dash {
+  padding: 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dashh {
+  margin: 0 0 var(--stn-space-16);
+  padding-bottom: var(--stn-space-12);
+  border-bottom: var(--stn-size-1) solid var(--stn-divider-border);
+  gap: var(--stn-space-12);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dashh b {
+  font-size: var(--stn-text-title-lg-size);
+  font-weight: var(--stn-font-weight-bold);
+  color: var(--stn-text-primary);
+  letter-spacing: -0.02em;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dashh .note,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .note {
+  font-size: var(--stn-text-caption-md-size);
+  color: var(--stn-text-tertiary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dashg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stn-space-12);
+  border: none;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.1fr) 136px 3fr;
+  align-items: center;
+  gap: var(--stn-space-4) var(--stn-space-20);
+  padding: var(--stn-space-16) var(--stn-space-20);
+  background: var(--stn-card-bg-flat);
+  border: var(--stn-size-1) solid var(--stn-card-border-color) !important;
+  border-radius: var(--stn-radius-10) !important;
+  box-shadow: var(--stn-shadow-1);
+  transition: background var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    border-color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    box-shadow var(--stn-motion-duration-fast) var(--stn-motion-ease-standard);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dashg .dcard:first-child {
+  border-top: var(--stn-size-1) solid var(--stn-card-border-color) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:hover {
+  background: var(--stn-card-bg-flat-hover);
+  border-color: var(--stn-card-border-hover) !important;
+  box-shadow: var(--stn-card-shadow-hover);
+}
+
+@media (max-width: 1100px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard {
+    grid-template-columns: 1fr;
+  }
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dct {
+  font-size: var(--stn-text-title-sm-size);
+  font-weight: var(--stn-font-weight-semibold);
+  color: var(--stn-text-primary);
+  line-height: var(--stn-line-height-snug);
+  border-bottom: 0;
+  transition: color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dct:hover {
+  color: var(--stn-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcs {
+  font-size: var(--stn-text-caption-md-size);
+  color: var(--stn-text-tertiary);
+  line-height: var(--stn-line-height-reading-3);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skn {
+  gap: var(--stn-space-6);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skn b {
+  font-family: var(--stn-font-number);
+  font-size: var(--stn-text-heading-lg-size);
+  font-weight: var(--stn-font-weight-bold);
+  color: var(--stn-text-primary);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skn i {
+  font-family: var(--stn-font-number);
+  font-size: var(--stn-text-title-md-size);
+  font-weight: var(--stn-font-weight-medium);
+  color: var(--stn-text-tertiary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skbar {
+  height: var(--stn-space-12);
+  gap: var(--stn-space-2);
+  border-radius: var(--stn-radius-circle);
+  overflow: hidden;
+  background: var(--stn-border-subtle);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skbar > div {
+  border-radius: var(--stn-radius-2);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skl {
+  margin-top: var(--stn-space-10);
+  gap: var(--stn-space-6) var(--stn-space-20);
+  font-size: var(--stn-text-caption-md-size);
+  color: var(--stn-text-secondary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skl span {
+  gap: var(--stn-space-6);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skl i {
+  width: var(--stn-space-8);
+  height: var(--stn-space-8);
+  border-radius: var(--stn-radius-circle);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skl b {
+  color: var(--stn-text-primary);
+  font-family: var(--stn-font-number);
+  font-weight: var(--stn-font-weight-semibold);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .skl em {
+  color: var(--stn-text-tertiary);
+  font-family: var(--stn-font-number);
+}
+
+/* Map Dashboard Segmented Bars & Legends to STN Semantic Tokens (Zero JS edits) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skbar > div:nth-child(1),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skl > span:nth-child(1) i {
+  background: var(--stn-critical) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skbar > div:nth-child(2),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skl > span:nth-child(2) i {
+  background: var(--stn-major) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skbar > div:nth-child(3),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skl > span:nth-child(3) i {
+  background: var(--stn-minor) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skbar > div:nth-child(4),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:first-child .skl > span:nth-child(4) i {
+  background: var(--stn-warning) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skbar > div:nth-child(1),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skl > span:nth-child(1) i {
+  background: var(--stn-chart-series-1) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skbar > div:nth-child(2),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skl > span:nth-child(2) i {
+  background: var(--stn-chart-series-2) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skbar > div:nth-child(3),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skl > span:nth-child(3) i {
+  background: var(--stn-chart-series-3) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skbar > div:nth-child(4),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skl > span:nth-child(4) i {
+  background: var(--stn-chart-series-4) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skbar > div:nth-child(5),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skl > span:nth-child(5) i {
+  background: var(--stn-chart-series-5) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skbar > div:nth-child(6),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skl > span:nth-child(6) i {
+  background: var(--stn-chart-series-6) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skbar > div:nth-child(7),
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .dcard:not(:first-child) .skl > span:nth-child(7) i {
+  background: var(--stn-chart-series-7) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Services Screen — Filter Bar, Status Tabs & STN Signature Data Table
+      (Section 4.12, 4.8, 4.6, 4.5, 4.4)
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndsv {
+  background: var(--stn-surface-solid-bg);
+  border: var(--stn-size-1) solid var(--stn-surface-solid-border);
+  border-radius: var(--stn-radius-8);
+  padding: var(--stn-space-12) var(--stn-space-16);
+  box-shadow: var(--stn-surface-solid-shadow);
+  margin-bottom: var(--stn-space-12);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndsv b {
+  font-size: var(--stn-text-body-md-size);
+  font-weight: var(--stn-font-weight-semibold);
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndrad {
+  gap: var(--stn-space-16);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndrad label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--stn-space-6);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-medium);
+  color: var(--stn-text-secondary);
+  cursor: pointer;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) input[type='checkbox'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) input[type='radio'] {
+  accent-color: var(--stn-primary);
+  cursor: pointer;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndtabs {
+  background: var(--stn-card-bg-flat);
+  border: var(--stn-size-1) solid var(--stn-border-subtle);
+  border-radius: var(--stn-radius-8);
+  overflow: hidden;
+  margin-bottom: var(--stn-space-12);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndtabs button {
+  padding: var(--stn-space-10) var(--stn-space-16);
+  border-right: var(--stn-size-1) solid var(--stn-border-subtle);
+  border-bottom: var(--stn-size-2) solid transparent;
+  background: transparent;
+  color: var(--stn-text-tertiary);
+  font-size: var(--stn-text-caption-md-size);
+  font-weight: var(--stn-font-weight-medium);
+  transition: background var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndtabs button:last-child {
+  border-right: 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndtabs button:hover {
+  background: var(--stn-card-bg-flat-hover);
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndtabs button small {
+  font-family: var(--stn-font-number);
+  font-size: var(--stn-text-title-lg-size);
+  font-weight: var(--stn-font-weight-bold);
+  color: var(--stn-text-primary);
+  margin-top: var(--stn-space-2);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cn .ndtabs button[aria-selected='true'] {
+  background: var(--stn-card-bg-elevated);
+  color: var(--stn-primary);
+  border-bottom-color: var(--stn-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cntb {
+  padding: var(--stn-space-8) 0;
+  gap: var(--stn-space-8);
+  border-bottom: 0;
+  margin-bottom: var(--stn-space-8);
+}
+
+/* 8px-aligned 32px Toolbar Icon Buttons */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--stn-size-32);
+  height: var(--stn-size-32);
+  padding: 0;
+  border-radius: var(--stn-radius-6) !important;
+  border: var(--stn-size-1) solid var(--stn-border-subtle);
+  background: var(--stn-btn-ghost-bg);
+  color: var(--stn-icon-fg);
+  font-size: var(--stn-text-body-md-size);
+  transition: background var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    border-color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard),
+    color var(--stn-motion-duration-fast) var(--stn-motion-ease-standard);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnbtn:hover,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnbtn.on {
+  background: var(--stn-btn-ghost-bg-hover);
+  border-color: var(--stn-primary);
+  color: var(--stn-primary);
+}
+
+/* STN Core Signature Data Table (Section 4.6) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cntw {
+  background: transparent;
+  border: 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  background: transparent;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt thead tr:first-child th {
+  height: var(--stn-size-36);
+  padding: var(--stn-space-4) var(--stn-space-8);
+  background: var(--stn-table-th-bg);
+  color: var(--stn-table-th-fg);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-semibold);
+  border: none;
+  position: relative;
+  white-space: nowrap;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt thead tr:first-child th:first-child {
+  border-top-left-radius: var(--stn-radius-8);
+  border-bottom-left-radius: var(--stn-radius-8);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt thead tr:first-child th:last-child {
+  border-top-right-radius: var(--stn-radius-8);
+  border-bottom-right-radius: var(--stn-radius-8);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt thead tr:first-child th:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: var(--stn-space-8);
+  bottom: var(--stn-space-8);
+  right: 0;
+  border-right: var(--stn-size-1) solid var(--stn-table-th-border);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt .cnsa {
+  color: var(--stn-text-tertiary);
+}
+
+/* Inline Column Filter Row (Section 4.3 TextField) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt .cnfr th {
+  background: transparent;
+  padding: var(--stn-space-6) var(--stn-space-4);
+  border-bottom: var(--stn-size-1) solid var(--stn-table-border);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt .cnfr input {
+  width: 100%;
+  height: var(--stn-size-32);
+  padding: 0 var(--stn-space-10);
+  border-radius: var(--stn-radius-4) !important;
+  border: var(--stn-size-1) solid var(--stn-input-border);
+  background: var(--stn-input-bg);
+  color: var(--stn-input-fg);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-medium);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt .cnfr input::placeholder {
+  color: var(--stn-input-placeholder);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt .cnfr input:focus {
+  border: var(--stn-input-focus);
+  background: var(--stn-input-focus-bg);
+  color: var(--stn-input-focus-fg);
+  outline: none;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt tbody td {
+  height: var(--stn-size-36);
+  padding: var(--stn-space-4) var(--stn-space-8);
+  background: transparent;
+  border-bottom: var(--stn-size-1) solid var(--stn-table-border);
+  color: var(--stn-table-td-fg);
+  font-size: var(--stn-text-body-sm-size);
+  font-weight: var(--stn-font-weight-regular);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt tbody tr:hover td {
+  background: var(--stn-table-row-hover);
+}
+
+/* Selected Row Gradient Overlay (Section 4.6) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt tbody tr.on td {
+  background-color: transparent;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--stn-table-row-selected) 0%, transparent) 20%,
+    color-mix(in srgb, var(--stn-table-row-selected) 15%, transparent) 100%
+  );
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) table.cnt tbody tr.on td:first-child {
+  box-shadow: inset 3px 0 0 var(--stn-table-row-selected);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnico.down {
+  background: var(--stn-critical);
+  color: var(--stn-on-color);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnkb {
+  width: var(--stn-size-28);
+  height: var(--stn-size-28);
+  border-radius: var(--stn-radius-6);
+  color: var(--stn-icon-fg);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnkb:hover {
+  background: var(--stn-btn-ghost-bg-hover);
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnft {
+  background: transparent;
+  border-top: var(--stn-size-1) solid var(--stn-border-subtle);
+  color: var(--stn-text-tertiary);
+  font-size: var(--stn-text-caption-md-size);
+  padding: var(--stn-space-12) var(--stn-space-4) 0;
+  margin-top: var(--stn-space-16);
+}
+
+/* Context Menu (.cnmenu / .cnsub — Section 4.4 Floating Menu) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnmenu,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnsub {
+  padding: var(--stn-space-4);
+  border-radius: var(--stn-radius-8) !important;
+  background: var(--stn-dropdown-menu-bg);
+  border: var(--stn-size-1) solid var(--stn-dropdown-menu-border);
+  box-shadow: var(--stn-dropdown-menu-shadow);
+  color: var(--stn-text-primary);
+  z-index: var(--stn-elevation-z-dropdown);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnmi {
+  padding: var(--stn-space-6) var(--stn-space-10);
+  border-radius: var(--stn-radius-4);
+  font-size: var(--stn-text-body-sm-size);
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnmi:hover {
+  background: var(--stn-dropdown-menu-hover-bg);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnmi.danger {
+  color: var(--stn-critical);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnmi .arr {
+  color: var(--stn-icon-fg-muted);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .cnmenu .sep {
+  background: var(--stn-divider-border);
+  margin: var(--stn-space-4) var(--stn-space-2);
+}
+
+/* --------------------------------------------------------------------------
+   8. Routing Display Modal, Severity Pills & End-To-End SVG (Section 4.11 & 4.9)
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal.modal {
+  background: var(--stn-dim-bg);
+  backdrop-filter: blur(var(--stn-dim-blur));
+  z-index: var(--stn-elevation-z-2);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal .box {
+  background: var(--stn-pop-surface);
+  border: var(--stn-size-1) solid var(--stn-pop-border);
+  border-radius: var(--stn-radius-10) !important;
+  box-shadow: var(--stn-pop-shadow);
+  padding: 0;
+  overflow: hidden;
+  max-width: min(1500px, calc(100vw - 40px));
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal .mhead {
+  position: static;
+  margin: 0;
+  min-height: var(--stn-size-56);
+  padding: var(--stn-space-12) var(--stn-space-20);
+  background: var(--stn-pop-surface);
+  border-bottom: var(--stn-size-1) solid var(--stn-pop-divider);
+  align-items: center;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal .mhead h4 {
+  margin: 0;
+  font-size: var(--stn-text-title-md-size);
+  font-weight: var(--stn-font-weight-semibold);
+  color: var(--stn-pop-title);
+  line-height: var(--stn-line-height-snug);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal .mx {
+  width: var(--stn-size-32);
+  height: var(--stn-size-32);
+  margin: 0;
+  border-radius: var(--stn-radius-circle);
+  color: var(--stn-icon-fg-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #modal .mx:hover {
+  background: var(--stn-btn-ghost-bg-hover);
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mBody {
+  padding: var(--stn-space-20);
+  max-height: calc(90vh - 120px);
+  overflow: auto;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mBtns {
+  margin-top: 0 !important;
+  padding: var(--stn-space-12) var(--stn-space-20);
+  border-top: var(--stn-size-1) solid var(--stn-pop-divider);
+  gap: var(--stn-space-8);
+}
+
+/* Status & Severity Pills inside Routing Display Toolbar (Section 4.9) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdTb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--stn-space-6);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .pill {
+  display: inline-flex;
+  align-items: center;
+  height: var(--stn-size-24);
+  padding: var(--stn-space-4) var(--stn-space-10);
+  border-radius: var(--stn-radius-4);
+  font-size: var(--stn-text-caption-sm-size);
+  font-weight: var(--stn-font-weight-bold);
+  line-height: var(--stn-line-height-tight);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .pill.ok {
+  background: color-mix(in srgb, var(--stn-grade-normal) 14%, transparent);
+  border: var(--stn-size-1) solid var(--stn-grade-normal);
+  color: var(--stn-severity-fg);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .pill.warn {
+  background: var(--stn-severity-major-bg);
+  border: var(--stn-size-1) solid var(--stn-severity-major-border);
+  color: var(--stn-severity-fg);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .pill.crit {
+  background: var(--stn-severity-critical-bg);
+  border: var(--stn-size-1) solid var(--stn-severity-critical-border);
+  color: var(--stn-severity-fg);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) .pill.off {
+  background: var(--stn-badge-subtle-bg);
+  border: var(--stn-size-1) solid var(--stn-border-subtle);
+  color: var(--stn-text-tertiary);
+}
+
+/* Routing Display Toolbar Buttons — 8px-aligned 32px controls */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) [data-rd='ref'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) [data-rd='in'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) [data-rd='out'] {
+  width: var(--stn-size-32);
+  min-width: var(--stn-size-32);
+  height: var(--stn-size-32);
+  padding: 0;
+  border-radius: var(--stn-radius-6) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) [data-rd='fit'] {
+  height: var(--stn-size-32);
+  min-width: 56px;
+  padding: 0 var(--stn-space-12);
+  border-radius: var(--stn-radius-6) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) [data-rd='pmv'] {
+  height: var(--stn-size-32);
+  padding: 0 var(--stn-space-14);
+  border-radius: var(--stn-radius-circle) !important;
+  border: var(--stn-size-1) solid var(--stn-btn-outlined-border);
+  background: var(--stn-btn-outlined-bg);
+  color: var(--stn-btn-outlined-fg);
+  font-weight: var(--stn-font-weight-semibold);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) [data-rd='pmv']:hover {
+  border-color: var(--stn-btn-outlined-border-hover);
+  color: var(--stn-btn-outlined-fg);
+}
+
+/* End-To-End SVG Canvas & Elements (Dark + Light Responsive) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv {
+  border: var(--stn-size-1) solid var(--stn-border-subtle) !important;
+  background: var(--stn-routing-canvas-bg) !important;
+  border-radius: var(--stn-radius-8);
+  padding: var(--stn-space-8) 0;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg {
+  margin: 0 auto;
+  background: var(--stn-routing-canvas-bg) !important;
+  font-family: var(--stn-font-body) !important;
+}
+
+/* Node bounding boxes & titles */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg > rect[stroke-width='1.2'] {
+  fill: var(--stn-routing-node-bg);
+  stroke: var(--stn-routing-node-border);
+  rx: 6px;
+  ry: 6px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg > text[font-size='12'] {
+  fill: var(--stn-text-primary);
+  font-weight: var(--stn-font-weight-bold);
+}
+
+/* Hardware card boxes & labels */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg g[data-rdn] rect {
+  fill: var(--stn-routing-card-bg);
+  stroke: var(--stn-routing-card-border);
+  rx: 4px;
+  ry: 4px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg g[data-rdn][data-rdk^='25/'] rect {
+  fill: var(--stn-routing-card-passive-bg);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg g[data-rdn] text {
+  fill: var(--stn-text-secondary);
+  font-weight: var(--stn-font-weight-medium);
+}
+
+/* Port markers, labels & Client icons */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg circle {
+  fill: var(--stn-routing-port-bg);
+  stroke: var(--stn-routing-port-border);
+  stroke-width: 1.5;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg > text[font-size='8'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg > text[font-size='15'] {
+  fill: var(--stn-text-secondary);
+}
+
+/* Wavelength badge masks & labels */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg > rect[height='11'] {
+  fill: var(--stn-routing-canvas-bg);
+  rx: 3px;
+  ry: 3px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg > text[font-size='9'] {
+  fill: var(--stn-text-primary);
+  font-weight: var(--stn-font-weight-semibold);
+}
+
+/* Span distance / loss telemetry labels */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg > text[font-size='8.5'] {
+  fill: var(--stn-routing-meta-fg);
+}
+
+/* SVG Arrow Markers & Signal Paths */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg marker#rdA path {
+  fill: var(--stn-routing-fiber-stroke);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg marker#rdB path {
+  fill: var(--stn-text-secondary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg marker#rdAW path {
+  fill: var(--stn-routing-working-stroke);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg marker#rdAP path {
+  fill: var(--stn-routing-protection-stroke);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg path[stroke-dasharray='3 3'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg path[stroke-dasharray='4 3'] {
+  stroke: var(--stn-routing-fiber-stroke);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg path[data-leg='W'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg path[marker-end='url(#rdAW)'] {
+  stroke: var(--stn-routing-working-stroke);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg path[data-leg='P'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdCv svg path[marker-end='url(#rdAP)'] {
+  stroke: var(--stn-routing-protection-stroke);
+}
+
+/* Bottom Summary Bar & Legend Note */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #rdSt {
+  background: var(--stn-btn-primary-bg) !important;
+  color: var(--stn-on-color) !important;
+  border-radius: var(--stn-radius-6);
+  padding: var(--stn-space-8) var(--stn-space-14) !important;
+  margin-top: var(--stn-space-10) !important;
+  font-size: var(--stn-text-body-sm-size) !important;
+  font-weight: var(--stn-font-weight-medium);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #mBody p.note {
+  margin-top: var(--stn-space-10) !important;
+  color: var(--stn-text-tertiary);
+  font-size: var(--stn-text-caption-md-size);
+  line-height: var(--stn-line-height-default);
+}
+
+/* --------------------------------------------------------------------------
+   9. Toast & Tooltip Overlays (Section 4.11)
+   -------------------------------------------------------------------------- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #toast.toast {
+  min-width: 320px;
+  min-height: var(--stn-size-44);
+  padding: var(--stn-space-12) var(--stn-space-16);
+  border-radius: var(--stn-radius-6);
+  background: var(--stn-toast-bg);
+  color: var(--stn-toast-color);
+  border: var(--stn-size-1) solid var(--stn-toast-border);
+  box-shadow: var(--stn-shadow-3);
+  font-size: var(--stn-text-body-md-size);
+  z-index: var(--stn-elevation-z-toast);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) #tipbox {
+  background: var(--stn-tooltip-bg-neutral) !important;
+  color: var(--stn-tooltip-fg-neutral) !important;
+  border-radius: var(--stn-radius-6) !important;
+  padding: var(--stn-space-8) var(--stn-space-10) !important;
+  font-family: var(--stn-font-body) !important;
+  font-size: var(--stn-text-caption-md-size) !important;
+  font-weight: var(--stn-font-weight-medium) !important;
+  box-shadow: var(--stn-shadow-3) !important;
+  z-index: var(--stn-elevation-z-popover) !important;
+}
