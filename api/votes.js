@@ -54,7 +54,10 @@ function parseCookies(header) {
     if (idx <= 0) continue;
     const k = part.slice(0, idx).trim();
     const v = part.slice(idx + 1).trim();
-    if (k) out[k] = decodeURIComponent(v);
+    if (k) {
+      try { out[k] = decodeURIComponent(v); }
+      catch (_) { out[k] = v; }
+    }
   }
   return out;
 }
@@ -204,7 +207,18 @@ module.exports = async function handler(req, res) {
           ['HMGET', REDIS_VOTERS_KEY, ...ctx.hashes]
         ]);
         const counts = parseHgetAll(results[0] && results[0].result);
-        const votedType = findVotedInArray(results[1] && results[1].result);
+        const votedArr = (results[1] && results[1].result) || [];
+        const votedType = findVotedInArray(votedArr);
+        // Auto-heal: if one identifier (e.g., localStorage/IndexedDB or Cookie) survived
+        // while the other was newly issued after partial browser cleanup, mirror it in Redis!
+        if (votedType && Array.isArray(votedArr) && votedArr.some((v) => !v)) {
+          const healCmds = ctx.hashes
+            .filter((_, i) => !votedArr[i])
+            .map((h) => ['HSETNX', REDIS_VOTERS_KEY, h, votedType]);
+          if (healCmds.length) {
+            await redisPipeline(redisCfg, healCmds).catch(() => {});
+          }
+        }
         return sendJson(res, 200, buildSummary(counts, votedType, 'redis'));
       }
 

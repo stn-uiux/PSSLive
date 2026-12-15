@@ -884,20 +884,100 @@
 
       const LOCAL_VOTE_KEY = 'pss_showcase_local_votes_v1';
       const VOTER_TOKEN_KEY = 'pss_live_voter_id_v1';
-      function getOrCreateVoterToken() {
-        try {
-          let tok = localStorage.getItem(VOTER_TOKEN_KEY);
-          if (tok && /^[a-zA-Z0-9_-]{16,80}$/.test(tok)) return tok;
-          tok = (window.crypto && crypto.randomUUID)
-            ? crypto.randomUUID()
-            : 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 14) + Math.random().toString(36).slice(2, 10);
-          localStorage.setItem(VOTER_TOKEN_KEY, tok);
-          return tok;
-        } catch (_) {
-          return '';
+      const MY_VOTE_BACKUP_KEY = 'pss_live_my_vote_v1';
+      const IDB_NAME = 'pss_live_vote_store_v1';
+      const IDB_STORE = 'kv';
+      const TOKEN_VALID_RE = /^[a-zA-Z0-9_-]{16,80}$/;
+
+      function generateVoterToken() {
+        return (window.crypto && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 14) + Math.random().toString(36).slice(2, 10);
+      }
+
+      function idbOpen() {
+        return new Promise((resolve) => {
+          try {
+            if (!window.indexedDB) return resolve(null);
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => resolve(null);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function idbGet(key) {
+        const db = await idbOpen();
+        if (!db) return null;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const r = tx.objectStore(IDB_STORE).get(key);
+            r.onsuccess = () => resolve(r.result || null);
+            r.onerror = () => resolve(null);
+          } catch (_) {
+            resolve(null);
+          }
+        });
+      }
+
+      async function idbSet(key, val) {
+        const db = await idbOpen();
+        if (!db) return;
+        return new Promise((resolve) => {
+          try {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(val, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (_) {
+            resolve();
+          }
+        });
+      }
+
+      function readLs(key) {
+        try { return localStorage.getItem(key) || ''; } catch (_) { return ''; }
+      }
+      function writeLs(key, val) {
+        try { localStorage.setItem(key, val); } catch (_) {}
+      }
+
+      let voterToken = readLs(VOTER_TOKEN_KEY);
+      if (!TOKEN_VALID_RE.test(voterToken)) voterToken = '';
+      let clientMyVote = readLs(MY_VOTE_BACKUP_KEY) || null;
+
+      async function initVoterIdentity() {
+        const idbTok = await idbGet('token');
+        const idbVote = await idbGet('myVote');
+
+        if (!voterToken && idbTok && TOKEN_VALID_RE.test(String(idbTok))) {
+          voterToken = String(idbTok);
+        } else if (!voterToken) {
+          voterToken = generateVoterToken();
+        }
+        writeLs(VOTER_TOKEN_KEY, voterToken);
+        await idbSet('token', voterToken);
+
+        if (!clientMyVote && idbVote) clientMyVote = String(idbVote);
+        if (clientMyVote) {
+          writeLs(MY_VOTE_BACKUP_KEY, clientMyVote);
+          await idbSet('myVote', clientMyVote);
         }
       }
-      const voterToken = getOrCreateVoterToken();
+
+      function persistMyVote(typeId) {
+        if (!typeId) return;
+        clientMyVote = typeId;
+        writeLs(MY_VOTE_BACKUP_KEY, typeId);
+        idbSet('myVote', typeId);
+      }
 
       const state = {
         mode: 'gallery',
@@ -980,6 +1060,12 @@
           state.total = Number(data.total) || TYPES.reduce((s, t) => s + state.counts[t.id], 0);
           state.hasVoted = Boolean(data.hasVoted);
           state.votedType = data.votedType || null;
+          if (state.hasVoted && state.votedType) {
+            persistMyVote(state.votedType);
+          } else if (!state.hasVoted && clientMyVote && TYPES.some((t) => t.id === clientMyVote)) {
+            state.hasVoted = true;
+            state.votedType = clientMyVote;
+          }
         } catch (_) {
           state.voteMode = 'local-fallback';
           state.voteStorage = 'local';
@@ -1010,6 +1096,7 @@
               state.total = Number(data.total) || 0;
               state.hasVoted = Boolean(data.hasVoted);
               state.votedType = data.votedType || null;
+              if (state.hasVoted && state.votedType) persistMyVote(state.votedType);
             }
             if (!res.ok) {
               showToast(data.error || '이미 투표를 완료하셨습니다.');
@@ -1220,7 +1307,9 @@
 
       window.addEventListener('resize', scaleThumbs);
       renderGallery();
-      fetchVotes();
+      initVoterIdentity().then(() => {
+        fetchVotes();
+      });
       setInterval(() => { if (state.voteMode !== 'local-fallback' && state.voteMode !== 'checking') fetchVotes(); }, 15000);
     })();
   </script>
