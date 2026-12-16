@@ -144,7 +144,7 @@
     145deg,
     color-mix(in srgb, var(--stn-static-white) 42%, transparent) 0%,
     color-mix(in srgb, var(--stn-static-white) 10%, transparent) 55%,
-    color-mix(in srgb, var(--stn-cyan-100) 16%, transparent) 100%
+    color-mix(in srgb, var(--stn-cyan-50) 20%, transparent) 100%
   ) !important;
   -webkit-backdrop-filter: blur(28px) saturate(195%) !important;
   backdrop-filter: blur(28px) saturate(195%) !important;
