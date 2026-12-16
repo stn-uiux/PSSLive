@@ -7,24 +7,52 @@
    - 100% STN Semantic Tokens (0 raw hex/rgb/hsl literals)
    ========================================================================== */
 
-/* ---- 1. Top Floating Capsule Pill Tab Strip (Type 6 Signature Navigation Feel) ---- */
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell #vtabs.tabs {
-  padding: 2px 4px 6px !important;
+/* ---- 1. Single Integrated Top Header Bar (Logo + Inline Capsule Tabs + Tools) ---- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell header.top .nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 54px;
+  padding: 8px 36px 4px 16px !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell header.top .brand {
+  flex: 0 0 auto;
+  padding-left: 0 !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell header.top .navr {
+  flex: 0 0 auto;
+  margin-left: 0 !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell #vtabs.tabs.t9-inline-tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 !important;
+  margin: 0 !important;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
+  overflow: visible !important;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-pills {
   flex: 0 1 auto !important;
-  padding: 4px 5px !important;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 3px 4px !important;
   border-radius: 999px !important;
   background: var(--stn-glass-pill-bg) !important;
   background-image: var(--stn-glass-sheen);
@@ -32,13 +60,17 @@
   box-shadow: var(--stn-glass-rim), var(--stn-shadow-1) !important;
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  gap: 4px !important;
+  gap: 3px !important;
+}
+body.t9-shell .deck-pills::-webkit-scrollbar {
+  display: none;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-pill {
-  height: 32px !important;
-  min-height: 32px !important;
-  padding: 0 11px 0 13px !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  max-width: none !important;
+  padding: 0 10px 0 12px !important;
   border-radius: 999px !important;
   border: 1px solid transparent !important;
   background: transparent !important;
@@ -46,7 +78,14 @@
   color: var(--stn-text-secondary);
   font-size: 12.5px;
   font-weight: 600;
+  white-space: nowrap;
+  flex: 0 0 auto;
   transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-pill .dp-label,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-pill span {
+  max-width: none !important;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-pill:hover {
@@ -73,6 +112,7 @@
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-pill[aria-selected='true'] .x {
   color: color-mix(in srgb, var(--stn-obsidian-fg) 72%, transparent);
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-pill.is-active .x:hover,
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-pill[aria-selected='true'] .x:hover {
   color: var(--stn-obsidian-fg);
@@ -85,6 +125,7 @@
   color: var(--stn-static-white) !important;
   box-shadow: 0 4px 16px color-mix(in srgb, var(--stn-cyan-400) 32%, transparent) !important;
 }
+
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell .deck-pill.is-active .dp-ico,
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell .deck-pill.is-active svg,
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell .deck-pill[aria-selected='true'] .dp-ico,
@@ -92,7 +133,28 @@
   color: var(--stn-static-white) !important;
 }
 
-/* Left Floating Favorites Rail — Harmonized with Deep Navy Executive Accent */
+/* Left Full-Height Favorites Rail — Flush with Workspace Card Top & Bottom (Zero Dead Vertical Space) */
+@media (min-width: 1200px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-rail {
+    top: 62px !important;
+    bottom: 28px !important;
+    left: 12px !important;
+    transform: none !important;
+    padding: 10px 6px !important;
+    justify-content: flex-start !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-rail-group.is-views {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    scrollbar-width: none;
+    justify-content: flex-start;
+  }
+  body.t9-shell .t4-rail-group.is-views::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-rail-btn.is-active,
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-rail-btn[aria-expanded='true'] {
   background: var(--stn-obsidian) !important;
@@ -107,8 +169,8 @@
     url('../assets/bg-3d-shapes.png'),
     var(--stn-gradient-l0-background) !important;
   background-repeat: no-repeat, no-repeat !important;
-  background-position: right -36px bottom -44px, center center !important;
-  background-size: clamp(520px, 44vw, 720px) auto, cover !important;
+  background-position: right -250px bottom -250px, center center !important;
+  background-size: clamp(780px, 66vw, 1080px) auto, cover !important;
   background-attachment: fixed, fixed !important;
 }
 
@@ -119,8 +181,8 @@
     radial-gradient(ellipse 46% 42% at 88% 86%, color-mix(in srgb, var(--stn-blue-500) 28%, transparent) 0%, transparent 72%),
     var(--stn-gradient-l0-background) !important;
   background-repeat: no-repeat, no-repeat, no-repeat !important;
-  background-position: right -36px bottom -44px, right bottom, center center !important;
-  background-size: clamp(520px, 44vw, 720px) auto, cover, cover !important;
+  background-position: right -250px bottom -250px, right bottom, center center !important;
+  background-size: clamp(780px, 66vw, 1080px) auto, cover, cover !important;
   background-attachment: fixed, fixed, fixed !important;
 }
 
@@ -130,19 +192,41 @@
 
 @media (min-width: 1200px) {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell main.grid {
-    padding: var(--stn-space-6) 36px 28px 78px !important;
+    padding: 8px 36px 28px 78px !important;
+  }
+
+  /* Option 1: Remove redundant Dashboard card title bar so full height goes to Hero + Topology */
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-card[data-card-key='dash'] > .deck-card-head {
+    display: none !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-card[data-card-key='dash'] .deck-card-body {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-dash {
+    flex: 1 1 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell {
+    flex: 1 1 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
   }
 }
 
 /* Main Workspace Card = Translucent Frosted Glass Sheet Refracting the 3D Shapes Behind It */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-card {
   background: color-mix(in srgb, var(--stn-static-white) 50%, transparent) !important;
-  background-image: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--stn-static-white) 42%, transparent) 0%,
-    color-mix(in srgb, var(--stn-static-white) 10%, transparent) 55%,
-    color-mix(in srgb, var(--stn-cyan-50) 20%, transparent) 100%
-  ) !important;
+  background-image: linear-gradient(145deg,
+      color-mix(in srgb, var(--stn-static-white) 42%, transparent) 0%,
+      color-mix(in srgb, var(--stn-static-white) 10%, transparent) 55%,
+      color-mix(in srgb, var(--stn-cyan-50) 20%, transparent) 100%) !important;
   -webkit-backdrop-filter: blur(28px) saturate(195%) !important;
   backdrop-filter: blur(28px) saturate(195%) !important;
   border: 1px solid color-mix(in srgb, var(--stn-static-white) 88%, var(--stn-cyan-250)) !important;
@@ -154,12 +238,10 @@
 
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell .deck-card {
   background: color-mix(in srgb, var(--stn-obsidian-900) 44%, transparent) !important;
-  background-image: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--stn-ice-rim) 14%, transparent) 0%,
-    color-mix(in srgb, var(--stn-obsidian-900) 10%, transparent) 58%,
-    color-mix(in srgb, var(--stn-blue-500) 12%, transparent) 100%
-  ) !important;
+  background-image: linear-gradient(145deg,
+      color-mix(in srgb, var(--stn-ice-rim) 14%, transparent) 0%,
+      color-mix(in srgb, var(--stn-obsidian-900) 10%, transparent) 58%,
+      color-mix(in srgb, var(--stn-blue-500) 12%, transparent) 100%) !important;
   -webkit-backdrop-filter: blur(30px) saturate(200%) !important;
   backdrop-filter: blur(30px) saturate(200%) !important;
   border: 1px solid color-mix(in srgb, var(--stn-ice-rim) 28%, transparent) !important;
@@ -169,10 +251,52 @@
     0 22px 54px var(--stn-opacity-black-45) !important;
 }
 
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-card-head,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-card-head {
+  background: transparent !important;
+}
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-topstrip,
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell {
   background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+@media (min-width: 1200px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-topstrip {
+    padding: 14px 16px 4px 320px !important;
+    flex-wrap: nowrap;
+    gap: 10px;
+    min-height: 50px;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-dash.is-health-closed .t4-topstrip {
+    padding-left: 16px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-ts-left,
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-ts-right {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1520px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-inline-kpis {
+    display: none !important;
+  }
+}
+
+/* OSNR Legend Badges — Bottom-Left of Topology Canvas (Opposite Minimap) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-canvas-badges {
+  top: auto !important;
+  right: auto !important;
+  bottom: 16px !important;
+  left: 320px !important;
+  z-index: 12;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-dash.is-health-closed .t4-canvas-badges {
+  left: 16px !important;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell,
@@ -195,13 +319,13 @@
 /* ---- 3. Left Anchored Deep-Navy Executive Hero Health Card (Type 6 × Type 4 Fusion) ---- */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-float-health.t9-exec-hero {
   position: absolute;
-  top: 12px;
+  top: -36px;
   left: 16px;
   bottom: 16px;
   z-index: 14;
   width: 288px !important;
   padding: 13px 14px 12px !important;
-  border-radius: 16px !important;
+  border-radius: 12px !important;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--stn-cyan-300) 22%, transparent) !important;
   background:
@@ -236,12 +360,19 @@ body.t9-shell .t9-hero-arc {
   opacity: 0.56;
   z-index: 0;
 }
+
 body.t9-shell .t9-hero-arc svg {
   width: 100%;
   height: 100%;
 }
-body.t9-shell .t9-arc-1 { stroke: color-mix(in srgb, var(--stn-cyan-300) 70%, transparent); }
-body.t9-shell .t9-arc-2 { stroke: color-mix(in srgb, var(--stn-blue-300) 44%, transparent); }
+
+body.t9-shell .t9-arc-1 {
+  stroke: color-mix(in srgb, var(--stn-cyan-300) 70%, transparent);
+}
+
+body.t9-shell .t9-arc-2 {
+  stroke: color-mix(in srgb, var(--stn-blue-300) 44%, transparent);
+}
 
 body.t9-shell .t9-fh-inner {
   position: relative;
@@ -259,18 +390,21 @@ body.t9-shell .t9-hero-head {
   flex-direction: column;
   gap: 3px;
 }
+
 body.t9-shell .t9-hero-kicker-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
 }
+
 body.t9-shell .t9-hero-kicker {
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.1em;
   color: var(--stn-cyan-300);
 }
+
 body.t9-shell .t9-live-pill {
   display: inline-flex;
   align-items: center;
@@ -283,11 +417,13 @@ body.t9-shell .t9-live-pill {
   border: 1px solid color-mix(in srgb, var(--stn-grade-normal) 38%, transparent);
   color: var(--stn-static-white);
 }
+
 body.t9-shell .t9-hero-meta {
   font-size: 11px;
   font-weight: 500;
   color: color-mix(in srgb, var(--stn-static-white) 68%, transparent);
 }
+
 body.t9-shell .t9-hero-meta em {
   font-style: normal;
   opacity: 0.36;
@@ -303,22 +439,27 @@ body.t9-shell .t9-hero-gauge {
   border-top: 1px solid color-mix(in srgb, var(--stn-ice-rim) 14%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--stn-ice-rim) 14%, transparent);
 }
+
 body.t9-shell .t9-hero-ring {
   width: 56px;
   height: 56px;
   flex: 0 0 auto;
 }
+
 body.t9-shell .t9-hero-ring svg {
   width: 100%;
   height: 100%;
 }
+
 body.t9-shell .t9-hr-bg {
   stroke: color-mix(in srgb, var(--stn-static-white) 14%, transparent);
 }
+
 body.t9-shell .t9-hr-fg {
   stroke: var(--stn-cyan-350);
   filter: drop-shadow(0 0 8px color-mix(in srgb, var(--stn-cyan-400) 64%, transparent));
 }
+
 body.t9-shell .t9-hero-stat {
   flex: 1 1 auto;
   min-width: 0;
@@ -326,11 +467,13 @@ body.t9-shell .t9-hero-stat {
   flex-direction: column;
   gap: 3px;
 }
+
 body.t9-shell .t9-hero-pct-row {
   display: flex;
   align-items: baseline;
   gap: 6px;
 }
+
 body.t9-shell .t9-hero-pct-row strong {
   font-size: 24px;
   line-height: 1;
@@ -339,15 +482,18 @@ body.t9-shell .t9-hero-pct-row strong {
   color: var(--stn-static-white);
   font-variant-numeric: tabular-nums;
 }
+
 body.t9-shell .t9-hero-pct-row span {
   font-size: 11px;
   font-weight: 600;
   color: var(--stn-cyan-250);
 }
+
 body.t9-shell .t9-hero-tot {
   font-size: 11px;
   color: color-mix(in srgb, var(--stn-static-white) 70%, transparent);
 }
+
 body.t9-shell .t9-hero-tot b {
   color: var(--stn-static-white);
   font-weight: 800;
@@ -360,6 +506,7 @@ body.t9-shell .t9-hero-tot b {
   grid-template-columns: 1fr 1fr;
   gap: 5px;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-st-pill {
   background: color-mix(in srgb, var(--stn-static-white) 7%, transparent) !important;
   border: 1px solid color-mix(in srgb, var(--stn-ice-rim) 15%, transparent) !important;
@@ -368,14 +515,17 @@ body.t9-shell .t9-hero-tot b {
   border-radius: 9px !important;
   box-shadow: none !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-st-pill span {
   color: color-mix(in srgb, var(--stn-static-white) 76%, transparent) !important;
   font-size: 11px;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-st-pill b {
   color: var(--stn-static-white) !important;
   font-size: 12px;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-st-pill:hover,
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-st-pill.is-active {
   background: color-mix(in srgb, var(--stn-cyan-400) 20%, transparent) !important;
@@ -397,15 +547,18 @@ body.t9-shell .t9-hero-res {
   gap: 5px;
   overflow: hidden;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .nh-res-head h4 {
   color: color-mix(in srgb, var(--stn-static-white) 86%, transparent) !important;
   font-size: 11.5px;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .nh-clear-filter {
   background: color-mix(in srgb, var(--stn-cyan-400) 20%, transparent) !important;
   color: var(--stn-cyan-250) !important;
   border-color: color-mix(in srgb, var(--stn-cyan-300) 40%, transparent) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .t4-fh-res-list {
   flex: 1 1 0;
   min-height: 0;
@@ -417,16 +570,20 @@ body.t9-shell .t9-hero-res {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--stn-cyan-300) 32%, transparent) transparent;
 }
+
 body.t9-shell .t9-hero-res .t4-fh-res-list::-webkit-scrollbar {
   width: 4px;
 }
+
 body.t9-shell .t9-hero-res .t4-fh-res-list::-webkit-scrollbar-track {
   background: transparent;
 }
+
 body.t9-shell .t9-hero-res .t4-fh-res-list::-webkit-scrollbar-thumb {
   border-radius: 999px;
   background: color-mix(in srgb, var(--stn-cyan-300) 30%, transparent);
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .nh-res-row {
   padding: 4px 7px !important;
   border-radius: 8px !important;
@@ -434,32 +591,40 @@ body.t9-shell .t9-hero-res .t4-fh-res-list::-webkit-scrollbar-thumb {
   border: 1px solid color-mix(in srgb, var(--stn-ice-rim) 11%, transparent) !important;
   transition: background 140ms ease, border-color 140ms ease;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .nh-res-row:hover {
   background: color-mix(in srgb, var(--stn-cyan-400) 14%, transparent) !important;
   border-color: color-mix(in srgb, var(--stn-cyan-300) 42%, transparent) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .nh-res-ico {
   color: var(--stn-cyan-300) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .nh-res-name {
   color: color-mix(in srgb, var(--stn-static-white) 90%, transparent) !important;
   font-size: 11px;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .nh-api-badge {
   background: color-mix(in srgb, var(--stn-cyan-400) 22%, transparent) !important;
   color: var(--stn-cyan-250) !important;
   border-color: color-mix(in srgb, var(--stn-cyan-300) 36%, transparent) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .nh-res-ratio {
   color: var(--stn-static-white) !important;
   font-size: 11px;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .nh-res-ratio.is-fault {
   color: var(--stn-critical) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .nh-res-ratio.is-warning {
   color: var(--stn-major) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .nh-res-bar {
   height: 4px !important;
   background: color-mix(in srgb, var(--stn-static-white) 12%, transparent) !important;
@@ -472,6 +637,7 @@ body.t9-shell .t9-hero-foot {
   padding-top: 6px;
   border-top: 1px solid color-mix(in srgb, var(--stn-ice-rim) 14%, transparent);
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-fh-note {
   background: color-mix(in srgb, var(--stn-static-white) 6%, transparent) !important;
   border: 1px solid color-mix(in srgb, var(--stn-ice-rim) 12%, transparent) !important;
@@ -479,16 +645,17 @@ body.t9-shell .t9-hero-foot {
   padding: 5px 8px !important;
   font-size: 10px !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-fh-note b,
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-fh-note svg {
   color: var(--stn-cyan-300) !important;
 }
 
-/* ---- 4. Bottom Collapsible Drawer — Translucent Frosted Bento Glass ---- */
+/* ---- 4. Bottom Collapsible Drawer & Unified 12px Card/Widget Radius ---- */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-drawer {
   margin: 0 16px 14px !important;
   border: 1px solid color-mix(in srgb, var(--stn-static-white) 76%, var(--stn-glass-border)) !important;
-  border-radius: 16px !important;
+  border-radius: var(--stn-radius-12) !important;
   background: color-mix(in srgb, var(--stn-static-white) 62%, transparent) !important;
   -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
   backdrop-filter: blur(22px) saturate(175%) !important;
@@ -497,6 +664,27 @@ body.t9-shell .t9-hero-foot {
     0 6px 16px color-mix(in srgb, var(--stn-obsidian-950) 8%, transparent),
     0 2px 6px color-mix(in srgb, var(--stn-obsidian-950) 5%, transparent) !important;
 }
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-card,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-float-health.t9-exec-hero,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-node,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-minimap.is-docked,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-rail,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell #mega.mega,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell #modal .box,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .overview-card,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .tab-ctx-menu,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .dcard,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-ns-card,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .rd-minimap {
+  border-radius: var(--stn-radius-12) !important;
+}
+
+/* Flush top-left semantic corner tab aligned to 12px outer node radius */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-node-corner {
+  border-radius: 11px 0 8px 0 !important;
+}
+
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell .t4-drawer {
   border-color: color-mix(in srgb, var(--stn-ice-rim) 20%, transparent) !important;
   background: color-mix(in srgb, var(--stn-obsidian-900) 52%, transparent) !important;
@@ -507,22 +695,48 @@ body.t9-shell .t9-hero-foot {
 
 /* ---- 5. Responsive Web Rules (<= 1199px & <= 767px) ---- */
 @media (max-width: 1199px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell header.top .nav {
+    height: auto !important;
+    flex-wrap: wrap;
+    padding: 8px 14px 6px !important;
+    gap: 8px;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell header.top .navr {
+    margin-left: auto !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell #vtabs.tabs.t9-inline-tabs {
+    order: 3;
+    flex: 1 0 100%;
+    padding-top: 2px !important;
+  }
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-pills {
     flex: 1 1 auto !important;
     overflow-x: auto;
     scrollbar-width: none;
   }
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-topo-viewport {
     padding-left: 0 !important;
     height: 380px !important;
   }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-canvas-badges {
+    left: 12px !important;
+    bottom: 12px !important;
+  }
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-float-health.t9-exec-hero {
     position: static !important;
+    top: auto !important;
     width: auto !important;
     height: auto !important;
     margin: 10px 12px 0 !important;
     padding: 14px 16px !important;
   }
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-fh-inner,
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res,
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .t4-fh-res-list {
@@ -530,9 +744,11 @@ body.t9-shell .t9-hero-foot {
     flex: none !important;
     overflow: visible !important;
   }
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-pills {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .t4-fh-res-list {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -543,15 +759,18 @@ body.t9-shell .t9-hero-foot {
 @media (max-width: 640px) {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell {
     background-position: right -24px bottom -28px, center center !important;
-    background-size: 300px auto, cover !important;
+    background-size: 450px auto, cover !important;
   }
+
   :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell {
     background-position: right -24px bottom -28px, right bottom, center center !important;
-    background-size: 300px auto, cover, cover !important;
+    background-size: 450px auto, cover, cover !important;
   }
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-pills {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .t4-fh-res-list {
     grid-template-columns: 1fr !important;
   }

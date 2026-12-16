@@ -565,15 +565,6 @@
 
     return (
       '<div class="t4-canvas-wrap" data-t4-canvas>' +
-      /* Subtle Optical Path Telemetry Badges on Canvas Top-Right */
-      '<div class="t4-canvas-badges">' +
-      '<button type="button" class="t4-osnr-pill is-w" data-t4-path="W"><i></i>Working · OSNR 29.5 dB</button>' +
-      '<button type="button" class="t4-osnr-pill is-p" data-t4-path="P"><i></i>Protection · OSNR 29.7 dB</button>' +
-      (selNode
-        ? '<button type="button" class="t4-osnr-pill is-clear" data-t4-node-clear>선택 노드: ' + esc(selNode) + ' ✕</button>'
-        : '') +
-      '</div>' +
-
       /* Zoomable & Pannable Spatial Node-Card Graph */
       '<div class="t4-topo-viewport">' +
       '<div class="t4-topo-scene" style="transform:translate(' + uiState.panX + 'px,' + uiState.panY + 'px) scale(' + uiState.zoom + ')">' +
@@ -585,6 +576,15 @@
       '<svg class="t4-topo-ports" viewBox="0 0 1060 410" width="1060" height="410" aria-hidden="true">' +
       portDotsSvg +
       '</svg>' +
+      '</div>' +
+
+      /* Optical Path OSNR Legend — Anchored Bottom-Left of Topology Canvas */
+      '<div class="t4-canvas-badges">' +
+      '<button type="button" class="t4-osnr-pill is-w" data-t4-path="W"><i></i>Working · OSNR 29.5 dB</button>' +
+      '<button type="button" class="t4-osnr-pill is-p" data-t4-path="P"><i></i>Protection · OSNR 29.7 dB</button>' +
+      (selNode
+        ? '<button type="button" class="t4-osnr-pill is-clear" data-t4-node-clear>선택 노드: ' + esc(selNode) + ' ✕</button>'
+        : '') +
       '</div>' +
 
       /* Unified Interactive Overview Minimap + Attached Zoom Footer Bar (Anchored inside .t4-topo-viewport) */
