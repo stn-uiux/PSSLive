@@ -435,10 +435,6 @@
 
       '<div class="t9-hero-foot">' +
       '<div class="t4-fh-note t9-fh-note">' + ICONS.info + '<span>알람 <b>' + alarmTot + '건</b> ≠ 장애 대상 <b>' + nh.fault + '개</b> (중복제거)</span></div>' +
-      '<div class="t9-hero-acts">' +
-      '<button type="button" class="t9-hbtn" data-dash="spec">집계 기준 · API</button>' +
-      '<button type="button" class="t9-hbtn is-cyan" data-dash="open-rd">Routing Display ↗</button>' +
-      '</div>' +
       '</div>' +
       '</div>' +
       '</aside>'

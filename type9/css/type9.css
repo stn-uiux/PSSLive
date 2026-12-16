@@ -387,11 +387,10 @@ body.t9-shell .t9-hero-res .t4-fh-res-list::-webkit-scrollbar-thumb {
   background: color-mix(in srgb, var(--stn-static-white) 12%, transparent) !important;
 }
 
-/* Bottom Dedup Note + Executive Quick Actions */
+/* Bottom Dedup Note */
 body.t9-shell .t9-hero-foot {
   display: flex;
   flex-direction: column;
-  gap: 7px;
   padding-top: 6px;
   border-top: 1px solid color-mix(in srgb, var(--stn-ice-rim) 14%, transparent);
 }
@@ -405,36 +404,6 @@ body.t9-shell .t9-hero-foot {
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-fh-note b,
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-fh-note svg {
   color: var(--stn-cyan-300) !important;
-}
-
-body.t9-shell .t9-hero-acts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
-body.t9-shell .t9-hbtn {
-  height: 29px;
-  border-radius: 8px;
-  border: 1px solid color-mix(in srgb, var(--stn-ice-rim) 22%, transparent);
-  background: color-mix(in srgb, var(--stn-static-white) 8%, transparent);
-  color: var(--stn-static-white);
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background 150ms ease, filter 150ms ease, border-color 150ms ease;
-}
-body.t9-shell .t9-hbtn:hover {
-  background: color-mix(in srgb, var(--stn-static-white) 16%, transparent);
-  border-color: var(--stn-cyan-300);
-}
-body.t9-shell .t9-hbtn.is-cyan {
-  border-color: transparent;
-  background: linear-gradient(135deg, var(--stn-cyan-400), var(--stn-blue-400));
-  color: var(--stn-static-white);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--stn-cyan-400) 32%, transparent);
-}
-body.t9-shell .t9-hbtn.is-cyan:hover {
-  filter: brightness(1.08);
 }
 
 /* ---- 4. Bottom Collapsible Drawer — Soft Borderless Bento Polish (Type 6 Feel, Unclipped Shadow) ---- */
