@@ -101,8 +101,13 @@
 }
 
 /* ---- 2. Open Flow Board Canvas & Topology Viewport Offset ---- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-canvas-wrap {
+  overflow: visible !important;
+}
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-topo-viewport {
-  padding-left: 310px;
+  padding-left: 316px;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-dash.is-health-closed .t4-topo-viewport {
@@ -112,9 +117,10 @@
 /* ---- 3. Left Anchored Deep-Navy Executive Hero Health Card (Type 6 × Type 4 Fusion) ---- */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-float-health.t9-exec-hero {
   position: absolute;
-  top: 10px;
-  left: 12px;
-  bottom: 10px;
+  top: 12px;
+  left: 16px;
+  bottom: 16px;
+  z-index: 14;
   width: 288px !important;
   padding: 13px 14px 12px !important;
   border-radius: 16px !important;
@@ -126,7 +132,8 @@
     linear-gradient(162deg, var(--stn-obsidian-800) 0%, var(--stn-obsidian-900) 58%, var(--stn-obsidian-950) 100%) !important;
   color: var(--stn-static-white) !important;
   box-shadow:
-    0 14px 32px color-mix(in srgb, var(--stn-obsidian-950) 28%, transparent),
+    0 8px 20px color-mix(in srgb, var(--stn-obsidian-950) 22%, transparent),
+    0 2px 6px color-mix(in srgb, var(--stn-obsidian-950) 14%, transparent),
     inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 16%, transparent) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -135,7 +142,7 @@
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell .t4-float-health.t9-exec-hero {
   border-color: color-mix(in srgb, var(--stn-cyan-400) 34%, transparent) !important;
   box-shadow:
-    0 16px 38px var(--stn-opacity-black-45),
+    0 10px 24px var(--stn-opacity-black-45),
     0 0 0 1px color-mix(in srgb, var(--stn-cyan-400) 14%, transparent),
     inset 0 1px 0 color-mix(in srgb, var(--stn-ice-rim) 20%, transparent) !important;
 }
@@ -327,11 +334,23 @@ body.t9-shell .t9-hero-res {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-right: 2px;
+  gap: 3px;
+  padding-right: 3px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--stn-cyan-300) 32%, transparent) transparent;
+}
+body.t9-shell .t9-hero-res .t4-fh-res-list::-webkit-scrollbar {
+  width: 4px;
+}
+body.t9-shell .t9-hero-res .t4-fh-res-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+body.t9-shell .t9-hero-res .t4-fh-res-list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--stn-cyan-300) 30%, transparent);
 }
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-res .nh-res-row {
-  padding: 5px 7px !important;
+  padding: 4px 7px !important;
   border-radius: 8px !important;
   background: color-mix(in srgb, var(--stn-static-white) 5%, transparent) !important;
   border: 1px solid color-mix(in srgb, var(--stn-ice-rim) 11%, transparent) !important;
@@ -418,11 +437,20 @@ body.t9-shell .t9-hbtn.is-cyan:hover {
   filter: brightness(1.08);
 }
 
-/* ---- 4. Bottom Collapsible Drawer — Soft Borderless Bento Polish (Type 6 Feel) ---- */
+/* ---- 4. Bottom Collapsible Drawer — Soft Borderless Bento Polish (Type 6 Feel, Unclipped Shadow) ---- */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-drawer {
+  margin: 0 16px 14px !important;
   border: 0 !important;
   border-radius: 16px !important;
-  box-shadow: var(--stn-glass-rim), var(--stn-shadow-2) !important;
+  box-shadow:
+    var(--stn-glass-rim),
+    0 6px 16px color-mix(in srgb, var(--stn-obsidian-950) 8%, transparent),
+    0 2px 6px color-mix(in srgb, var(--stn-obsidian-950) 5%, transparent) !important;
+}
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell .t4-drawer {
+  box-shadow:
+    var(--stn-glass-rim),
+    0 8px 20px var(--stn-opacity-black-35) !important;
 }
 
 /* ---- 5. Responsive Web Rules (<= 1199px & <= 767px) ---- */
