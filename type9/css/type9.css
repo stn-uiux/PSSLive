@@ -100,34 +100,87 @@
   box-shadow: 0 6px 16px color-mix(in srgb, var(--stn-obsidian-800) 30%, transparent), 0 0 0 1px color-mix(in srgb, var(--stn-cyan-400) 34%, transparent) !important;
 }
 
-/* ---- 2. Open Flow Board Canvas, Ambient 3D Right-Corner Ornament & Topology Viewport Offset ---- */
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell,
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-canvas-wrap {
-  overflow: visible !important;
+/* ---- 2. Authentic Frosted Glassmorphism Pane Over Sharp 3D Background Ornament ---- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell {
+  position: relative;
 }
 
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell {
-  isolation: isolate;
-}
-
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell::before {
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell::after {
   content: '';
-  position: absolute;
-  right: -76px;
-  bottom: -84px;
-  width: clamp(460px, 44vw, 680px);
-  height: clamp(460px, 44vw, 680px);
+  position: fixed;
+  right: -36px;
+  bottom: -44px;
+  width: clamp(500px, 44vw, 720px);
+  height: clamp(500px, 44vw, 720px);
   background: url('../assets/bg-3d-shapes.png') no-repeat right bottom / contain;
-  opacity: 0.54;
+  opacity: 0.96;
   pointer-events: none;
   user-select: none;
   z-index: 0;
   transition: opacity 220ms ease, filter 220ms ease;
 }
 
-:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell .t4-spatial-shell::before {
-  opacity: 0.3;
-  filter: saturate(1.15) brightness(0.88);
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell::after {
+  opacity: 0.92;
+  filter: saturate(1.22) contrast(1.06);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .app {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+@media (min-width: 1200px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell main.grid {
+    padding: var(--stn-space-6) 36px 28px 78px !important;
+  }
+}
+
+/* Main Workspace Card = Translucent Frosted Glass Sheet Refracting the 3D Shapes Behind It */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-card {
+  background: color-mix(in srgb, var(--stn-static-white) 50%, transparent) !important;
+  background-image: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--stn-static-white) 42%, transparent) 0%,
+    color-mix(in srgb, var(--stn-static-white) 10%, transparent) 55%,
+    color-mix(in srgb, var(--stn-cyan-100) 16%, transparent) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(195%) !important;
+  backdrop-filter: blur(28px) saturate(195%) !important;
+  border: 1px solid color-mix(in srgb, var(--stn-static-white) 88%, var(--stn-cyan-250)) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 95%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--stn-static-white) 28%, transparent),
+    0 18px 42px color-mix(in srgb, var(--stn-obsidian-950) 12%, transparent) !important;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell .deck-card {
+  background: color-mix(in srgb, var(--stn-obsidian-900) 44%, transparent) !important;
+  background-image: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--stn-ice-rim) 14%, transparent) 0%,
+    color-mix(in srgb, var(--stn-obsidian-900) 10%, transparent) 58%,
+    color-mix(in srgb, var(--stn-blue-500) 12%, transparent) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(200%) !important;
+  backdrop-filter: blur(30px) saturate(200%) !important;
+  border: 1px solid color-mix(in srgb, var(--stn-ice-rim) 28%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stn-ice-rim) 36%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--stn-cyan-300) 10%, transparent),
+    0 22px 54px var(--stn-opacity-black-45) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .deck-card-head,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-topstrip,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell {
+  background: transparent !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-canvas-wrap {
+  overflow: visible !important;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-canvas-wrap {
@@ -434,17 +487,22 @@ body.t9-shell .t9-hero-foot {
   color: var(--stn-cyan-300) !important;
 }
 
-/* ---- 4. Bottom Collapsible Drawer — Soft Borderless Bento Polish (Type 6 Feel, Unclipped Shadow) ---- */
+/* ---- 4. Bottom Collapsible Drawer — Translucent Frosted Bento Glass ---- */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-drawer {
   margin: 0 16px 14px !important;
-  border: 0 !important;
+  border: 1px solid color-mix(in srgb, var(--stn-static-white) 76%, var(--stn-glass-border)) !important;
   border-radius: 16px !important;
+  background: color-mix(in srgb, var(--stn-static-white) 62%, transparent) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
+  backdrop-filter: blur(22px) saturate(175%) !important;
   box-shadow:
     var(--stn-glass-rim),
     0 6px 16px color-mix(in srgb, var(--stn-obsidian-950) 8%, transparent),
     0 2px 6px color-mix(in srgb, var(--stn-obsidian-950) 5%, transparent) !important;
 }
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell .t4-drawer {
+  border-color: color-mix(in srgb, var(--stn-ice-rim) 20%, transparent) !important;
+  background: color-mix(in srgb, var(--stn-obsidian-900) 52%, transparent) !important;
   box-shadow:
     var(--stn-glass-rim),
     0 8px 20px var(--stn-opacity-black-35) !important;
@@ -486,12 +544,12 @@ body.t9-shell .t9-hero-foot {
 }
 
 @media (max-width: 640px) {
-  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell::before {
-    right: -36px;
-    bottom: -40px;
-    width: 280px;
-    height: 280px;
-    opacity: 0.34;
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell::after {
+    right: -28px;
+    bottom: -32px;
+    width: 300px;
+    height: 300px;
+    opacity: 0.78;
   }
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-pills {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
