@@ -100,34 +100,31 @@
   box-shadow: 0 6px 16px color-mix(in srgb, var(--stn-obsidian-800) 30%, transparent), 0 0 0 1px color-mix(in srgb, var(--stn-cyan-400) 34%, transparent) !important;
 }
 
-/* ---- 2. Authentic Frosted Glassmorphism Pane Over Sharp 3D Background Ornament ---- */
+/* ---- 2. Body 3D Background Image + Authentic Frosted Glassmorphism Pane ---- */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell {
-  position: relative;
+  background-color: var(--stn-elevation-surface-0);
+  background-image:
+    url('../assets/bg-3d-shapes.png'),
+    var(--stn-gradient-l0-background) !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: right -36px bottom -44px, center center !important;
+  background-size: clamp(520px, 44vw, 720px) auto, cover !important;
+  background-attachment: fixed, fixed !important;
 }
 
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell::after {
-  content: '';
-  position: fixed;
-  right: -36px;
-  bottom: -44px;
-  width: clamp(500px, 44vw, 720px);
-  height: clamp(500px, 44vw, 720px);
-  background: url('../assets/bg-3d-shapes.png') no-repeat right bottom / contain;
-  opacity: 0.96;
-  pointer-events: none;
-  user-select: none;
-  z-index: 0;
-  transition: opacity 220ms ease, filter 220ms ease;
-}
-
-:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell::after {
-  opacity: 0.92;
-  filter: saturate(1.22) contrast(1.06);
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell {
+  background-color: var(--stn-obsidian-950);
+  background-image:
+    url('../assets/bg-3d-shapes.png'),
+    radial-gradient(ellipse 46% 42% at 88% 86%, color-mix(in srgb, var(--stn-blue-500) 28%, transparent) 0%, transparent 72%),
+    var(--stn-gradient-l0-background) !important;
+  background-repeat: no-repeat, no-repeat, no-repeat !important;
+  background-position: right -36px bottom -44px, right bottom, center center !important;
+  background-size: clamp(520px, 44vw, 720px) auto, cover, cover !important;
+  background-attachment: fixed, fixed, fixed !important;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .app {
-  position: relative;
-  z-index: 1;
   background: transparent !important;
 }
 
@@ -544,12 +541,13 @@ body.t9-shell .t9-hero-foot {
 }
 
 @media (max-width: 640px) {
-  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell::after {
-    right: -28px;
-    bottom: -32px;
-    width: 300px;
-    height: 300px;
-    opacity: 0.78;
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell {
+    background-position: right -24px bottom -28px, center center !important;
+    background-size: 300px auto, cover !important;
+  }
+  :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell {
+    background-position: right -24px bottom -28px, right bottom, center center !important;
+    background-size: 300px auto, cover, cover !important;
   }
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-pills {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
