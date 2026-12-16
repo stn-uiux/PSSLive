@@ -113,12 +113,12 @@
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell::before {
   content: '';
   position: absolute;
-  right: 8px;
-  bottom: 4px;
-  width: clamp(300px, 31vw, 460px);
-  height: clamp(300px, 31vw, 460px);
+  right: -76px;
+  bottom: -84px;
+  width: clamp(460px, 44vw, 680px);
+  height: clamp(460px, 44vw, 680px);
   background: url('../assets/bg-3d-shapes.png') no-repeat right bottom / contain;
-  opacity: 0.44;
+  opacity: 0.54;
   pointer-events: none;
   user-select: none;
   z-index: 0;
@@ -126,8 +126,8 @@
 }
 
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell .t4-spatial-shell::before {
-  opacity: 0.24;
-  filter: saturate(1.15) brightness(0.86);
+  opacity: 0.3;
+  filter: saturate(1.15) brightness(0.88);
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-canvas-wrap {
@@ -487,9 +487,11 @@ body.t9-shell .t9-hero-foot {
 
 @media (max-width: 640px) {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell::before {
-    width: 220px;
-    height: 220px;
-    opacity: 0.28;
+    right: -36px;
+    bottom: -40px;
+    width: 280px;
+    height: 280px;
+    opacity: 0.34;
   }
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-pills {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
