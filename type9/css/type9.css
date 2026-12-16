@@ -100,10 +100,38 @@
   box-shadow: 0 6px 16px color-mix(in srgb, var(--stn-obsidian-800) 30%, transparent), 0 0 0 1px color-mix(in srgb, var(--stn-cyan-400) 34%, transparent) !important;
 }
 
-/* ---- 2. Open Flow Board Canvas & Topology Viewport Offset ---- */
+/* ---- 2. Open Flow Board Canvas, Ambient 3D Right-Corner Ornament & Topology Viewport Offset ---- */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell,
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-canvas-wrap {
   overflow: visible !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell {
+  isolation: isolate;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell::before {
+  content: '';
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  width: clamp(300px, 31vw, 460px);
+  height: clamp(300px, 31vw, 460px);
+  background: url('../assets/bg-3d-shapes.png') no-repeat right bottom / contain;
+  opacity: 0.44;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  transition: opacity 220ms ease, filter 220ms ease;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t9-shell .t4-spatial-shell::before {
+  opacity: 0.24;
+  filter: saturate(1.15) brightness(0.86);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-canvas-wrap {
+  z-index: 2;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-topo-viewport {
@@ -458,6 +486,11 @@ body.t9-shell .t9-hero-foot {
 }
 
 @media (max-width: 640px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t4-spatial-shell::before {
+    width: 220px;
+    height: 220px;
+    opacity: 0.28;
+  }
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t9-shell .t9-hero-pills {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
