@@ -263,13 +263,8 @@
     ];
 
     return (
-      '<div class="t4-topstrip t10-cmd-header">' +
+      '<div class="t4-topstrip t10-card-topstrip">' +
       '<div class="t4-ts-left">' +
-      '<div class="t10-cmd-title"><i class="t10-cmd-dot"></i><strong>Dashboard</strong><span class="t10-cmd-sep" aria-hidden="true"></span></div>' +
-      '<div class="t4-search-pill">' +
-      '<span class="t4-s-ico">' + ICONS.search + '</span>' +
-      '<input type="search" class="t4-search-inp" data-t4-search placeholder="노드·모듈 빠른 검색…" value="' + esc(uiState.searchQuery) + '" aria-label="노드 및 모듈 검색">' +
-      '</div>' +
       '<div class="t4-seg-group" role="tablist" aria-label="광 경로 필터">' +
       pathPills
         .map(
@@ -311,9 +306,6 @@
       '<button type="button" class="t4-pill-btn is-obsidian" data-dash="spec">집계 기준 · API</button>' +
       '<button type="button" class="t4-icon-circle" data-dash="refresh" title="Dashboard 새로고침" aria-label="새로고침">' +
       ICONS.refresh +
-      '</button>' +
-      '<button type="button" class="t4-icon-circle t10-ov-btn" data-t10-overview title="열린 카드 전체보기" aria-label="전체보기">' +
-      (window.STNIcon ? window.STNIcon.html('lucide:layout-grid', { size: 14, strokeWidth: 1.9 }) : '⊞') +
       '</button>' +
       '</div>' +
       '</div>'
@@ -855,6 +847,8 @@
   /* ------------------------------------------------------------------------
      Event Binding (Click, Search, Wheel Zoom, Drag-to-Pan, Hover Sync)
      ------------------------------------------------------------------------ */
+  let activeRerender = null;
+
   function bindDashEvents(container) {
     if (!container || container.dataset.dashBound) return;
     container.dataset.dashBound = '1';
@@ -906,7 +900,8 @@
           if (selPos != null) nextInp.setSelectionRange(selPos, selPos);
         }
       }
-      requestAnimationFrame(updateDashMinimap);
+      activeRerender = rerender;
+    requestAnimationFrame(updateDashMinimap);
     }
 
     function applyTransformLive() {
@@ -920,6 +915,7 @@
       updateDashMinimap();
     }
 
+    activeRerender = rerender;
     requestAnimationFrame(updateDashMinimap);
 
     container.addEventListener('input', (e) => {
@@ -930,12 +926,6 @@
     });
 
     container.addEventListener('click', (e) => {
-      if (e.target.closest('[data-t10-overview]')) {
-        const ovBtn = document.getElementById('bOverview') || document.querySelector('.t4-rail-btn.is-overview');
-        if (ovBtn) ovBtn.click();
-        return;
-      }
-
       if (e.target.closest('[data-dash="refresh"]')) {
         const now = new Date().toLocaleTimeString('ko-KR');
         window.PSS_MOCK.dashboard.updatedAt = now;
@@ -1153,10 +1143,16 @@
     });
   }
 
+  function setSearch(q) {
+    uiState.searchQuery = String(q == null ? '' : q);
+    if (typeof activeRerender === 'function') activeRerender();
+  }
+
   window.PSSDashboard = {
     viewDash,
     skinBars,
     bindDashEvents,
-    openSpecModal
+    openSpecModal,
+    setSearch
   };
 })();

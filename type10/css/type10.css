@@ -133,8 +133,45 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
   color: var(--stn-static-white) !important;
 }
 
-/* Left Full-Height Favorites Rail — Flush with Workspace Card Top & Bottom (Zero Dead Vertical Space) */
+/* Topbar Search Pill (Placed Left of Alarm Summary) & Deck Overview Button (Right of Tab Arrows) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-top-search {
+  height: 32px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  background: var(--stn-glass-pill-bg) !important;
+  border: 1px solid var(--stn-glass-border-outer) !important;
+  box-shadow: var(--stn-shadow-1) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-top-search .t4-search-inp {
+  width: 152px !important;
+  font-size: 12px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-deck-ov {
+  width: auto !important;
+  min-width: 44px;
+  padding: 0 9px !important;
+  gap: 5px;
+  margin-left: 2px;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-deck-ov .t10-ov-cnt {
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-deck-ov.is-active {
+  background: var(--stn-obsidian) !important;
+  color: var(--stn-obsidian-fg) !important;
+  border-color: transparent !important;
+}
+
+/* Desktop: Move Theme Toggle + Admin User to Left Rail Bottom (Avoid Top-Right Clutter) */
 @media (min-width: 1200px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top #bThemeToggle,
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top #usrChip {
+    display: none !important;
+  }
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-rail {
     top: 62px !important;
     bottom: 28px !important;
@@ -152,6 +189,11 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
   }
   body.t10-shell .t4-rail-group.is-views::-webkit-scrollbar {
     display: none;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-rail-group.is-bottom {
+    margin-top: auto;
+    gap: 6px;
   }
 }
 
@@ -261,51 +303,24 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
   box-shadow: none !important;
 }
 
-/* Type 10 Option 3: Unified 1-Row Command Card Header (Title + Search + Path Filter + KPIs + Actions) */
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topstrip.t10-cmd-header {
-  background: color-mix(in srgb, var(--stn-glass-card-bg) 52%, transparent) !important;
-  border-bottom: 1px solid var(--stn-divider-border) !important;
+/* Type 10: Path Filter, KPIs & Actions Ribbon Placed Directly Inside Card Top (Beside Full-Height Hero) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topstrip.t10-card-topstrip {
+  background: transparent !important;
+  border-bottom: 0 !important;
   box-shadow: none !important;
-  padding: 10px 16px !important;
+  padding: 14px 16px 4px !important;
   min-height: 50px;
 }
 
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-cmd-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-right: 4px;
-  white-space: nowrap;
-}
-
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-cmd-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--stn-cyan-400);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--stn-cyan-400) 60%, transparent);
-  flex: 0 0 auto;
-}
-
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-cmd-title strong {
-  font-size: 14.5px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--stn-text-primary);
-}
-
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-cmd-sep {
-  width: 1px;
-  height: 18px;
-  background: var(--stn-divider-border);
-  margin-left: 4px;
-}
-
 @media (min-width: 1200px) {
-  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topstrip.t10-cmd-header {
-    padding: 10px 16px !important;
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topstrip.t10-card-topstrip {
+    padding: 14px 16px 4px 320px !important;
     flex-wrap: nowrap;
     gap: 10px;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-dash.is-health-closed .t4-topstrip.t10-card-topstrip {
+    padding-left: 16px !important;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-ts-left,
@@ -314,7 +329,7 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
   }
 }
 
-@media (min-width: 1200px) and (max-width: 1420px) {
+@media (min-width: 1200px) and (max-width: 1460px) {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-inline-kpis {
     display: none !important;
   }
@@ -350,10 +365,10 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
   padding-left: 0;
 }
 
-/* ---- 3. Left Anchored Deep-Navy Executive Hero Health Card (Flush Below Unified Command Header) ---- */
+/* ---- 3. Left Anchored Deep-Navy Executive Hero Health Card (Full Height Inside Card Top) ---- */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero {
   position: absolute;
-  top: 14px;
+  top: -36px;
   left: 16px;
   bottom: 16px;
   z-index: 14;

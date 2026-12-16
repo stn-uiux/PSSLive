@@ -611,10 +611,18 @@
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       const iconName = isDark ? 'lucide:sun' : 'lucide:moon';
       const tip = isDark ? '라이트 모드로 전환' : '다크 모드로 전환';
-      btn.innerHTML = window.STNIcon ? window.STNIcon.html(iconName, { strokeWidth: 2 }) : isDark ? '☀' : '☾';
+      const svg = window.STNIcon ? window.STNIcon.html(iconName, { strokeWidth: 2 }) : isDark ? '☀' : '☾';
+      btn.innerHTML = svg;
       btn.setAttribute('title', tip);
       btn.setAttribute('aria-label', tip);
       btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      const railTheme = $('railThemeBtn');
+      if (railTheme) {
+        railTheme.innerHTML = svg;
+        railTheme.setAttribute('data-rail-tip', tip);
+        railTheme.setAttribute('aria-label', tip);
+        railTheme.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      }
     }
 
     btn.addEventListener('click', () => {
@@ -663,12 +671,29 @@
       '<span class="t4-rail-sep" aria-hidden="true"></span>' +
       '<div class="t4-rail-group is-views" id="t4RailViews" role="group" aria-label="즐겨찾기 빠른 화면"></div>' +
       '<span class="t4-rail-sep" aria-hidden="true"></span>' +
-      '<button type="button" class="t4-rail-btn is-overview" data-rail-key="__overview__" data-rail-tip="카드 전체보기 (Win+Tab)" aria-label="카드 전체보기">' +
-      ico('lucide:layout-grid', 1.95) +
-      '<span class="t4-rail-cnt" id="railCnt">' + state.openTabs.length + '</span>' +
-      '</button>';
+      '<div class="t4-rail-group is-bottom" role="group" aria-label="테마 및 계정">' +
+      '<button type="button" class="t4-rail-btn is-theme" id="railThemeBtn" data-rail-theme data-rail-tip="다크 모드로 전환" aria-label="테마 전환">' +
+      ico(document.documentElement.getAttribute('data-theme') === 'dark' ? 'lucide:sun' : 'lucide:moon', 1.95) +
+      '</button>' +
+      '<button type="button" class="t4-rail-btn is-user" data-rail-user data-rail-tip="admin · 계정 정보 / 로그아웃" aria-label="계정 정보">' +
+      ico('lucide:user', 1.95) +
+      '<span class="t4-rail-lbl">admin</span>' +
+      '</button>' +
+      '</div>';
 
     rail.addEventListener('click', (e) => {
+      if (e.target.closest('[data-rail-theme]')) {
+        e.stopPropagation();
+        const tBtn = $('bThemeToggle');
+        if (tBtn) tBtn.click();
+        return;
+      }
+      if (e.target.closest('[data-rail-user]')) {
+        e.stopPropagation();
+        const uBtn = $('usrChip');
+        if (uBtn) uBtn.click();
+        return;
+      }
       const mbBtn = e.target.closest('[data-rail-mb]');
       if (mbBtn) {
         e.stopPropagation();
@@ -807,6 +832,12 @@
       (total <= 1 ? ' disabled' : '') +
       '>' +
       (window.STNIcon ? window.STNIcon.html('lucide:chevron-right', { size: 15, strokeWidth: 2.1 }) : '›') +
+      '</button>' +
+      '<button type="button" class="deck-step t10-deck-ov' + (state.overviewOpen ? ' is-active' : '') +
+      '" data-deck-overview title="열린 카드 전체보기 (Win+Tab)" aria-label="열린 카드 전체보기" aria-pressed="' +
+      (state.overviewOpen ? 'true' : 'false') + '">' +
+      (window.STNIcon ? window.STNIcon.html('lucide:layout-grid', { size: 14, strokeWidth: 2 }) : '⊞') +
+      '<span class="t10-ov-cnt">' + total + '</span>' +
       '</button>' +
       '</div></div>';
   }
@@ -1607,6 +1638,10 @@
     const ov = ensureOverviewEl();
     ov.hidden = !state.overviewOpen;
     document.body.classList.toggle('overview-open', state.overviewOpen);
+    document.querySelectorAll('[data-deck-overview]').forEach((b) => {
+      b.classList.toggle('is-active', state.overviewOpen);
+      b.setAttribute('aria-pressed', state.overviewOpen ? 'true' : 'false');
+    });
     updateDockCounter();
     if (state.overviewOpen) {
       // Wait 1 frame so canvas dimensions are live for radial coordinates
@@ -1772,6 +1807,15 @@
         usrChip.addEventListener('click', () => toast('계정: admin (Type 3 카드 덱 모드)'));
       }
       const bLive = $('bLive');
+      const topSearch = $('t10TopSearch');
+      if (topSearch) {
+        topSearch.addEventListener('input', () => {
+          if (window.PSSDashboard && window.PSSDashboard.setSearch) {
+            window.PSSDashboard.setSearch(topSearch.value);
+          }
+        });
+      }
+
       if (bLive) {
         bLive.addEventListener('click', () => openView('fm'));
       }
@@ -1785,6 +1829,10 @@
           }
           if (e.target.closest('[data-restore-deck]')) {
             restoreDefaultDeck();
+            return;
+          }
+          if (e.target.closest('[data-deck-overview]')) {
+            setOverview(!state.overviewOpen);
             return;
           }
           const stepBtn = e.target.closest('[data-deck-step]');
