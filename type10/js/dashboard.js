@@ -217,9 +217,10 @@
     healthOpen: true,
     drawerOpen: true,
     drawerTab: 'faults',  // 'faults' | 'status'
-    zoom: window.innerWidth < 1520 ? 0.7 : window.innerWidth < 1780 ? 0.78 : 0.86,
+    zoom: window.innerWidth < 1200 ? Math.max(0.28, Math.min(0.95, (window.innerWidth - 16) / 1060)) : window.innerWidth < 1520 ? 0.7 : window.innerWidth < 1780 ? 0.78 : 0.86,
     panX: 0,
-    panY: 0
+    panY: 0,
+    userAdjustedZoom: false
   };
 
   /* Backward-compatible helpers */
@@ -868,7 +869,10 @@
         }
       }
       activeRerender = rerender;
-    requestAnimationFrame(updateDashMinimap);
+      requestAnimationFrame(() => {
+        if (!uiState.userAdjustedZoom) fitTopologyToViewport();
+        else updateDashMinimap();
+      });
     }
 
     function applyTransformLive() {
@@ -882,8 +886,43 @@
       updateDashMinimap();
     }
 
+    function computeFitZoom() {
+      const vpEl = container.querySelector('.t4-topo-viewport');
+      if (!vpEl) return uiState.zoom;
+      const vpRect = vpEl.getBoundingClientRect();
+      if (!vpRect.width || !vpRect.height) return uiState.zoom;
+      const cs = getComputedStyle(vpEl);
+      const padL = parseFloat(cs.paddingLeft) || 0;
+      const padR = parseFloat(cs.paddingRight) || 0;
+      const isNarrow = window.innerWidth < 1200;
+      const availW = Math.max(200, vpRect.width - padL - padR - (isNarrow ? 16 : 24));
+      const availH = Math.max(140, vpRect.height - (isNarrow ? 54 : 56));
+      const fit = Math.min(availW / 1060, availH / 410);
+      return Math.max(0.28, Math.min(1.08, fit));
+    }
+
+    function fitTopologyToViewport() {
+      uiState.zoom = computeFitZoom();
+      uiState.panX = 0;
+      uiState.panY = window.innerWidth < 1200 ? -16 : -8;
+      applyTransformLive();
+    }
+
     activeRerender = rerender;
-    requestAnimationFrame(updateDashMinimap);
+    requestAnimationFrame(() => {
+      if (!uiState.userAdjustedZoom) fitTopologyToViewport();
+      else updateDashMinimap();
+    });
+
+    if (window.__t10DashResizeHandler) {
+      window.removeEventListener('resize', window.__t10DashResizeHandler);
+    }
+    window.__t10DashResizeHandler = () => {
+      if (!document.body.contains(container)) return;
+      if (!uiState.userAdjustedZoom) fitTopologyToViewport();
+      else updateDashMinimap();
+    };
+    window.addEventListener('resize', window.__t10DashResizeHandler);
 
     container.addEventListener('input', (e) => {
       const inp = e.target.closest('[data-t4-search]');
@@ -973,14 +1012,18 @@
       const zBtn = e.target.closest('[data-t4-zoom]');
       if (zBtn) {
         const act = zBtn.dataset.t4Zoom;
-        if (act === 'in') uiState.zoom = Math.min(2.2, uiState.zoom * 1.15);
-        else if (act === 'out') uiState.zoom = Math.max(0.55, uiState.zoom / 1.15);
-        else {
-          uiState.zoom = window.innerWidth < 1520 ? 0.7 : window.innerWidth < 1780 ? 0.78 : 0.86;
-          uiState.panX = 0;
-          uiState.panY = 0;
+        if (act === 'in') {
+          uiState.userAdjustedZoom = true;
+          uiState.zoom = Math.min(2.2, uiState.zoom * 1.15);
+          applyTransformLive();
+        } else if (act === 'out') {
+          uiState.userAdjustedZoom = true;
+          uiState.zoom = Math.max(0.28, uiState.zoom / 1.15);
+          applyTransformLive();
+        } else {
+          uiState.userAdjustedZoom = false;
+          fitTopologyToViewport();
         }
-        applyTransformLive();
         return;
       }
 
@@ -1015,7 +1058,8 @@
         if (!vp || e.target.closest('[data-t4-minimap]')) return;
         e.preventDefault();
         const factor = e.deltaY < 0 ? 1.1 : 1 / 1.1;
-        uiState.zoom = Math.max(0.55, Math.min(2.2, uiState.zoom * factor));
+        uiState.userAdjustedZoom = true;
+        uiState.zoom = Math.max(0.28, Math.min(2.2, uiState.zoom * factor));
         applyTransformLive();
       },
       { passive: false }
@@ -1117,12 +1161,13 @@
         if (!pinch || e.touches.length !== 2) return;
         e.preventDefault();
         const m = touchMetrics(e.touches[0], e.touches[1]);
-        const minZ = window.innerWidth < 768 ? 0.38 : 0.55;
+        const minZ = window.innerWidth < 768 ? 0.28 : 0.45;
         const nextZoom = Math.max(minZ, Math.min(2.2, pinch.zoom * (m.dist / pinch.dist)));
         const rect = pinch.vp.getBoundingClientRect();
         const cx = pinch.midX - (rect.left + rect.width / 2);
         const cy = pinch.midY - (rect.top + rect.height / 2);
         const ratio = nextZoom / pinch.zoom;
+        uiState.userAdjustedZoom = true;
         uiState.zoom = nextZoom;
         uiState.panX = pinch.panX * ratio + (m.midX - pinch.midX) + cx * (1 - ratio);
         uiState.panY = pinch.panY * ratio + (m.midY - pinch.midY) + cy * (1 - ratio);
@@ -1140,10 +1185,8 @@
 
     container.addEventListener('dblclick', (e) => {
       if (!e.target.closest('.t4-topo-viewport') || e.target.closest('[data-t4-node]') || e.target.closest('[data-t4-minimap]')) return;
-      uiState.zoom = 1;
-      uiState.panX = 0;
-      uiState.panY = 0;
-      applyTransformLive();
+      uiState.userAdjustedZoom = false;
+      fitTopologyToViewport();
     });
 
     /* Hardware Inventory Bar ↔ Legend synchronized hover highlight */

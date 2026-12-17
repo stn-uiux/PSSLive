@@ -1483,6 +1483,10 @@ body.t10-shell .t9-hero-foot {
     display: none !important;
   }
 
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topo-viewport {
+    height: clamp(240px, 34vh, 320px) !important;
+  }
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mbar {
     max-width: calc(100vw - 16px) !important;
     padding: 5px 8px !important;
