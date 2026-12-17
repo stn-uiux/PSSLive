@@ -454,11 +454,13 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .app {
   background: transparent !important;
+  overflow-x: clip !important;
 }
 
 @media (min-width: 1200px) {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell main.grid {
     padding: 18px 26px 26px 88px !important;
+    overflow: visible !important;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-card[data-card-key='dash'] .deck-card-body {
@@ -596,6 +598,20 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topo-viewport {
   padding-left: 436px;
+}
+
+@media (min-width: 1200px) {
+  /* Bleed topology canvas all the way to the right viewport edge (past main.grid's 26px right padding) */
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-stage:not(.is-split) .t4-topo-viewport {
+    width: calc(100% + 26px) !important;
+    margin-right: -26px !important;
+    padding-right: 26px;
+    box-sizing: border-box;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-stage:not(.is-split) .t4-minimap.is-docked {
+    right: 26px !important;
+  }
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-dash.is-health-closed .t4-topo-viewport {
@@ -1357,10 +1373,21 @@ body.t10-shell .t9-hero-foot {
     display: none !important;
   }
 
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell main.grid {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    overflow: visible !important;
+  }
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topo-viewport {
+    width: calc(100% + 28px) !important;
+    margin-left: -14px !important;
+    margin-right: -14px !important;
     padding-left: 0 !important;
+    padding-right: 0 !important;
     height: 380px !important;
     touch-action: none !important;
+    box-sizing: border-box;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-minimap {
