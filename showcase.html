@@ -230,6 +230,11 @@
       color: var(--stn-major);
       border-color: color-mix(in srgb, var(--stn-major) 34%, transparent);
     }
+    .sc-vp-status.is-closed {
+      background: color-mix(in srgb, var(--stn-obsidian-800) 12%, transparent);
+      color: var(--stn-text-primary);
+      border-color: var(--stn-border-strong);
+    }
     .sc-vp-status i {
       width: 7px;
       height: 7px;
@@ -701,8 +706,8 @@
           </svg>
         </span>
         <div>
-          <h1>PSS Live UI 시안 비교 &amp; 익명 투표</h1>
-          <small>6종 리팩토링 디자인 시안 한눈에 비교 · 브라우저 기준 익명 1인 1표</small>
+          <h1>PSS Live UI 시안 비교 &amp; 투표 결과</h1>
+          <small>6종 리팩토링 디자인 시안 · 익명 투표 종료 (최종 집계)</small>
         </div>
       </div>
 
@@ -737,7 +742,7 @@
           <div class="sc-hero-note">
             <div>
               <h2>PSS Live 리팩토링 최종 후보 시안 (6종)</h2>
-              <p>모든 시안은 동일한 PSS Live 실데이터·기능을 유지하며 UX/UI만 다르게 구성했습니다. 마음에 드는 시안에 익명으로 투표해 주세요.</p>
+              <p>익명 투표가 종료되었습니다. 모든 시안은 동일한 PSS Live 실데이터·기능을 유지하며 UX/UI만 다르게 구성했습니다.</p>
             </div>
             <div class="sc-screen-toggle" role="group" aria-label="미리보기 화면 선택">
               <button type="button" class="sc-st-btn" data-screen="dash" aria-pressed="true">Dashboard</button>
@@ -979,16 +984,18 @@
         idbSet('myVote', typeId);
       }
 
+      const FINAL_CLOSED_COUNTS = { type2: 0, type4: 3, type5: 2, type6: 3, type7: 1, type8: 1 };
       const state = {
         mode: 'gallery',
         screen: 'dash',
         cmpA: 'type4',
         cmpB: 'type8',
         pendingVoteId: null,
-        voteMode: 'checking', // 'vercel-anon' | 'server-anon' | 'local-fallback'
-        voteStorage: 'none',  // 'redis' | 'memory-temp' | 'file' | 'local'
-        counts: { type2: 0, type4: 0, type5: 0, type6: 0, type7: 0, type8: 0 },
-        total: 0,
+        voteMode: 'closed',
+        voteStorage: 'closed',
+        closed: true,
+        counts: { ...FINAL_CLOSED_COUNTS },
+        total: 10,
         hasVoted: false,
         votedType: null
       };
@@ -1056,26 +1063,35 @@
           if (!data || !data.counts) throw new Error('Invalid response');
           state.voteMode = data.mode || 'server-anon';
           state.voteStorage = data.storage || 'file';
+          state.closed = Boolean(data.closed);
           for (const t of TYPES) state.counts[t.id] = Number(data.counts[t.id]) || 0;
           state.total = Number(data.total) || TYPES.reduce((s, t) => s + state.counts[t.id], 0);
           state.hasVoted = Boolean(data.hasVoted);
           state.votedType = data.votedType || null;
-          if (state.hasVoted && state.votedType) {
-            persistMyVote(state.votedType);
-          } else if (!state.hasVoted && clientMyVote && TYPES.some((t) => t.id === clientMyVote)) {
-            state.hasVoted = true;
-            state.votedType = clientMyVote;
+          if (!state.closed) {
+            if (state.hasVoted && state.votedType) {
+              persistMyVote(state.votedType);
+            } else if (!state.hasVoted && clientMyVote && TYPES.some((t) => t.id === clientMyVote)) {
+              state.hasVoted = true;
+              state.votedType = clientMyVote;
+            }
           }
         } catch (_) {
-          state.voteMode = 'local-fallback';
-          state.voteStorage = 'local';
-          loadLocalFallback();
+          state.closed = true;
+          state.voteMode = 'closed';
+          state.voteStorage = 'closed';
+          state.counts = { ...FINAL_CLOSED_COUNTS };
+          state.total = TYPES.reduce((s, t) => s + state.counts[t.id], 0);
         }
         renderVotePanel();
         syncVoteButtons();
       }
 
       async function submitVote(typeId) {
+        if (state.closed) {
+          showToast('투표가 종료되었습니다. 최종 집계 결과를 확인해 주세요.');
+          return;
+        }
         if (state.hasVoted) {
           showToast('이미 투표를 완료하셨습니다. (1인 1표 제한)');
           return;
@@ -1120,7 +1136,13 @@
 
       function renderVotePanel() {
         voteTotalEl.textContent = String(state.total);
-        if (state.voteMode !== 'local-fallback' && state.voteMode !== 'checking') {
+        if (state.closed) {
+          voteModeBadgeEl.className = 'sc-vp-status is-closed';
+          voteModeBadgeEl.innerHTML = '<i></i>투표 종료 · 최종 결과 확정';
+          voteModeBadgeEl.title = '익명 투표가 종료되어 최종 결과가 확정되었습니다.';
+          myVoteTagEl.hidden = false;
+          myVoteTagEl.textContent = '★ 공동 1위: 미니멀 플로우 · 이그제큐티브';
+        } else if (state.voteMode !== 'local-fallback' && state.voteMode !== 'checking') {
           voteModeBadgeEl.className = 'sc-vp-status';
           voteModeBadgeEl.innerHTML = '<i></i>익명 투표 진행 중 · 1인 1표';
           voteModeBadgeEl.title =
@@ -1129,15 +1151,16 @@
               : state.voteStorage === 'memory-temp'
                 ? 'Vercel 임시 메모리 모드 (영구 저장은 Upstash Redis 연동 권장)'
                 : '로컬 익명 투표 서버 연결됨';
+          if (state.hasVoted && state.votedType) {
+            myVoteTagEl.hidden = false;
+            myVoteTagEl.textContent = '✓ 내 투표: ' + getType(state.votedType).name;
+          } else {
+            myVoteTagEl.hidden = true;
+          }
         } else {
           voteModeBadgeEl.className = 'sc-vp-status is-local';
           voteModeBadgeEl.innerHTML = '<i></i>익명 투표 진행 중 · 1인 1표 (미리보기)';
           voteModeBadgeEl.title = '정적 미리보기 모드 — Vercel 배포 시 전체 공유 집계 활성화';
-        }
-        if (state.hasVoted && state.votedType) {
-          myVoteTagEl.hidden = false;
-          myVoteTagEl.textContent = '✓ 내 투표: ' + getType(state.votedType).name;
-        } else {
           myVoteTagEl.hidden = true;
         }
 
@@ -1167,14 +1190,24 @@
           if (badge) badge.textContent = (state.counts[id] || 0) + '표';
           const btn = card.querySelector('[data-vote-type]');
           if (btn) {
-            btn.classList.toggle('is-mine', isMine);
-            btn.disabled = state.hasVoted;
-            btn.textContent = isMine ? '✓ 투표 완료' : state.hasVoted ? '투표 마감 (1인 1표)' : '이 시안에 투표';
+            if (state.closed) {
+              btn.classList.remove('is-mine');
+              btn.disabled = true;
+              btn.textContent = '투표 종료';
+            } else {
+              btn.classList.toggle('is-mine', isMine);
+              btn.disabled = state.hasVoted;
+              btn.textContent = isMine ? '✓ 투표 완료' : state.hasVoted ? '투표 마감 (1인 1표)' : '이 시안에 투표';
+            }
           }
         });
       }
 
       function openVoteConfirm(typeId) {
+        if (state.closed) {
+          showToast('투표가 종료되었습니다. 최종 집계 결과를 확인해 주세요.');
+          return;
+        }
         if (state.hasVoted) {
           showToast('이미 ' + getType(state.votedType).name + '에 투표하셨습니다. (1인 1표 제한)');
           return;
@@ -1310,7 +1343,7 @@
       initVoterIdentity().then(() => {
         fetchVotes();
       });
-      setInterval(() => { if (state.voteMode !== 'local-fallback' && state.voteMode !== 'checking') fetchVotes(); }, 15000);
+      setInterval(() => { if (!state.closed && state.voteMode !== 'local-fallback' && state.voteMode !== 'checking') fetchVotes(); }, 15000);
     })();
   </script>
 </body>

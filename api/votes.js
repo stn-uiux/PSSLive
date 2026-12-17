@@ -23,6 +23,16 @@
 const crypto = require('crypto');
 
 const ALLOWED_TYPES = ['type2', 'type4', 'type5', 'type6', 'type7', 'type8'];
+const VOTING_CLOSED = true;
+const FINAL_COUNTS = {
+  type2: 0,
+  type4: 3, // 4 - 1 (사용자 실수 표 제외)
+  type5: 2,
+  type6: 3,
+  type7: 1,
+  type8: 1
+};
+const CLOSED_AT = '2026-12-17T00:46:00.000Z';
 const REDIS_COUNTS_KEY = 'pss_live:votes:counts:v1';
 const REDIS_VOTERS_KEY = 'pss_live:votes:voters:v1';
 const COOKIE_NAME = 'pss_vid';
@@ -194,6 +204,33 @@ function findVotedInArray(arr) {
 
 module.exports = async function handler(req, res) {
   const method = (req.method || 'GET').toUpperCase();
+
+  if (VOTING_CLOSED) {
+    const counts = { ...FINAL_COUNTS };
+    const total = ALLOWED_TYPES.reduce((sum, id) => sum + (counts[id] || 0), 0);
+    const closedPayload = {
+      mode: 'vercel-anon',
+      storage: 'closed',
+      closed: true,
+      counts,
+      total,
+      hasVoted: false,
+      votedType: null,
+      updatedAt: CLOSED_AT
+    };
+    if (method === 'GET') {
+      return sendJson(res, 200, closedPayload);
+    }
+    if (method === 'POST') {
+      return sendJson(res, 403, {
+        error: '투표가 종료되었습니다. 최종 집계 결과를 확인해 주세요.',
+        ...closedPayload
+      });
+    }
+    res.setHeader('Allow', 'GET, POST');
+    return sendJson(res, 405, { error: 'Method Not Allowed' });
+  }
+
   const redisCfg = getRedisConfig();
 
   try {
