@@ -217,7 +217,7 @@
     healthOpen: true,
     drawerOpen: true,
     drawerTab: 'faults',  // 'faults' | 'status'
-    zoom: window.innerWidth < 1520 ? 0.74 : window.innerWidth < 1780 ? 0.84 : 0.92,
+    zoom: window.innerWidth < 1520 ? 0.7 : window.innerWidth < 1780 ? 0.78 : 0.86,
     panX: 0,
     panY: 0
   };
@@ -313,124 +313,65 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Floating Left Glass Panel — Network Health Overview (Image 2 Signature)
+     2. Left Anchored Deep-Navy Executive Hero Health Card (Type 6 Signature UI)
      ------------------------------------------------------------------------ */
   function renderFloatingHealth(D) {
     const nh = D.networkHealth;
     const tot = nh.totalMonitored || 1;
     const healthyPct = ((nh.healthy / tot) * 100).toFixed(2);
-    const alarmTot = D.cards.alm.total;
-    const filter = uiState.statusFilter;
+    const alm = D.cards.alm;
+    const cr = (alm.rows.find((x) => x[0] === 'Critical') || [0, 0])[1];
+    const mj = (alm.rows.find((x) => x[0] === 'Major') || [0, 0])[1];
+    const selSev = uiState.selectedSev;
 
-    const tiles = [
-      { key: 'healthy', label: '정상', val: nh.healthy, cls: 'is-healthy' },
-      { key: 'warning', label: '주의', val: nh.warning, cls: 'is-warning' },
-      { key: 'fault', label: '장애', val: nh.fault, cls: 'is-fault' },
-      { key: 'unknown', label: '미확인', val: nh.unknown, cls: 'is-unknown' }
-    ];
-
-    const ribbon = tiles
-      .filter((t) => t.val > 0)
-      .map((t) => '<div class="nh-seg ' + t.cls + '" style="flex:' + t.val + ' 1 0" title="' + t.label + ': ' + fmtNum(t.val) + '"></div>')
-      .join('');
-
-    const rows = nh.resources
-      .map((r) => {
-        const affected = r.fault + r.warning + r.unknown;
-        const healthyCnt = Math.max(0, r.total - affected);
-        const statusCls = r.fault > 0 ? 'is-fault' : r.warning > 0 ? 'is-warning' : 'is-healthy';
-        let dimmed = false;
-        if (filter === 'healthy') dimmed = affected > 0;
-        else if (filter === 'fault') dimmed = r.fault === 0;
-        else if (filter === 'warning') dimmed = r.warning === 0;
-        else if (filter === 'unknown') dimmed = r.unknown === 0;
-
-        const ratioCount = r.fault > 0 ? r.fault : r.warning > 0 ? r.warning : 0;
-        const pctHealthy = r.total ? (healthyCnt / r.total) * 100 : 100;
-        const pctWarn = r.total ? (r.warning / r.total) * 100 : 0;
-        const pctFault = r.total ? (r.fault / r.total) * 100 : 0;
-        const pctUnk = r.total ? (r.unknown / r.total) * 100 : 0;
-
-        return (
-          '<button type="button" class="nh-res-row ' + statusCls + (dimmed ? ' is-dim' : '') +
-          '" data-dash="go" data-v="' + esc(r.go) + '" title="' + esc(r.note || (r.label + ' 상세 이동')) + '">' +
-          '<div class="nh-res-top">' +
-          '<span class="nh-res-ico">' + (ICONS[r.id] || ICONS.ne) + '</span>' +
-          '<span class="nh-res-name">' + esc(r.label) +
-          (r.source === 'proposal' ? '<em class="nh-api-badge">API</em>' : '') +
-          '</span>' +
-          '<span class="nh-res-ratio ' + statusCls + '">' + fmtNum(ratioCount) + ' / ' + fmtNum(r.total) + '</span>' +
-          '</div>' +
-          '<div class="nh-res-bar" aria-hidden="true">' +
-          (pctHealthy > 0 ? '<i class="is-healthy" style="width:' + pctHealthy.toFixed(2) + '%"></i>' : '') +
-          (pctWarn > 0 ? '<i class="is-warning" style="width:' + Math.max(pctWarn, 1.5).toFixed(2) + '%"></i>' : '') +
-          (pctFault > 0 ? '<i class="is-fault" style="width:' + Math.max(pctFault, 1.8).toFixed(2) + '%"></i>' : '') +
-          (pctUnk > 0 ? '<i class="is-unknown" style="width:' + Math.max(pctUnk, 1.2).toFixed(2) + '%"></i>' : '') +
-          '</div>' +
-          '</button>'
-        );
-      })
-      .join('');
-
-    const ringR = 23;
+    const ringR = 34;
     const ringC = 2 * Math.PI * ringR;
     const ringFill = (Number(healthyPct) / 100) * ringC;
+    const arrowIco = window.STNIcon ? window.STNIcon.html('lucide:arrow-right', { size: 15, strokeWidth: 2 }) : '→';
 
     return (
-      '<aside class="t4-float-health t9-exec-hero" aria-label="Network Health Overview — Executive Hero">' +
+      '<aside class="t4-float-health t9-exec-hero t10-exec-hero" aria-label="Network Health Overview — Executive Hero">' +
       '<div class="t9-hero-arc" aria-hidden="true">' +
-      '<svg viewBox="0 0 260 180" fill="none">' +
-      '<path class="t9-arc-1" d="M 260 8 C 178 38, 128 96, 108 180" stroke-width="2.2"/>' +
-      '<path class="t9-arc-2" d="M 260 40 C 194 68, 150 116, 136 180" stroke-width="1.2"/>' +
+      '<svg viewBox="0 0 260 200" fill="none">' +
+      '<path class="t9-arc-1" d="M 260 10 C 180 42, 130 104, 110 200" stroke-width="2.2"/>' +
+      '<path class="t9-arc-2" d="M 260 44 C 195 72, 152 126, 138 200" stroke-width="1.2"/>' +
       '</svg>' +
       '</div>' +
 
-      '<div class="t4-fh-inner t9-fh-inner">' +
-      '<div class="t9-hero-head">' +
-      '<div class="t9-hero-kicker-row">' +
-      '<span class="t9-hero-kicker">NETWORK HEALTH</span>' +
-      '<span class="t9-live-pill"><i class="nh-live-dot"></i>Live</span>' +
-      '</div>' +
-      '<div class="t9-hero-meta">노드 ' + D.summary.nodes + ' <em>|</em> 선로 ' + D.summary.spans + ' <em>|</em> 서비스 ' + D.summary.svc + '</div>' +
+      '<div class="t10-hero-top">' +
+      '<span class="t10-hero-kicker">NETWORK HEALTH OVERVIEW</span>' +
+      '<h2>PSS Live 광 네트워크<br>정상 관제 중</h2>' +
+      '<div class="t10-hero-status"><i class="t10-live-dot"></i><span>' + esc(D.src) + '</span></div>' +
+      '<div class="t10-hero-meta">노드 ' + D.summary.nodes + ' <em>|</em> 선로 ' + D.summary.spans + ' <em>|</em> 서비스 ' + D.summary.svc + '</div>' +
       '</div>' +
 
-      '<div class="t9-hero-gauge">' +
-      '<div class="t9-hero-ring">' +
-      '<svg viewBox="0 0 58 58" aria-hidden="true">' +
-      '<circle class="t9-hr-bg" cx="29" cy="29" r="' + ringR + '" fill="none" stroke-width="6"/>' +
-      '<circle class="t9-hr-fg" cx="29" cy="29" r="' + ringR + '" fill="none" stroke-width="6" stroke-linecap="round" transform="rotate(-90 29 29)" stroke-dasharray="' +
+      '<div class="t10-hero-mid">' +
+      '<div class="t10-hero-ring">' +
+      '<svg viewBox="0 0 84 84" aria-hidden="true">' +
+      '<circle class="t9-hr-bg" cx="42" cy="42" r="' + ringR + '" fill="none" stroke-width="8"/>' +
+      '<circle class="t9-hr-fg" cx="42" cy="42" r="' + ringR + '" fill="none" stroke-width="8" stroke-linecap="round" transform="rotate(-90 42 42)" stroke-dasharray="' +
       ringFill.toFixed(1) + ' ' + ringC.toFixed(1) + '"/>' +
       '</svg>' +
       '</div>' +
-      '<div class="t9-hero-stat">' +
-      '<div class="t9-hero-pct-row"><strong>' + healthyPct + '%</strong><span>정상 비율</span></div>' +
-      '<div class="t9-hero-tot">전체 관제 <b>' + fmtNum(nh.totalMonitored) + '</b> · 제외 ' + (nh.excluded.maintenance + nh.excluded.unused) + '</div>' +
+      '<div class="t10-hero-pct">' +
+      '<strong>' + healthyPct + '%</strong>' +
+      '<span>정상 대상 비율<br>제외: 유지보수 ' + nh.excluded.maintenance + ' · 미사용 ' + nh.excluded.unused + '</span>' +
+      '</div>' +
+      '<div class="t10-hero-nums">' +
+      '<div><span>전체</span><b>' + fmtNum(nh.totalMonitored) + '</b></div>' +
+      '<div><span>정상</span><b>' + fmtNum(nh.healthy) + '</b></div>' +
+      '<div><span>주의</span><b>' + nh.warning + '</b></div>' +
+      '<div><span>장애</span><b>' + nh.fault + '</b></div>' +
       '</div>' +
       '</div>' +
 
-      '<div class="t4-fh-pills t9-hero-pills" role="group" aria-label="상태 필터">' +
-      tiles
-        .map(
-          (t) =>
-            '<button type="button" class="t4-st-pill t9-st-pill ' + t.cls + (filter === t.key ? ' is-active' : '') +
-            '" data-nh-filter="' + t.key + '" aria-pressed="' + (filter === t.key ? 'true' : 'false') + '">' +
-            '<i class="nh-dot ' + t.cls + '"></i><span>' + t.label + '</span><b>' + fmtNum(t.val) + '</b>' +
-            '</button>'
-        )
-        .join('') +
-      '</div>' +
-
-      '<div class="nh-ribbon t9-ribbon">' + ribbon + '</div>' +
-
-      '<div class="t4-fh-res t9-hero-res">' +
-      '<div class="nh-res-head"><h4>By Resource Type</h4>' +
-      (filter ? '<button type="button" class="nh-clear-filter" data-nh-filter="clear">해제 ✕</button>' : '') +
-      '</div>' +
-      '<div class="t4-fh-res-list">' + rows + '</div>' +
-      '</div>' +
-
-      '<div class="t9-hero-foot">' +
-      '<div class="t4-fh-note t9-fh-note">' + ICONS.info + '<span>알람 <b>' + alarmTot + '건</b> ≠ 장애 대상 <b>' + nh.fault + '개</b> (중복제거)</span></div>' +
+      '<div class="t10-hero-bot">' +
+      '<button type="button" class="t10-hero-alm-head" data-dash="go" data-v="fm">' +
+      '<span>활성 경보 (' + alm.total + '건 ≠ 장애 ' + nh.fault + '개)</span>' + arrowIco +
+      '</button>' +
+      '<div class="t10-hero-alm-row">' +
+      '<button type="button" class="t10-ha-chip is-crit' + (selSev === 'Critical' ? ' is-sel' : '') + '" data-ao-sev="Critical"><i></i><strong>' + cr + '</strong><span>Critical</span></button>' +
+      '<button type="button" class="t10-ha-chip is-maj' + (selSev === 'Major' ? ' is-sel' : '') + '" data-ao-sev="Major"><i></i><strong>' + mj + '</strong><span>Major</span></button>' +
       '</div>' +
       '</div>' +
       '</aside>'
@@ -865,7 +806,7 @@
       const scRect = scene.getBoundingClientRect();
       if (!scRect.width || !scRect.height || !vpRect.width || !vpRect.height) return;
 
-      const padL = uiState.healthOpen && window.innerWidth >= 1200 ? 310 : 0;
+      const padL = uiState.healthOpen && window.innerWidth >= 1200 ? 452 : 0;
       const visLeftPx = vpRect.left + padL;
       const visWidthPx = Math.max(120, vpRect.width - padL);
       const clipped =
@@ -1009,7 +950,7 @@
         if (act === 'in') uiState.zoom = Math.min(2.2, uiState.zoom * 1.15);
         else if (act === 'out') uiState.zoom = Math.max(0.55, uiState.zoom / 1.15);
         else {
-          uiState.zoom = window.innerWidth < 1520 ? 0.74 : window.innerWidth < 1780 ? 0.84 : 0.92;
+          uiState.zoom = window.innerWidth < 1520 ? 0.7 : window.innerWidth < 1780 ? 0.78 : 0.86;
           uiState.panX = 0;
           uiState.panY = 0;
         }
