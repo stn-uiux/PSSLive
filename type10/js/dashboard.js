@@ -401,17 +401,10 @@
 
       '<div class="t4-fh-res t9-hero-res t10-hero-res">' +
       '<div class="nh-res-head"><h4>By Resource Type</h4></div>' +
-      '<div class="t4-fh-res-list t10-res-grid">' + rows + '</div>' +
+      '<div class="t4-fh-res-list t10-res-list">' + rows + '</div>' +
       '</div>' +
 
       '<div class="t10-hero-bot">' +
-      '<button type="button" class="t10-hero-alm-head" data-dash="go" data-v="fm">' +
-      '<span>활성 경보 (' + alm.total + '건 ≠ 장애 ' + nh.fault + '개)</span>' + arrowIco +
-      '</button>' +
-      '<div class="t10-hero-alm-row">' +
-      '<button type="button" class="t10-ha-chip is-crit' + (selSev === 'Critical' ? ' is-sel' : '') + '" data-ao-sev="Critical"><i></i><strong>' + cr + '</strong><span>Critical</span></button>' +
-      '<button type="button" class="t10-ha-chip is-maj' + (selSev === 'Major' ? ' is-sel' : '') + '" data-ao-sev="Major"><i></i><strong>' + mj + '</strong><span>Major</span></button>' +
-      '</div>' +
       '<div class="t4-fh-note t9-fh-note t10-fh-note">' + ICONS.info + '<span>알람 <b>' + alm.total + '건</b> ≠ 장애 대상 <b>' + nh.fault + '개</b> (중복제거)</span></div>' +
       '</div>' +
       '</aside>'
