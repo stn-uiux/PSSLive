@@ -1078,6 +1078,19 @@
       applyTransformLive();
     }
 
+    let suppressNextTopoClick = false;
+
+    container.addEventListener(
+      'click',
+      (e) => {
+        if (!suppressNextTopoClick) return;
+        suppressNextTopoClick = false;
+        e.preventDefault();
+        e.stopPropagation();
+      },
+      true
+    );
+
     container.addEventListener('pointerdown', (e) => {
       if (e.button !== 0 || pinch) return;
       const mmCanvas = e.target.closest('[data-t4-mm-canvas]');
@@ -1090,10 +1103,22 @@
         return;
       }
       const vp = e.target.closest('.t4-topo-viewport');
-      if (!vp || e.target.closest('[data-t4-node]') || e.target.closest('[data-t4-minimap]') || e.target.closest('button')) return;
-      panDrag = { x: e.clientX, y: e.clientY, px: uiState.panX, py: uiState.panY, id: e.pointerId, vp };
-      vp.classList.add('is-panning');
-      try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+      if (!vp || e.target.closest('[data-t4-minimap]')) return;
+      const onInteractive = !!(e.target.closest('[data-t4-node]') || e.target.closest('button'));
+      panDrag = {
+        x: e.clientX,
+        y: e.clientY,
+        px: uiState.panX,
+        py: uiState.panY,
+        id: e.pointerId,
+        vp,
+        moved: false,
+        threshold: onInteractive ? 6 : 0
+      };
+      if (!onInteractive) {
+        vp.classList.add('is-panning');
+        try { vp.setPointerCapture(e.pointerId); } catch (_) {}
+      }
     });
 
     container.addEventListener('pointermove', (e) => {
@@ -1102,8 +1127,17 @@
         return;
       }
       if (!panDrag || e.pointerId !== panDrag.id) return;
-      uiState.panX = panDrag.px + (e.clientX - panDrag.x);
-      uiState.panY = panDrag.py + (e.clientY - panDrag.y);
+      const dx = e.clientX - panDrag.x;
+      const dy = e.clientY - panDrag.y;
+      if (!panDrag.moved) {
+        if (Math.hypot(dx, dy) < panDrag.threshold) return;
+        panDrag.moved = true;
+        panDrag.vp.classList.add('is-panning');
+        try { panDrag.vp.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      uiState.userAdjustedZoom = true;
+      uiState.panX = panDrag.px + dx;
+      uiState.panY = panDrag.py + dy;
       applyTransformLive();
     });
 
@@ -1114,6 +1148,12 @@
         return;
       }
       if (!panDrag || e.pointerId !== panDrag.id) return;
+      if (panDrag.moved && panDrag.threshold > 0) {
+        suppressNextTopoClick = true;
+        setTimeout(() => {
+          suppressNextTopoClick = false;
+        }, 60);
+      }
       panDrag.vp.classList.remove('is-panning');
       try { panDrag.vp.releasePointerCapture(e.pointerId); } catch (_) {}
       panDrag = null;
