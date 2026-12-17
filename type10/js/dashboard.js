@@ -363,13 +363,6 @@
 
     return (
       '<aside class="t4-float-health t9-exec-hero t10-exec-hero" aria-label="Network Health Overview — Executive Hero">' +
-      '<div class="t9-hero-arc" aria-hidden="true">' +
-      '<svg viewBox="0 0 260 200" fill="none">' +
-      '<path class="t9-arc-1" d="M 260 10 C 180 42, 130 104, 110 200" stroke-width="2.2"/>' +
-      '<path class="t9-arc-2" d="M 260 44 C 195 72, 152 126, 138 200" stroke-width="1.2"/>' +
-      '</svg>' +
-      '</div>' +
-
       '<div class="t10-hero-top">' +
       '<span class="t10-hero-kicker">NETWORK HEALTH OVERVIEW</span>' +
       '<h2>PSS Live 광 네트워크 정상 관제 중</h2>' +
