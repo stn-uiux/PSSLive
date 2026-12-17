@@ -728,6 +728,10 @@ body.t10-shell .t10-hero-nums b {
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list .nh-res-row {
   padding: 5px 10px !important;
+  background: color-mix(in srgb, var(--stn-obsidian-950) 42%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--stn-ice-rim) 18%, transparent) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
+  backdrop-filter: blur(14px) saturate(165%) !important;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list .nh-res-name {
@@ -747,6 +751,9 @@ body.t10-shell .t10-hero-bot {
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-fh-note {
   margin-top: 0;
+  background: color-mix(in srgb, var(--stn-obsidian-950) 46%, transparent) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
+  backdrop-filter: blur(14px) saturate(165%) !important;
 }
 
 body.t10-shell .t9-hero-arc svg {
