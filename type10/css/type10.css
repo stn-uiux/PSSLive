@@ -570,20 +570,19 @@ body.t10-shell .t9-hero-arc {
   z-index: 0;
 }
 
-/* Bottom-Right 3D ROADM Optical Multiplexer Ambient Background Inside Hero Card */
+/* Bottom-Right 3D ROADM Optical Multiplexer Background Inside Hero Card */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero::after {
   content: '';
   position: absolute;
-  right: -24px;
-  bottom: -26px;
-  width: 280px;
-  height: 280px;
+  right: -46px;
+  bottom: -108px;
+  width: 380px;
+  height: 380px;
   background: url('../assets/hero-roadm-3d.png') no-repeat right bottom / contain;
-  opacity: 0.28;
+  opacity: 1;
   pointer-events: none;
   user-select: none;
   z-index: 1;
-  filter: saturate(1.15) brightness(0.95);
 }
 
 body.t10-shell .t10-hero-top,
