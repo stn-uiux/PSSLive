@@ -479,40 +479,36 @@
         (pf === 'alert' && nd.id === 'ILA-A');
       const isSelected = selNode === nd.id;
       const dimBySel = selNode && !isSelected;
-      const isCollapsed = !!uiState.collapsedNodes[nd.id];
 
       return (
         '<div class="t4-node is-' + nd.tone +
         (isSelected ? ' is-selected' : '') +
-        (isCollapsed ? ' is-collapsed' : '') +
         (!matchSearch || dimByPath || dimBySel ? ' is-dim' : '') +
         '" style="left:' + nd.x + 'px;top:' + nd.y + 'px" data-t4-node="' + esc(nd.id) + '" role="button" tabindex="0">' +
-        '<button type="button" class="t4-node-corner is-' + nd.tone + '" data-t4-collapse="' + esc(nd.id) +
-        '" title="' + esc((nd.tone === 'terminal' ? '종단 ROADM 노드' : nd.tone === 'working' ? 'Working 경로 광증폭기' : 'Protection 경로 광증폭기') + (isCollapsed ? ' · 클릭하여 펼치기' : ' · 클릭하여 접기')) +
-        '" aria-label="' + esc(nd.id + (isCollapsed ? ' 펼치기' : ' 접기')) + '">' +
+        '<span class="t4-node-corner is-' + nd.tone +
+        '" title="' + esc(nd.tone === 'terminal' ? '종단 ROADM 노드' : nd.tone === 'working' ? 'Working 경로 광증폭기' : 'Protection 경로 광증폭기') +
+        '" aria-hidden="true">' +
         (nd.tone === 'terminal' ? ICONS.terminal : ICONS.amp) +
-        '</button>' +
+        '</span>' +
         '<div class="t4-node-head">' +
         '<div class="t4-node-titles">' +
         '<div class="t4-node-trow"><strong>' + esc(nd.id) + '</strong><span class="t4-node-badge ' + nd.badgeCls + '">' + esc(nd.badge) + '</span></div>' +
         '<small>' + esc(nd.model) + ' · ' + esc(nd.role) + ' <i>↗</i></small>' +
         '</div>' +
         '</div>' +
-        (isCollapsed
-          ? ''
-          : '<div class="t4-node-mods">' +
-            nd.modules
-              .map(
-                (m) =>
-                  '<div class="t4-mod-chip is-' + m.state + '">' +
-                  '<span class="t4-mod-plus" title="' + (m.state === 'crit' ? '장애 (Critical)' : m.state === 'warn' ? '광파워 주의' : '정상') + '">' +
-                  (m.state === 'crit' ? ICONS.stCrit : m.state === 'warn' ? ICONS.stWarn : ICONS.stOk) +
-                  '</span>' +
-                  '<span class="t4-mod-copy"><b>' + esc(m.name) + '</b><em>' + esc(m.meta) + ' ↗</em></span>' +
-                  '</div>'
-              )
-              .join('') +
-            '</div>') +
+        '<div class="t4-node-mods">' +
+        nd.modules
+          .map(
+            (m) =>
+              '<div class="t4-mod-chip is-' + m.state + '">' +
+              '<span class="t4-mod-plus" title="' + (m.state === 'crit' ? '장애 (Critical)' : m.state === 'warn' ? '광파워 주의' : '정상') + '">' +
+              (m.state === 'crit' ? ICONS.stCrit : m.state === 'warn' ? ICONS.stWarn : ICONS.stOk) +
+              '</span>' +
+              '<span class="t4-mod-copy"><b>' + esc(m.name) + '</b><em>' + esc(m.meta) + ' ↗</em></span>' +
+              '</div>'
+          )
+          .join('') +
+        '</div>' +
         '</div>'
       );
     }).join('');
@@ -1003,15 +999,6 @@
       if (e.target.closest('[data-t4-clear-all]')) {
         uiState.selectedNode = null;
         uiState.selectedSev = null;
-        rerender();
-        return;
-      }
-
-      const colBtn = e.target.closest('[data-t4-collapse]');
-      if (colBtn) {
-        e.stopPropagation();
-        const id = colBtn.dataset.t4Collapse;
-        uiState.collapsedNodes[id] = !uiState.collapsedNodes[id];
         rerender();
         return;
       }
