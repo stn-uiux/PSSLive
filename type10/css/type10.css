@@ -1354,7 +1354,7 @@ body.t10-shell .t9-hero-foot {
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero {
-    position: static !important;
+    position: relative !important;
     top: auto !important;
     left: auto !important;
     bottom: auto !important;
