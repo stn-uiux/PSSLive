@@ -74,9 +74,44 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
   display: none;
 }
 
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt[aria-selected='true'] {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+/* Unified 32px Control Height Across All Top Header Elements */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .deck-step,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .deck-count,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .t10-top-search,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .toplive .btn.topalm,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .usrchip,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .hdr-theme-btn {
+  height: 32px !important;
+  min-height: 32px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .deck-step:not(.t10-deck-ov) {
+  width: 32px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  justify-content: center !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .toplive .btn.topalm {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill {
-  height: 30px !important;
-  min-height: 30px !important;
+  height: 32px !important;
+  min-height: 32px !important;
   max-width: none !important;
   padding: 0 10px 0 12px !important;
   border-radius: 999px !important;
