@@ -1115,6 +1115,13 @@ body.t10-shell .t9-hero-foot {
   border-radius: var(--stn-radius-12) !important;
 }
 
+/* Remove rotated square pointer on glassmorphic #mega panel so its inner edge never shows through */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mega.mega::before,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mega.mega::after {
+  display: none !important;
+  content: none !important;
+}
+
 /* Flush top-left semantic corner tab aligned to 12px outer node radius */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-node-corner {
   border-radius: 11px 0 8px 0 !important;
