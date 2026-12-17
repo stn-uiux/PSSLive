@@ -372,7 +372,7 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
     url('../assets/bg-3d-shapes.png'),
     var(--stn-gradient-l0-background) !important;
   background-repeat: no-repeat, no-repeat !important;
-  background-position: right -140px bottom -90px, center center !important;
+  background-position: right -250px bottom -250px, center center !important;
   background-size: clamp(780px, 66vw, 1080px) auto, cover !important;
   background-attachment: fixed, fixed !important;
 }
@@ -384,7 +384,7 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
     radial-gradient(ellipse 46% 42% at 88% 86%, color-mix(in srgb, var(--stn-blue-500) 28%, transparent) 0%, transparent 72%),
     var(--stn-gradient-l0-background) !important;
   background-repeat: no-repeat, no-repeat, no-repeat !important;
-  background-position: right -140px bottom -90px, right bottom, center center !important;
+  background-position: right -250px bottom -250px, right bottom, center center !important;
   background-size: clamp(780px, 66vw, 1080px) auto, cover, cover !important;
   background-attachment: fixed, fixed, fixed !important;
 }
@@ -574,10 +574,10 @@ body.t10-shell .t9-hero-arc {
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero::after {
   content: '';
   position: absolute;
-  right: -44px;
-  bottom: -96px;
-  width: 260px;
-  height: 260px;
+  right: -24px;
+  bottom: -16px;
+  width: 340px;
+  height: 192px;
   background: url('../assets/hero-roadm-3d.png') no-repeat right bottom / contain;
   opacity: 1;
   pointer-events: none;
