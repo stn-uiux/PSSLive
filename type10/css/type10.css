@@ -1343,14 +1343,25 @@ body.t10-shell .t9-hero-foot {
     flex: none;
   }
 
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topstrip.t10-card-topstrip .t4-ts-right {
+    display: none !important;
+  }
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topo-viewport {
     padding-left: 0 !important;
     height: 380px !important;
+    touch-action: none !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-minimap {
+    display: none !important;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-canvas-badges {
     left: 12px !important;
+    right: 12px !important;
     bottom: 12px !important;
+    flex-wrap: wrap;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero {

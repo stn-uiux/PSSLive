@@ -1035,7 +1035,7 @@
     }
 
     container.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
+      if (e.button !== 0 || pinch) return;
       const mmCanvas = e.target.closest('[data-t4-mm-canvas]');
       if (mmCanvas) {
         e.preventDefault();
@@ -1076,6 +1076,67 @@
     };
     container.addEventListener('pointerup', endPan);
     container.addEventListener('pointercancel', endPan);
+
+    let pinch = null;
+    const touchMetrics = (t1, t2) => ({
+      dist: Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY) || 1,
+      midX: (t1.clientX + t2.clientX) / 2,
+      midY: (t1.clientY + t2.clientY) / 2
+    });
+
+    container.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length !== 2) return;
+        const vp =
+          (e.touches[0].target && e.touches[0].target.closest('.t4-topo-viewport')) ||
+          (e.target && e.target.closest('.t4-topo-viewport'));
+        if (!vp) return;
+        if (panDrag) {
+          panDrag.vp.classList.remove('is-panning');
+          try { panDrag.vp.releasePointerCapture(panDrag.id); } catch (_) {}
+          panDrag = null;
+        }
+        const m = touchMetrics(e.touches[0], e.touches[1]);
+        pinch = {
+          dist: m.dist,
+          midX: m.midX,
+          midY: m.midY,
+          zoom: uiState.zoom,
+          panX: uiState.panX,
+          panY: uiState.panY,
+          vp
+        };
+      },
+      { passive: true }
+    );
+
+    container.addEventListener(
+      'touchmove',
+      (e) => {
+        if (!pinch || e.touches.length !== 2) return;
+        e.preventDefault();
+        const m = touchMetrics(e.touches[0], e.touches[1]);
+        const minZ = window.innerWidth < 768 ? 0.38 : 0.55;
+        const nextZoom = Math.max(minZ, Math.min(2.2, pinch.zoom * (m.dist / pinch.dist)));
+        const rect = pinch.vp.getBoundingClientRect();
+        const cx = pinch.midX - (rect.left + rect.width / 2);
+        const cy = pinch.midY - (rect.top + rect.height / 2);
+        const ratio = nextZoom / pinch.zoom;
+        uiState.zoom = nextZoom;
+        uiState.panX = pinch.panX * ratio + (m.midX - pinch.midX) + cx * (1 - ratio);
+        uiState.panY = pinch.panY * ratio + (m.midY - pinch.midY) + cy * (1 - ratio);
+        applyTransformLive();
+      },
+      { passive: false }
+    );
+
+    const endPinch = (e) => {
+      if (e.touches && e.touches.length >= 2) return;
+      pinch = null;
+    };
+    container.addEventListener('touchend', endPinch, { passive: true });
+    container.addEventListener('touchcancel', endPinch, { passive: true });
 
     container.addEventListener('dblclick', (e) => {
       if (!e.target.closest('.t4-topo-viewport') || e.target.closest('[data-t4-node]') || e.target.closest('[data-t4-minimap]')) return;
