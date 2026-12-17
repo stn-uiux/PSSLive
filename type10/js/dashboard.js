@@ -1122,11 +1122,22 @@
     if (typeof activeRerender === 'function') activeRerender();
   }
 
+  function focusNode(nodeId) {
+    uiState.selectedNode = nodeId || null;
+    uiState.searchQuery = '';
+    if (uiState.selectedNode) {
+      uiState.drawerOpen = true;
+      uiState.drawerTab = 'faults';
+    }
+    if (typeof activeRerender === 'function') activeRerender();
+  }
+
   window.PSSDashboard = {
     viewDash,
     skinBars,
     bindDashEvents,
     openSpecModal,
-    setSearch
+    setSearch,
+    focusNode
   };
 })();

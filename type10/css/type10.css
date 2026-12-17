@@ -133,18 +133,179 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
   color: var(--stn-static-white) !important;
 }
 
-/* Topbar Search Pill (Placed Left of Alarm Summary) & Deck Overview Button (Right of Tab Arrows) */
+/* Topbar Global Unified Search Pill (Ctrl+K Command Palette) & Deck Overview Button */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-top-search {
+  position: relative;
   height: 32px !important;
-  padding: 0 11px !important;
+  padding: 0 8px 0 11px !important;
   border-radius: 999px !important;
   background: var(--stn-glass-pill-bg) !important;
   border: 1px solid var(--stn-glass-border-outer) !important;
   box-shadow: var(--stn-shadow-1) !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-top-search:focus-within {
+  border-color: var(--stn-secondary) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--stn-cyan-400) 18%, transparent), var(--stn-shadow-1) !important;
 }
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-top-search .t4-search-inp {
-  width: 152px !important;
+  width: 174px !important;
   font-size: 12px;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-kbd {
+  font-family: var(--stn-font-body);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: var(--stn-badge-subtle-bg);
+  border: 1px solid var(--stn-border-subtle);
+  color: var(--stn-text-tertiary);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+/* Global Search Command Dropdown */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-search-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(440px, calc(100vw - 32px));
+  max-height: min(480px, calc(100vh - 96px));
+  overflow-y: auto;
+  z-index: 1250;
+  padding: 8px;
+  border-radius: var(--stn-radius-12) !important;
+  background: var(--stn-pop-surface);
+  background-image: var(--stn-glass-sheen);
+  border: 1px solid var(--stn-glass-border) !important;
+  box-shadow: var(--stn-glass-rim), var(--stn-pop-shadow) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  backdrop-filter: blur(26px) saturate(185%);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-group + .t10-sp-group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--stn-divider-border);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-cat {
+  padding: 2px 8px 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--stn-text-tertiary);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-item:hover,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-item.is-hi {
+  background: var(--stn-table-row-hover);
+  border-color: color-mix(in srgb, var(--stn-secondary) 36%, transparent);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--stn-badge-subtle-bg);
+  color: var(--stn-accent-blue);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-ico.is-crit {
+  background: var(--stn-severity-critical-bg);
+  color: var(--stn-critical);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-ico.is-maj {
+  background: var(--stn-severity-major-bg);
+  color: var(--stn-major);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-ico.is-cyan {
+  background: color-mix(in srgb, var(--stn-cyan-400) 16%, transparent);
+  color: var(--stn-accent-blue);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-copy b {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--stn-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-copy em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--stn-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-tag {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  background: var(--stn-chip-bg);
+  color: var(--stn-text-secondary);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-tag.is-crit {
+  background: var(--stn-severity-critical-bg);
+  color: var(--stn-critical);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-tag.is-maj {
+  background: var(--stn-severity-major-bg);
+  color: var(--stn-major);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-tag.is-min {
+  background: var(--stn-severity-minor-bg);
+  color: var(--stn-minor);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-tag.is-wrn {
+  background: var(--stn-severity-warning-bg);
+  color: var(--stn-warning);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-tag.is-cyan {
+  background: color-mix(in srgb, var(--stn-cyan-400) 16%, transparent);
+  color: var(--stn-accent-blue);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-empty {
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--stn-text-tertiary);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 6px 8px 2px;
+  border-top: 1px solid var(--stn-divider-border);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--stn-text-tertiary);
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-deck-ov {

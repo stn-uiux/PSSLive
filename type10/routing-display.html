@@ -44,9 +44,11 @@
               </select></label>
             <label class="toplv" title="자동 진행" style="display: none;"><input type="checkbox" id="topAuto" checked=""> 자동
               진행</label>
-            <div class="t4-search-pill t10-top-search" role="search">
+            <div class="t4-search-pill t10-top-search" id="t10SearchWrap" role="search">
               <span class="t4-s-ico" aria-hidden="true"><stn-icon name="lucide:search" size="14"></stn-icon></span>
-              <input type="search" id="t10TopSearch" class="t4-search-inp" placeholder="노드·모듈 빠른 검색…" aria-label="노드 및 모듈 검색">
+              <input type="search" id="t10TopSearch" class="t4-search-inp" placeholder="노드·서비스·알람·메뉴 검색" autocomplete="off" aria-label="통합 검색 (Ctrl+K)" aria-expanded="false" aria-controls="t10SearchPop">
+              <kbd class="t10-kbd" aria-hidden="true">Ctrl+K</kbd>
+              <div class="t10-search-pop" id="t10SearchPop" role="listbox" hidden></div>
             </div>
             <button class="btn topalm almflash" id="bLive" type="button"
               title="등급별 현재 경보 수 — 누르면 Fault Management&#10;마지막 갱신 오후 12:03:31 · 15초마다 alm 조회 + SNMP Trap 즉시 반영"

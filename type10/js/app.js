@@ -1807,14 +1807,248 @@
         usrChip.addEventListener('click', () => toast('계정: admin (Type 3 카드 덱 모드)'));
       }
       const bLive = $('bLive');
-      const topSearch = $('t10TopSearch');
-      if (topSearch) {
-        topSearch.addEventListener('input', () => {
-          if (window.PSSDashboard && window.PSSDashboard.setSearch) {
-            window.PSSDashboard.setSearch(topSearch.value);
+      (function initGlobalSearch() {
+        const wrap = $('t10SearchWrap');
+        const inp = $('t10TopSearch');
+        const pop = $('t10SearchPop');
+        if (!wrap || !inp || !pop) return;
+
+        const NODE_CATALOG = [
+          { id: 'TEST-A', ip: '192.168.2.101', model: 'PSS-32 · Terminal 400GbE', cards: 'OPSB5 S6AD600E IR9', alm: 'CR 6 · MJ 2' },
+          { id: 'TEST-B', ip: '192.168.2.102', model: 'PSS-32 · Terminal 400GbE', cards: 'OPSB5 S6AD600E IR9', alm: 'CR 6 · MJ 2' },
+          { id: 'ILA-A', ip: '192.168.2.103', model: 'PSS-16 · Working Amp', cards: 'AHPHG 1/3 1/2', alm: 'MJ 1' },
+          { id: 'ILA-B', ip: '192.168.2.104', model: 'PSS-16 · Protection Amp', cards: 'AHPHG 1/3 1/2', alm: '광파워 주의' },
+          { id: 'ILA-C', ip: '192.168.2.105', model: 'PSS-16 · Protection Amp', cards: 'AHPHG 1/3 1/2', alm: '광파워 주의' }
+        ];
+
+        function collectIndex() {
+          const items = [];
+          const mock = window.PSS_MOCK || {};
+          const ico = (name) => (window.STNIcon ? window.STNIcon.html(name, { size: 14, strokeWidth: 1.95 }) : '');
+
+          // 1. Nodes & Hardware
+          NODE_CATALOG.forEach((nd) => {
+            items.push({
+              cat: '노드 · 장비',
+              title: nd.id,
+              sub: nd.ip + ' · ' + nd.model,
+              tag: nd.alm,
+              tagCls: nd.alm.startsWith('CR') ? 'is-crit' : 'is-maj',
+              icon: ico('lucide:server'),
+              hay: (nd.id + ' ' + nd.ip + ' ' + nd.model + ' ' + nd.cards).toLowerCase(),
+              quick: nd.id === 'TEST-A' || nd.id === 'ILA-A',
+              run: () => {
+                openView('dash');
+                if (window.PSSDashboard && window.PSSDashboard.focusNode) {
+                  window.PSSDashboard.focusNode(nd.id);
+                }
+                toast('토폴로지에서 ' + nd.id + ' 노드를 포커스했습니다.');
+              }
+            });
+          });
+
+          // 2. Services & Routing Display
+          items.push({
+            cat: '서비스 · 광경로',
+            title: 'Routing Display (End-to-End)',
+            sub: 'Working / Protection 광경로 · Span Loss · 주파수',
+            tag: '광경로 ↗',
+            tagCls: 'is-cyan',
+            icon: ico('lucide:route'),
+            hay: 'routing display 광경로 working protection span loss 9550 ghz osnr'.toLowerCase(),
+            quick: true,
+            run: () => {
+              const firstSvc = mock.services && mock.services.rows && mock.services.rows[0];
+              if (firstSvc && window.PSSRoutingDisplay && window.PSSRoutingDisplay.showRoute) {
+                window.PSSRoutingDisplay.showRoute(firstSvc);
+              } else {
+                openView('scon');
+              }
+            }
+          });
+          const svcRows = (mock.services && mock.services.rows) || [];
+          svcRows.forEach((s) => {
+            const title = s.name || s.id || '400GbE Client Service';
+            const sub = (s.a || 'TEST-A') + ' ↔ ' + (s.z || 'TEST-B') + ' · ' + (s.rate || '400GbE');
+            items.push({
+              cat: '서비스 · 광경로',
+              title,
+              sub,
+              tag: 'Service',
+              tagCls: 'is-cyan',
+              icon: ico('lucide:box'),
+              hay: (title + ' ' + sub + ' service client').toLowerCase(),
+              quick: false,
+              run: () => openView('scon')
+            });
+          });
+
+          // 3. Live Alarms
+          const alarms = (mock.dashboard && mock.dashboard.recentAlarms) || [];
+          alarms.forEach((a) => {
+            const sevCls =
+              a.sev === 'Critical' ? 'is-crit' : a.sev === 'Major' ? 'is-maj' : a.sev === 'Minor' ? 'is-min' : 'is-wrn';
+            items.push({
+              cat: '실시간 알람',
+              title: a.node + ' · ' + a.port,
+              sub: a.desc + ' (' + a.cond + ')',
+              tag: a.sev,
+              tagCls: sevCls,
+              icon: ico('lucide:alert-triangle'),
+              hay: (a.sev + ' ' + a.node + ' ' + a.port + ' ' + a.cond + ' ' + a.desc).toLowerCase(),
+              quick: false,
+              run: () => {
+                openView('fm');
+                toast(a.node + ' ' + a.port + ' (' + a.sev + ') 알람으로 이동했습니다.');
+              }
+            });
+          });
+
+          // 4. All Menus from #mega
+          document.querySelectorAll('#mega .mi[data-goto]').forEach((btn) => {
+            const k = btn.dataset.goto;
+            if (!k) return;
+            const title = getViewLabel(k);
+            const sm = btn.querySelector('small');
+            const sub = sm ? sm.textContent.trim() : '';
+            items.push({
+              cat: '메뉴 빠른 이동',
+              title,
+              sub,
+              tag: '메뉴',
+              tagCls: 'is-menu',
+              icon: ico(getViewIconName(k)),
+              hay: (title + ' ' + sub + ' ' + k).toLowerCase(),
+              quick: k === 'fm' || k === 'trend' || k === 'report',
+              run: () => openView(k)
+            });
+          });
+
+          return items;
+        }
+
+        let flatMatches = [];
+        let activeIdx = 0;
+
+        function closePop() {
+          pop.hidden = true;
+          inp.setAttribute('aria-expanded', 'false');
+        }
+
+        function renderPop() {
+          const q = inp.value.trim().toLowerCase();
+          const all = collectIndex();
+          const matched = q ? all.filter((it) => it.hay.includes(q)) : all.filter((it) => it.quick);
+
+          const grouped = new Map();
+          const maxPerCat = q ? 4 : 6;
+          matched.forEach((it) => {
+            const key = q ? it.cat : '빠른 이동 · 추천 검색';
+            if (!grouped.has(key)) grouped.set(key, []);
+            if (grouped.get(key).length < maxPerCat) grouped.get(key).push(it);
+          });
+
+          flatMatches = [];
+          let html = '';
+          if (!grouped.size) {
+            html = '<div class="t10-sp-empty">"' + esc(inp.value.trim()) + '"에 해당하는 노드·서비스·알람·메뉴가 없습니다.</div>';
+          } else {
+            grouped.forEach((list, catLabel) => {
+              html += '<div class="t10-sp-group"><div class="t10-sp-cat">' + esc(catLabel) + '</div>';
+              list.forEach((it) => {
+                const idx = flatMatches.length;
+                flatMatches.push(it);
+                html +=
+                  '<button type="button" class="t10-sp-item' + (idx === activeIdx ? ' is-hi' : '') +
+                  '" role="option" data-sp-idx="' + idx + '">' +
+                  '<span class="t10-sp-ico ' + it.tagCls + '">' + it.icon + '</span>' +
+                  '<span class="t10-sp-copy"><b>' + esc(it.title) + '</b>' +
+                  (it.sub ? '<em>' + esc(it.sub) + '</em>' : '') +
+                  '</span>' +
+                  '<span class="t10-sp-tag ' + it.tagCls + '">' + esc(it.tag) + '</span>' +
+                  '</button>';
+              });
+              html += '</div>';
+            });
+          }
+          html += '<div class="t10-sp-foot"><span>↑↓ 이동</span><span>Enter 열기</span><span>Esc 닫기</span></div>';
+          pop.innerHTML = html;
+          if (activeIdx >= flatMatches.length) activeIdx = 0;
+          pop.hidden = false;
+          inp.setAttribute('aria-expanded', 'true');
+        }
+
+        function syncHi() {
+          pop.querySelectorAll('.t10-sp-item').forEach((el) => {
+            const isHi = Number(el.dataset.spIdx) === activeIdx;
+            el.classList.toggle('is-hi', isHi);
+            if (isHi) el.scrollIntoView({ block: 'nearest' });
+          });
+        }
+
+        function runAt(idx) {
+          const it = flatMatches[idx];
+          if (!it) return;
+          closePop();
+          inp.value = '';
+          inp.blur();
+          it.run();
+        }
+
+        inp.addEventListener('focus', () => {
+          activeIdx = 0;
+          renderPop();
+        });
+        inp.addEventListener('input', () => {
+          activeIdx = 0;
+          renderPop();
+        });
+        inp.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closePop();
+            inp.blur();
+            return;
+          }
+          if (pop.hidden) return;
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (flatMatches.length) {
+              activeIdx = (activeIdx + 1) % flatMatches.length;
+              syncHi();
+            }
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (flatMatches.length) {
+              activeIdx = (activeIdx - 1 + flatMatches.length) % flatMatches.length;
+              syncHi();
+            }
+          } else if (e.key === 'Enter') {
+            e.preventDefault();
+            runAt(activeIdx);
           }
         });
-      }
+
+        pop.addEventListener('mousedown', (e) => {
+          const item = e.target.closest('[data-sp-idx]');
+          if (!item) return;
+          e.preventDefault();
+          runAt(Number(item.dataset.spIdx));
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('#t10SearchWrap')) closePop();
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+            e.preventDefault();
+            inp.focus();
+            inp.select();
+            activeIdx = 0;
+            renderPop();
+          }
+        });
+      })();
 
       if (bLive) {
         bLive.addEventListener('click', () => openView('fm'));
