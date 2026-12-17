@@ -824,6 +824,9 @@
       })
       .join('');
 
+    const prevPills = vtabs.querySelector('.deck-pills');
+    const prevScroll = prevPills ? prevPills.scrollLeft : 0;
+
     vtabs.innerHTML =
       '<div class="deck-bar">' +
       '<div class="deck-pills" role="tablist">' +
@@ -855,6 +858,24 @@
       '<span class="t10-ov-cnt">' + total + '</span>' +
       '</button>' +
       '</div></div>';
+
+    const pillsEl = vtabs.querySelector('.deck-pills');
+    if (pillsEl) {
+      pillsEl.scrollLeft = prevScroll;
+      const activeTab = pillsEl.querySelector('[role="tab"].vt[aria-selected="true"]');
+      if (activeTab && pillsEl.scrollWidth > pillsEl.clientWidth + 2) {
+        const target = Math.max(
+          0,
+          Math.min(
+            pillsEl.scrollWidth - pillsEl.clientWidth,
+            activeTab.offsetLeft - (pillsEl.clientWidth - activeTab.offsetWidth) / 2
+          )
+        );
+        requestAnimationFrame(() => {
+          pillsEl.scrollTo({ left: target, behavior: 'smooth' });
+        });
+      }
+    }
   }
 
   function stepCard(delta) {
