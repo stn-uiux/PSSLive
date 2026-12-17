@@ -586,13 +586,13 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
   bottom: 14px;
   z-index: 14;
   width: 420px !important;
-  padding: 16px 18px 14px !important;
+  padding: clamp(16px, 2.4vh, 26px) 20px clamp(14px, 2vh, 22px) !important;
   border-radius: 12px !important;
   overflow: hidden;
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-between !important;
-  gap: 10px;
+  gap: clamp(10px, 1.6vh, 24px);
   border: 1px solid color-mix(in srgb, var(--stn-cyan-300) 22%, transparent) !important;
   background:
     radial-gradient(circle at 92% 36%, color-mix(in srgb, var(--stn-cyan-400) 26%, transparent) 0%, transparent 52%),
@@ -762,7 +762,7 @@ body.t10-shell .t10-hero-mid {
   grid-template-columns: 62px 1fr auto;
   align-items: center;
   gap: 12px;
-  padding: 10px 0;
+  padding: clamp(12px, 2vh, 24px) 0;
   border-top: 1px solid color-mix(in srgb, var(--stn-ice-rim) 16%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--stn-ice-rim) 16%, transparent);
 }
@@ -820,18 +820,18 @@ body.t10-shell .t10-hero-nums b {
 
 /* Full-Width 1-Column Resource Type List Inside Wide Executive Hero (Zero Text Truncation) */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-hero-res {
-  flex: 1 1 auto;
+  flex: 0 1 auto !important;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: clamp(6px, 1vh, 12px);
   border-top: 0 !important;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list {
   display: flex !important;
   flex-direction: column !important;
-  gap: 5px !important;
+  gap: clamp(5px, 0.9vh, 11px) !important;
   overflow-y: auto;
   padding-right: 2px !important;
 }
