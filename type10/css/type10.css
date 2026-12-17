@@ -924,7 +924,39 @@ body.t10-shell .t10-hero-nums b {
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list .nh-res-ratio {
-  font-size: 11.5px !important;
+  font-size: 11px !important;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+body.t10-shell .t10-res-ratio em {
+  font-style: normal;
+  font-weight: 700;
+}
+
+body.t10-shell .t10-res-ratio .t10-rr-fault {
+  color: var(--stn-critical);
+}
+
+body.t10-shell .t10-res-ratio .t10-rr-warn {
+  color: var(--stn-major);
+}
+
+body.t10-shell .t10-res-ratio .t10-rr-ok {
+  color: var(--stn-grade-normal);
+}
+
+body.t10-shell .t10-res-ratio .t10-rr-sep {
+  font-style: normal;
+  color: color-mix(in srgb, var(--stn-static-white) 38%, transparent);
+}
+
+body.t10-shell .t10-res-ratio .t10-rr-tot {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--stn-static-white) 66%, transparent);
 }
 
 body.t10-shell .t10-hero-bot {

@@ -345,21 +345,35 @@
         const affected = r.fault + r.warning + r.unknown;
         const healthyCnt = Math.max(0, r.total - affected);
         const statusCls = r.fault > 0 ? 'is-fault' : r.warning > 0 ? 'is-warning' : 'is-healthy';
-        const ratioCount = r.fault > 0 ? r.fault : r.warning > 0 ? r.warning : 0;
         const pctHealthy = r.total ? (healthyCnt / r.total) * 100 : 100;
         const pctWarn = r.total ? (r.warning / r.total) * 100 : 0;
         const pctFault = r.total ? (r.fault / r.total) * 100 : 0;
         const pctUnk = r.total ? (r.unknown / r.total) * 100 : 0;
 
+        const parts = [];
+        if (r.fault > 0) parts.push('<em class="t10-rr-fault">장애 ' + fmtNum(r.fault) + '</em>');
+        if (r.warning > 0) parts.push('<em class="t10-rr-warn">주의 ' + fmtNum(r.warning) + '</em>');
+        if (parts.length === 0) parts.push('<em class="t10-rr-ok">정상 ' + fmtNum(healthyCnt) + '</em>');
+        const ratioHtml =
+          parts.join('<i class="t10-rr-sep">·</i>') +
+          '<span class="t10-rr-tot"> / ' + fmtNum(r.total) + '</span>';
+        const tipText =
+          r.label + ' — 정상 ' + fmtNum(healthyCnt) +
+          (r.warning ? ' · 주의 ' + fmtNum(r.warning) : '') +
+          (r.fault ? ' · 장애 ' + fmtNum(r.fault) : '') +
+          (r.unknown ? ' · 미확인 ' + fmtNum(r.unknown) : '') +
+          ' (전체 ' + fmtNum(r.total) + ')' +
+          (r.note ? ' — ' + r.note : '');
+
         return (
           '<button type="button" class="nh-res-row ' + statusCls +
-          '" data-dash="go" data-v="' + esc(r.go) + '" title="' + esc(r.note || (r.label + ' 상세 이동')) + '">' +
+          '" data-dash="go" data-v="' + esc(r.go) + '" title="' + esc(tipText) + '">' +
           '<div class="nh-res-top">' +
           '<span class="nh-res-ico">' + (ICONS[r.id] || ICONS.ne) + '</span>' +
           '<span class="nh-res-name">' + esc(r.label) +
           (r.source === 'proposal' ? '<em class="nh-api-badge">API</em>' : '') +
           '</span>' +
-          '<span class="nh-res-ratio ' + statusCls + '">' + fmtNum(ratioCount) + ' / ' + fmtNum(r.total) + '</span>' +
+          '<span class="nh-res-ratio t10-res-ratio">' + ratioHtml + '</span>' +
           '</div>' +
           '<div class="nh-res-bar" aria-hidden="true">' +
           (pctHealthy > 0 ? '<i class="is-healthy" style="width:' + pctHealthy.toFixed(2) + '%"></i>' : '') +
