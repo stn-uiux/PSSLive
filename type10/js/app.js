@@ -721,13 +721,28 @@
     return rail;
   }
 
+  function getViewMenu(key) {
+    if (!key) return null;
+    const mega = $('mega');
+    if (mega) {
+      const safe = key.replace(/"/g, '\\"');
+      const item =
+        mega.querySelector('.mi[data-goto="' + safe + '"]') ||
+        mega.querySelector('.mi[data-v="' + safe + '"]') ||
+        mega.querySelector('.mi[id="' + safe + '"]');
+      const pane = item && item.closest('.mpane[data-mp]');
+      if (pane && pane.dataset.mp) return pane.dataset.mp;
+    }
+    return (VIEW_META[key] && VIEW_META[key].menu) || 'operate';
+  }
+
   function syncLeftRail() {
     const rail = ensureLeftRail();
     const isEmpty = !state.openTabs.length || !state.currentView;
-    const meta = isEmpty ? { menu: null } : VIEW_META[state.currentView] || { menu: 'operate' };
+    const activeMenu = isEmpty ? null : getViewMenu(state.currentView);
 
     rail.querySelectorAll('[data-rail-mb]').forEach((b) => {
-      b.classList.toggle('cur', !isEmpty && b.dataset.railMb === meta.menu);
+      b.classList.toggle('cur', !isEmpty && b.dataset.railMb === activeMenu);
     });
     rail.querySelectorAll('[data-rail-key]').forEach((b) => {
       const k = b.dataset.railKey;
@@ -987,7 +1002,7 @@
         const key = openEl.dataset.openRec;
         const customTitle = openEl.dataset.recTitle;
         if (customTitle && !VIEW_META[key]) {
-          VIEW_META[key] = { title: customTitle, bc: 'Operate', menu: 'operate', badge: 'Live' };
+          VIEW_META[key] = { title: customTitle, bc: 'PSS Live', menu: getViewMenu(key), badge: 'Live' };
         }
         openView(key);
       }
@@ -1353,14 +1368,15 @@
 
   function renderView() {
     const isEmpty = state.openTabs.length === 0 || !state.currentView;
+    const activeMenu = isEmpty ? null : getViewMenu(state.currentView);
     const meta = isEmpty
       ? { title: '시작', bc: '열린 화면 없음', menu: null }
-      : VIEW_META[state.currentView] || { title: state.currentView, bc: 'Operate', menu: 'operate' };
+      : VIEW_META[state.currentView] || { title: state.currentView, bc: 'Operate', menu: activeMenu };
     if ($('bc')) $('bc').textContent = meta.bc;
     if ($('pt')) $('pt').textContent = meta.title;
 
     document.querySelectorAll('#mbar button[data-mb]').forEach((b) => {
-      b.classList.toggle('cur', !isEmpty && b.dataset.mb === meta.menu);
+      b.classList.toggle('cur', !isEmpty && b.dataset.mb === activeMenu);
     });
 
     document.querySelectorAll('#mega .mi[data-goto]').forEach((item) => {
@@ -1647,7 +1663,7 @@
      ------------------------------------------------------------------------ */
   function openView(key) {
     if (!VIEW_META[key]) {
-      VIEW_META[key] = { title: key.toUpperCase(), bc: 'PSS Live', menu: 'operate', badge: 'Live' };
+      VIEW_META[key] = { title: key.toUpperCase(), bc: 'PSS Live', menu: getViewMenu(key), badge: 'Live' };
     }
     if (!state.openTabs.includes(key)) state.openTabs.push(key);
     // Keep Split View intact when clicking one of the active split tabs; exit split when jumping to another tab
