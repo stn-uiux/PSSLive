@@ -476,9 +476,9 @@ body.t10-shell .t10-hero-mid {
   grid-template-columns: 62px 1fr auto;
   align-items: center;
   gap: 12px;
-  padding: 10px 0 4px;
+  padding: 10px 0;
   border-top: 1px solid color-mix(in srgb, var(--stn-ice-rim) 16%, transparent);
-  border-bottom: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--stn-ice-rim) 16%, transparent);
 }
 
 body.t10-shell .t10-hero-ring {
