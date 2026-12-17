@@ -1254,6 +1254,16 @@ body.t10-shell .t9-hero-foot {
   content: none !important;
 }
 
+/* Remove legacy ::before mask icon on refresh button so Lucide refresh-cw SVG sits dead-center */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-icon-circle {
+  padding: 0 !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-icon-circle[data-dash='refresh']::before {
+  display: none !important;
+  content: none !important;
+}
+
 /* Flush top-left semantic corner tab aligned to 12px outer node radius */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-node-corner {
   border-radius: 11px 0 8px 0 !important;
