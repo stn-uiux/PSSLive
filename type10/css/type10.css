@@ -366,15 +366,16 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     overflow: visible !important;
+    z-index: 30 !important;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-rail-group.is-views {
     flex: 1 1 auto;
-    overflow-y: auto;
+    overflow: visible !important;
     scrollbar-width: none;
     justify-content: flex-start;
-    padding: 12px 14px !important;
-    margin: -12px -14px !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
   body.t10-shell .t4-rail-group.is-views::-webkit-scrollbar {
     display: none;
