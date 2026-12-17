@@ -775,11 +775,7 @@
     const total = state.openTabs.length;
 
     if (total === 0) {
-      vtabs.innerHTML =
-        '<div class="deck-bar is-empty">' +
-        '<span class="deck-empty-notice">열린 화면이 없습니다 — 좌측 메뉴 또는 아래 추천 미리보기에서 여세요</span>' +
-        '<button type="button" class="btn small deck-restore-btn" data-restore-deck>기본 4개 카드 열기</button>' +
-        '</div>';
+      vtabs.innerHTML = '';
       return;
     }
 
