@@ -334,12 +334,18 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-rail {
-    top: 62px !important;
-    bottom: 16px !important;
+    top: 72px !important;
+    bottom: 26px !important;
     left: 16px !important;
     transform: none !important;
-    padding: 10px 6px !important;
+    padding: 4px 6px !important;
     justify-content: flex-start !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-rail-group.is-views {
@@ -395,7 +401,7 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
 
 @media (min-width: 1200px) {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell main.grid {
-    padding: 8px 16px 16px 78px !important;
+    padding: 18px 26px 26px 88px !important;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-card[data-card-key='dash'] .deck-card-body {
