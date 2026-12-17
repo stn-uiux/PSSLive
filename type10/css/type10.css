@@ -476,9 +476,9 @@ body.t10-shell .t10-hero-mid {
   grid-template-columns: 62px 1fr auto;
   align-items: center;
   gap: 12px;
-  padding: 10px 0;
+  padding: 10px 0 4px;
   border-top: 1px solid color-mix(in srgb, var(--stn-ice-rim) 16%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--stn-ice-rim) 16%, transparent);
+  border-bottom: 0;
 }
 
 body.t10-shell .t10-hero-ring {
@@ -539,6 +539,7 @@ body.t10-shell .t10-hero-nums b {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  border-top: 0 !important;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list {
