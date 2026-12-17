@@ -1027,6 +1027,16 @@ body.t10-shell .t9-hr-fg {
   filter: drop-shadow(0 0 8px color-mix(in srgb, var(--stn-cyan-400) 64%, transparent));
 }
 
+body.t10-shell .t9-hr-warn {
+  stroke: var(--stn-major);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--stn-major) 55%, transparent));
+}
+
+body.t10-shell .t9-hr-fault {
+  stroke: var(--stn-critical);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--stn-critical) 65%, transparent));
+}
+
 body.t10-shell .t9-hero-stat {
   flex: 1 1 auto;
   min-width: 0;

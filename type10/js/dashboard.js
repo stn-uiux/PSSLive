@@ -327,7 +327,17 @@
 
     const ringR = 26;
     const ringC = 2 * Math.PI * ringR;
-    const ringFill = (Number(healthyPct) / 100) * ringC;
+    const nonHealthyPct = Math.max(0, 100 - Number(healthyPct)).toFixed(2);
+    const segGap = 1.6;
+    const warnRaw = (nh.warning / tot) * ringC;
+    const faultRaw = (nh.fault / tot) * ringC;
+    const warnArc = nh.warning > 0 ? Math.max(4.4, warnRaw) : 0;
+    const faultArc = nh.fault > 0 ? Math.max(3.6, faultRaw) : 0;
+    const nonHealthyTotal =
+      warnArc + faultArc + (warnArc > 0 ? segGap : 0) + (faultArc > 0 ? segGap : 0) + (warnArc > 0 || faultArc > 0 ? segGap : 0);
+    const healthyArc = Math.max(0, ringC - nonHealthyTotal);
+    const warnOffset = -(healthyArc + segGap);
+    const faultOffset = -(healthyArc + segGap + (warnArc > 0 ? warnArc + segGap : 0));
     const arrowIco = window.STNIcon ? window.STNIcon.html('lucide:arrow-right', { size: 14, strokeWidth: 2 }) : '→';
 
     const rows = nh.resources
@@ -374,11 +384,19 @@
       '</div>' +
 
       '<div class="t10-hero-mid">' +
-      '<div class="t10-hero-ring">' +
+      '<div class="t10-hero-ring" title="정상 ' + healthyPct + '% (' + fmtNum(nh.healthy) + ') · 주의·장애 등 ' + nonHealthyPct + '% (주의 ' + nh.warning + ' · 장애 ' + nh.fault + ')">' +
       '<svg viewBox="0 0 64 64" aria-hidden="true">' +
       '<circle class="t9-hr-bg" cx="32" cy="32" r="' + ringR + '" fill="none" stroke-width="6.5"/>' +
-      '<circle class="t9-hr-fg" cx="32" cy="32" r="' + ringR + '" fill="none" stroke-width="6.5" stroke-linecap="round" transform="rotate(-90 32 32)" stroke-dasharray="' +
-      ringFill.toFixed(1) + ' ' + ringC.toFixed(1) + '"/>' +
+      '<circle class="t9-hr-fg" cx="32" cy="32" r="' + ringR + '" fill="none" stroke-width="6.5" stroke-linecap="butt" transform="rotate(-90 32 32)" stroke-dasharray="' +
+      healthyArc.toFixed(2) + ' ' + ringC.toFixed(2) + '"/>' +
+      (warnArc > 0
+        ? '<circle class="t9-hr-warn" cx="32" cy="32" r="' + ringR + '" fill="none" stroke-width="6.5" stroke-linecap="butt" transform="rotate(-90 32 32)" stroke-dasharray="' +
+          warnArc.toFixed(2) + ' ' + ringC.toFixed(2) + '" stroke-dashoffset="' + warnOffset.toFixed(2) + '"/>'
+        : '') +
+      (faultArc > 0
+        ? '<circle class="t9-hr-fault" cx="32" cy="32" r="' + ringR + '" fill="none" stroke-width="6.5" stroke-linecap="butt" transform="rotate(-90 32 32)" stroke-dasharray="' +
+          faultArc.toFixed(2) + ' ' + ringC.toFixed(2) + '" stroke-dashoffset="' + faultOffset.toFixed(2) + '"/>'
+        : '') +
       '</svg>' +
       '</div>' +
       '<div class="t10-hero-pct">' +
