@@ -875,7 +875,26 @@
       });
     }
 
+    function clampPan() {
+      const vpEl = container.querySelector('.t4-topo-viewport');
+      if (!vpEl) return;
+      const vpRect = vpEl.getBoundingClientRect();
+      if (!vpRect.width || !vpRect.height) return;
+      const cs = getComputedStyle(vpEl);
+      const padL = parseFloat(cs.paddingLeft) || 0;
+      const padR = parseFloat(cs.paddingRight) || 0;
+      const visW = Math.max(160, vpRect.width - padL - padR);
+      const visH = Math.max(120, vpRect.height);
+      const sceneW = 1060 * uiState.zoom;
+      const sceneH = 410 * uiState.zoom;
+      const maxX = Math.max(28, Math.abs(sceneW - visW) / 2 + (sceneW > visW ? 36 : 0));
+      const maxY = Math.max(28, Math.abs(sceneH - visH) / 2 + (sceneH > visH ? 36 : 0));
+      uiState.panX = Math.max(-maxX, Math.min(maxX, uiState.panX));
+      uiState.panY = Math.max(-maxY, Math.min(maxY, uiState.panY));
+    }
+
     function applyTransformLive() {
+      clampPan();
       const scene = container.querySelector('.t4-topo-scene');
       if (scene) {
         scene.style.transform =
