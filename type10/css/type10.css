@@ -8,6 +8,13 @@
    ========================================================================== */
 
 /* ---- 1. Single Integrated Top Header Bar (Logo + Inline Capsule Tabs + Tools) ---- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .nav,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #vtabs.tabs,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-bar {
+  overflow: visible !important;
+}
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .nav {
   display: flex;
   align-items: center;
@@ -50,10 +57,10 @@
   flex: 0 1 auto !important;
   min-width: 0;
   max-width: 100%;
-  overflow-x: auto;
+  overflow: visible !important;
   scrollbar-width: none;
-  padding: 12px 10px !important;
-  margin: -12px -10px !important;
+  padding: 2px 0 !important;
+  margin: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
   background-image: none !important;
@@ -1230,7 +1237,9 @@ body.t10-shell .t9-hero-foot {
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills {
     flex: 1 1 auto !important;
-    overflow-x: auto;
+    overflow-x: auto !important;
+    padding: 12px 10px !important;
+    margin: -12px -10px !important;
     scrollbar-width: none;
   }
 
