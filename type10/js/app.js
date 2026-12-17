@@ -475,7 +475,7 @@
         const lbl = getViewLabel(k);
         return (
           '<button type="button" class="t4-rail-btn" data-rail-key="' + esc(k) +
-          '" data-rail-tip="' + esc(lbl + ' · 우클릭 해제') +
+          '" data-rail-tip="' + esc(lbl) +
           '" aria-label="' + esc(lbl) + '">' +
           ico(getViewIconName(k), 1.95) +
           '</button>'
@@ -714,13 +714,6 @@
       } else {
         openView(k);
       }
-    });
-
-    rail.addEventListener('contextmenu', (e) => {
-      const btn = e.target.closest('#t4RailViews [data-rail-key]');
-      if (!btn) return;
-      e.preventDefault();
-      togglePinnedView(btn.dataset.railKey);
     });
 
     document.body.appendChild(rail);
