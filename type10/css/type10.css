@@ -380,12 +380,13 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
   border-color: transparent !important;
 }
 
-/* Desktop: Move Theme Toggle + Admin User to Left Rail Bottom (Avoid Top-Right Clutter) */
+/* Theme Toggle + Admin User live in Left Rail (desktop) & Bottom Dock #mbar (mobile) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top #bThemeToggle,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top #usrChip {
+  display: none !important;
+}
+
 @media (min-width: 1200px) {
-  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top #bThemeToggle,
-  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top #usrChip {
-    display: none !important;
-  }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-rail {
     top: 72px !important;
@@ -1254,16 +1255,40 @@ body.t10-shell .t9-hero-foot {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .nav {
     height: auto !important;
     flex-wrap: wrap;
+    align-items: center;
     padding: 8px 14px 6px !important;
     gap: 8px;
   }
 
-  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .navr {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .brand {
+    order: 1;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .navr,
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top #topLive {
+    display: contents !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top #bLive {
+    order: 2;
     margin-left: auto !important;
+    flex: 0 0 auto;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .t10-top-search {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .t10-top-search .t4-search-inp {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #vtabs.tabs.t9-inline-tabs {
-    order: 3;
+    order: 4;
     flex: 1 0 100%;
     padding-top: 2px !important;
   }
@@ -1274,6 +1299,40 @@ body.t10-shell .t9-hero-foot {
     padding: 12px 10px !important;
     margin: -12px -10px !important;
     scrollbar-width: none;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt {
+    flex: 0 0 auto !important;
+  }
+
+  /* Bottom Dock Theme & Account Icon Buttons */
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mbar .dock-ico-btn {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    padding: 0 !important;
+    border-radius: var(--stn-radius-circle) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    color: var(--stn-text-secondary) !important;
+    flex: 0 0 auto;
+    cursor: pointer;
+    transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mbar .dock-ico-btn:hover {
+    background: var(--stn-glass-pill-bg) !important;
+    border-color: var(--stn-glass-border-outer) !important;
+    color: var(--stn-text-primary) !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mbar .dock-ico-btn svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topo-viewport {
@@ -1322,6 +1381,28 @@ body.t10-shell .t9-hero-foot {
 }
 
 @media (max-width: 640px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-kbd {
+    display: none !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mbar {
+    max-width: calc(100vw - 16px) !important;
+    padding: 5px 8px !important;
+    gap: 4px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mbar button[data-mb] {
+    padding: 0 9px !important;
+    font-size: 11px !important;
+    gap: 4px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mbar .dock-ico-btn {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+  }
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-pills {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }

@@ -623,6 +623,13 @@
         railTheme.setAttribute('aria-label', tip);
         railTheme.setAttribute('aria-pressed', isDark ? 'true' : 'false');
       }
+      const mbarTheme = $('mbarThemeBtn');
+      if (mbarTheme) {
+        mbarTheme.innerHTML = svg;
+        mbarTheme.setAttribute('title', tip);
+        mbarTheme.setAttribute('aria-label', tip);
+        mbarTheme.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      }
     }
 
     btn.addEventListener('click', () => {
@@ -1761,6 +1768,18 @@
       const mbar = $('mbar');
       if (mbar) {
         mbar.addEventListener('click', (e) => {
+          if (e.target.closest('#mbarThemeBtn')) {
+            e.stopPropagation();
+            const tBtn = $('bThemeToggle');
+            if (tBtn) tBtn.click();
+            return;
+          }
+          if (e.target.closest('#mbarUserBtn')) {
+            e.stopPropagation();
+            const uBtn = $('usrChip');
+            if (uBtn) uBtn.click();
+            return;
+          }
           const ovBtn = e.target.closest('#bOverview');
           if (ovBtn) {
             e.stopPropagation();
