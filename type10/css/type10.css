@@ -94,29 +94,40 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill.is-active,
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill[aria-selected='true'] {
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill[aria-selected='true'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt[aria-selected='true'] {
   background: var(--stn-obsidian) !important;
+  background-image: none !important;
+  border-color: transparent !important;
   color: var(--stn-obsidian-fg) !important;
   font-weight: 700;
   box-shadow: 0 4px 14px color-mix(in srgb, var(--stn-obsidian-800) 28%, transparent) !important;
 }
 
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt[aria-selected='true'] .vidx {
+  background: color-mix(in srgb, var(--stn-obsidian-fg) 16%, transparent) !important;
+  color: var(--stn-obsidian-fg) !important;
+}
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill.is-active .dp-ico,
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill.is-active svg,
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill[aria-selected='true'] .dp-ico,
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill[aria-selected='true'] svg {
-  color: var(--stn-cyan-300) !important;
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill[aria-selected='true'] svg,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt[aria-selected='true'] .vidx svg {
+  color: var(--stn-obsidian-fg) !important;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill.is-active .x,
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill[aria-selected='true'] .x {
-  color: color-mix(in srgb, var(--stn-obsidian-fg) 72%, transparent);
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill[aria-selected='true'] .x,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt[aria-selected='true'] .x {
+  color: color-mix(in srgb, var(--stn-obsidian-fg) 72%, transparent) !important;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill.is-active .x:hover,
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill[aria-selected='true'] .x:hover {
-  color: var(--stn-obsidian-fg);
-  background: color-mix(in srgb, var(--stn-static-white) 16%, transparent);
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill[aria-selected='true'] .x:hover,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt[aria-selected='true'] .x:hover {
+  color: var(--stn-obsidian-fg) !important;
+  background: color-mix(in srgb, var(--stn-obsidian-fg) 18%, transparent) !important;
 }
 
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .deck-pill.is-active,
