@@ -574,10 +574,10 @@ body.t10-shell .t9-hero-arc {
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero::after {
   content: '';
   position: absolute;
-  right: -24px;
-  bottom: -16px;
-  width: 340px;
-  height: 192px;
+  right: -130px;
+  bottom: -80px;
+  width: 680px;
+  height: 384px;
   background: url('../assets/hero-roadm-3d.png') no-repeat right bottom / contain;
   opacity: 1;
   pointer-events: none;
