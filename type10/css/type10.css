@@ -394,28 +394,25 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
   box-shadow: 0 6px 16px color-mix(in srgb, var(--stn-obsidian-800) 30%, transparent), 0 0 0 1px color-mix(in srgb, var(--stn-cyan-400) 34%, transparent) !important;
 }
 
-/* ---- 2. Body 3D Background Image + Authentic Frosted Glassmorphism Pane ---- */
+/* ---- 2. Body Clean L0 Gradient Canvas ---- */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell {
   background-color: var(--stn-elevation-surface-0);
-  background-image:
-    url('../assets/bg-3d-shapes.png'),
-    var(--stn-gradient-l0-background) !important;
-  background-repeat: no-repeat, no-repeat !important;
-  background-position: right -250px bottom -250px, center center !important;
-  background-size: clamp(780px, 66vw, 1080px) auto, cover !important;
-  background-attachment: fixed, fixed !important;
+  background-image: var(--stn-gradient-l0-background) !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
 }
 
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell {
   background-color: var(--stn-obsidian-950);
   background-image:
-    url('../assets/bg-3d-shapes.png'),
     radial-gradient(ellipse 46% 42% at 88% 86%, color-mix(in srgb, var(--stn-blue-500) 28%, transparent) 0%, transparent 72%),
     var(--stn-gradient-l0-background) !important;
-  background-repeat: no-repeat, no-repeat, no-repeat !important;
-  background-position: right -250px bottom -250px, right bottom, center center !important;
-  background-size: clamp(780px, 66vw, 1080px) auto, cover, cover !important;
-  background-attachment: fixed, fixed, fixed !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: right bottom, center center !important;
+  background-size: cover, cover !important;
+  background-attachment: fixed, fixed !important;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .app {
@@ -1290,16 +1287,6 @@ body.t10-shell .t9-hero-foot {
 }
 
 @media (max-width: 640px) {
-  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell {
-    background-position: right -24px bottom -28px, center center !important;
-    background-size: 450px auto, cover !important;
-  }
-
-  :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell {
-    background-position: right -24px bottom -28px, right bottom, center center !important;
-    background-size: 450px auto, cover, cover !important;
-  }
-
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-pills {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
