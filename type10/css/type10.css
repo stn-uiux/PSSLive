@@ -418,35 +418,53 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
   }
 }
 
-/* Main Workspace Card = Translucent Frosted Glass Sheet Refracting the 3D Shapes Behind It */
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-card {
-  background: color-mix(in srgb, var(--stn-static-white) 50%, transparent) !important;
-  background-image: linear-gradient(145deg,
-      color-mix(in srgb, var(--stn-static-white) 42%, transparent) 0%,
-      color-mix(in srgb, var(--stn-static-white) 10%, transparent) 55%,
-      color-mix(in srgb, var(--stn-cyan-50) 20%, transparent) 100%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(195%) !important;
-  backdrop-filter: blur(28px) saturate(195%) !important;
-  border: 1px solid color-mix(in srgb, var(--stn-static-white) 88%, var(--stn-cyan-250)) !important;
-  box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 95%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--stn-static-white) 28%, transparent),
-    0 18px 42px color-mix(in srgb, var(--stn-obsidian-950) 12%, transparent) !important;
+/* Open Airy Canvas: Dissolve Outer Box-in-Box Frame on Dashboard; Keep Clean Frosted Sheet on Sub-Pages */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-card[data-card-key='dash'] {
+  background: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
 }
 
-:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .deck-card {
-  background: color-mix(in srgb, var(--stn-obsidian-900) 44%, transparent) !important;
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-card[data-card-key='dash'] > .deck-card-head {
+  display: none !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-card[data-card-key='dash'] > .deck-card-body {
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-card:not([data-card-key='dash']) {
+  background: color-mix(in srgb, var(--stn-static-white) 62%, transparent) !important;
   background-image: linear-gradient(145deg,
-      color-mix(in srgb, var(--stn-ice-rim) 14%, transparent) 0%,
-      color-mix(in srgb, var(--stn-obsidian-900) 10%, transparent) 58%,
-      color-mix(in srgb, var(--stn-blue-500) 12%, transparent) 100%) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(200%) !important;
-  backdrop-filter: blur(30px) saturate(200%) !important;
-  border: 1px solid color-mix(in srgb, var(--stn-ice-rim) 28%, transparent) !important;
+      color-mix(in srgb, var(--stn-static-white) 48%, transparent) 0%,
+      color-mix(in srgb, var(--stn-static-white) 18%, transparent) 60%,
+      color-mix(in srgb, var(--stn-cyan-50) 22%, transparent) 100%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+  backdrop-filter: blur(26px) saturate(185%) !important;
+  border: 1px solid color-mix(in srgb, var(--stn-static-white) 86%, var(--stn-cyan-250)) !important;
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--stn-ice-rim) 36%, transparent),
-    inset 0 0 0 1px color-mix(in srgb, var(--stn-cyan-300) 10%, transparent),
-    0 22px 54px var(--stn-opacity-black-45) !important;
+    inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 95%, transparent),
+    0 12px 32px color-mix(in srgb, var(--stn-obsidian-950) 9%, transparent) !important;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .deck-card:not([data-card-key='dash']) {
+  background: color-mix(in srgb, var(--stn-obsidian-900) 54%, transparent) !important;
+  background-image: linear-gradient(145deg,
+      color-mix(in srgb, var(--stn-ice-rim) 12%, transparent) 0%,
+      color-mix(in srgb, var(--stn-obsidian-900) 16%, transparent) 58%,
+      color-mix(in srgb, var(--stn-blue-500) 12%, transparent) 100%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  border: 1px solid color-mix(in srgb, var(--stn-ice-rim) 22%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stn-ice-rim) 28%, transparent),
+    0 18px 42px var(--stn-opacity-black-45) !important;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-card-head {
@@ -459,24 +477,24 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
   box-shadow: none !important;
 }
 
-/* Type 10: Path Filter, KPIs & Actions Ribbon Placed Directly Inside Card Top (Beside Full-Height Hero) */
+/* Type 10: Open-Canvas Floating Top Ribbon (Path Filter, KPIs & Actions — Flush with Hero) */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topstrip.t10-card-topstrip {
   background: transparent !important;
   border-bottom: 0 !important;
   box-shadow: none !important;
-  padding: 14px 16px 4px !important;
-  min-height: 50px;
+  padding: 2px 0 6px !important;
+  min-height: 46px;
 }
 
 @media (min-width: 1200px) {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topstrip.t10-card-topstrip {
-    padding: 14px 16px 4px 452px !important;
+    padding: 2px 0 6px 436px !important;
     flex-wrap: nowrap;
     gap: 10px;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-dash.is-health-closed .t4-topstrip.t10-card-topstrip {
-    padding-left: 16px !important;
+    padding-left: 0 !important;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-ts-left,
@@ -491,17 +509,17 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
   }
 }
 
-/* OSNR Legend Badges — Bottom-Left of Topology Canvas (Opposite Minimap) */
+/* OSNR Legend Badges — Bottom-Left of Open Topology Canvas */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-canvas-badges {
   top: auto !important;
   right: auto !important;
-  bottom: 16px !important;
-  left: 452px !important;
+  bottom: 14px !important;
+  left: 436px !important;
   z-index: 12;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-dash.is-health-closed .t4-canvas-badges {
-  left: 16px !important;
+  left: 0 !important;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-spatial-shell,
@@ -514,19 +532,52 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topo-viewport {
-  padding-left: 452px;
+  padding-left: 436px;
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-dash.is-health-closed .t4-topo-viewport {
   padding-left: 0;
 }
 
-/* ---- 3. Left Anchored Wide Deep-Navy Executive Hero Health Card (Type 6 Signature UI) ---- */
+/* Floating Frosted Topology Nodes & Minimap Directly on Open Canvas */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-node {
+  background: color-mix(in srgb, var(--stn-static-white) 78%, transparent) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(185%) !important;
+  backdrop-filter: blur(20px) saturate(185%) !important;
+  border: 1px solid color-mix(in srgb, var(--stn-static-white) 88%, var(--stn-glass-border)) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 92%, transparent),
+    0 12px 28px color-mix(in srgb, var(--stn-obsidian-950) 10%, transparent) !important;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .t4-node {
+  background: color-mix(in srgb, var(--stn-obsidian-900) 72%, transparent) !important;
+  border-color: color-mix(in srgb, var(--stn-ice-rim) 22%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stn-ice-rim) 24%, transparent),
+    0 14px 32px var(--stn-opacity-black-45) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-minimap.is-docked {
+  right: 0 !important;
+  bottom: 14px !important;
+  background: color-mix(in srgb, var(--stn-static-white) 70%, transparent) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(185%) !important;
+  backdrop-filter: blur(20px) saturate(185%) !important;
+  border: 1px solid color-mix(in srgb, var(--stn-static-white) 86%, var(--stn-glass-border)) !important;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .t4-minimap.is-docked {
+  background: color-mix(in srgb, var(--stn-obsidian-900) 64%, transparent) !important;
+  border-color: color-mix(in srgb, var(--stn-ice-rim) 22%, transparent) !important;
+}
+
+/* ---- 3. Left Anchored Wide Deep-Navy Executive Hero Health Card (Flush with Left Rail) ---- */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero {
   position: absolute;
-  top: -36px;
-  left: 16px;
-  bottom: 16px;
+  top: -46px;
+  left: 0;
+  bottom: 14px;
   z-index: 14;
   width: 420px !important;
   padding: 16px 18px 14px !important;
@@ -1088,15 +1139,15 @@ body.t10-shell .t9-hero-foot {
 
 /* ---- 4. Bottom Collapsible Drawer & Unified 12px Card/Widget Radius ---- */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-drawer {
-  margin: 0 16px 14px !important;
-  border: 1px solid color-mix(in srgb, var(--stn-static-white) 76%, var(--stn-glass-border)) !important;
+  margin: 0 !important;
+  border: 1px solid color-mix(in srgb, var(--stn-static-white) 86%, var(--stn-glass-border)) !important;
   border-radius: var(--stn-radius-12) !important;
-  background: color-mix(in srgb, var(--stn-static-white) 62%, transparent) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(175%) !important;
-  backdrop-filter: blur(22px) saturate(175%) !important;
+  background: color-mix(in srgb, var(--stn-static-white) 68%, transparent) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+  backdrop-filter: blur(26px) saturate(190%) !important;
   box-shadow:
-    var(--stn-glass-rim),
-    0 6px 16px color-mix(in srgb, var(--stn-obsidian-950) 8%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 92%, transparent),
+    0 10px 26px color-mix(in srgb, var(--stn-obsidian-950) 9%, transparent),
     0 2px 6px color-mix(in srgb, var(--stn-obsidian-950) 5%, transparent) !important;
 }
 
@@ -1173,10 +1224,17 @@ body.t10-shell .t9-hero-foot {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero {
     position: static !important;
     top: auto !important;
+    left: auto !important;
+    bottom: auto !important;
     width: auto !important;
     height: auto !important;
-    margin: 10px 12px 0 !important;
+    margin: 8px 0 10px !important;
     padding: 14px 16px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-minimap.is-docked {
+    right: 8px !important;
+    bottom: 8px !important;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-fh-inner,
