@@ -575,7 +575,7 @@ body.t10-shell .t9-hero-arc {
   content: '';
   position: absolute;
   right: -24px;
-  bottom: -46px;
+  bottom: -76px;
   width: 260px;
   height: 260px;
   background: url('../assets/hero-roadm-3d.png') no-repeat right bottom / contain;
