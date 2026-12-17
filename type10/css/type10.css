@@ -372,7 +372,7 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
     url('../assets/bg-3d-shapes.png'),
     var(--stn-gradient-l0-background) !important;
   background-repeat: no-repeat, no-repeat !important;
-  background-position: right -250px bottom -250px, center center !important;
+  background-position: right -140px bottom -90px, center center !important;
   background-size: clamp(780px, 66vw, 1080px) auto, cover !important;
   background-attachment: fixed, fixed !important;
 }
@@ -384,7 +384,7 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
     radial-gradient(ellipse 46% 42% at 88% 86%, color-mix(in srgb, var(--stn-blue-500) 28%, transparent) 0%, transparent 72%),
     var(--stn-gradient-l0-background) !important;
   background-repeat: no-repeat, no-repeat, no-repeat !important;
-  background-position: right -250px bottom -250px, right bottom, center center !important;
+  background-position: right -140px bottom -90px, right bottom, center center !important;
   background-size: clamp(780px, 66vw, 1080px) auto, cover, cover !important;
   background-attachment: fixed, fixed, fixed !important;
 }
