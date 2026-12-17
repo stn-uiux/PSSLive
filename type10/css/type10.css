@@ -52,8 +52,9 @@
   max-width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 2px 0 !important;
-  border-radius: 999px !important;
+  padding: 12px 10px !important;
+  margin: -12px -10px !important;
+  border-radius: 0 !important;
   background: transparent !important;
   background-image: none !important;
   border: 0 !important;
@@ -357,6 +358,7 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
     box-shadow: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
+    overflow: visible !important;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-rail-group.is-views {
@@ -364,6 +366,8 @@ body.t10-shell .deck-pills::-webkit-scrollbar {
     overflow-y: auto;
     scrollbar-width: none;
     justify-content: flex-start;
+    padding: 12px 14px !important;
+    margin: -12px -14px !important;
   }
   body.t10-shell .t4-rail-group.is-views::-webkit-scrollbar {
     display: none;
