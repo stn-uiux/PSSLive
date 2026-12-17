@@ -1294,6 +1294,7 @@ body.t10-shell .t9-hero-foot {
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills {
+    position: relative;
     flex: 1 1 auto !important;
     overflow-x: auto !important;
     padding: 12px 10px !important;
