@@ -1251,6 +1251,16 @@ body.t10-shell .t9-hero-foot {
     0 8px 20px var(--stn-opacity-black-35) !important;
 }
 
+/* Prevent top card clipping when overview grid overflows vertically */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview[data-layout='grid'] .ov-canvas {
+  align-content: safe center !important;
+  min-height: 0 !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview .ov-bar {
+  flex: 0 0 auto !important;
+}
+
 /* ---- 5. Responsive Web Rules (<= 1199px & <= 767px) ---- */
 @media (max-width: 1199px) {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .nav {
@@ -1400,6 +1410,48 @@ body.t10-shell .t9-hero-foot {
 }
 
 @media (max-width: 640px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview.ov-backdrop {
+    gap: 10px !important;
+    padding: 12px 12px 24px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview .ov-bar {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    border-radius: var(--stn-radius-12) !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview .ov-title {
+    order: 1;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview .ov-close {
+    order: 2;
+    margin-left: auto;
+    height: 30px !important;
+    padding: 0 10px !important;
+    font-size: 11.5px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview .ov-modes {
+    order: 3;
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview .ov-mode {
+    justify-content: center;
+    font-size: 12px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview[data-layout='grid'] .ov-canvas,
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview[data-layout='radial'] .ov-canvas {
+    align-content: start !important;
+    min-height: 0 !important;
+    padding: 2px 0 12px !important;
+  }
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-kbd {
     display: none !important;
   }
