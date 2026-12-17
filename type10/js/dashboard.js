@@ -324,10 +324,42 @@
     const mj = (alm.rows.find((x) => x[0] === 'Major') || [0, 0])[1];
     const selSev = uiState.selectedSev;
 
-    const ringR = 34;
+    const ringR = 26;
     const ringC = 2 * Math.PI * ringR;
     const ringFill = (Number(healthyPct) / 100) * ringC;
-    const arrowIco = window.STNIcon ? window.STNIcon.html('lucide:arrow-right', { size: 15, strokeWidth: 2 }) : '→';
+    const arrowIco = window.STNIcon ? window.STNIcon.html('lucide:arrow-right', { size: 14, strokeWidth: 2 }) : '→';
+
+    const rows = nh.resources
+      .map((r) => {
+        const affected = r.fault + r.warning + r.unknown;
+        const healthyCnt = Math.max(0, r.total - affected);
+        const statusCls = r.fault > 0 ? 'is-fault' : r.warning > 0 ? 'is-warning' : 'is-healthy';
+        const ratioCount = r.fault > 0 ? r.fault : r.warning > 0 ? r.warning : 0;
+        const pctHealthy = r.total ? (healthyCnt / r.total) * 100 : 100;
+        const pctWarn = r.total ? (r.warning / r.total) * 100 : 0;
+        const pctFault = r.total ? (r.fault / r.total) * 100 : 0;
+        const pctUnk = r.total ? (r.unknown / r.total) * 100 : 0;
+
+        return (
+          '<button type="button" class="nh-res-row ' + statusCls +
+          '" data-dash="go" data-v="' + esc(r.go) + '" title="' + esc(r.note || (r.label + ' 상세 이동')) + '">' +
+          '<div class="nh-res-top">' +
+          '<span class="nh-res-ico">' + (ICONS[r.id] || ICONS.ne) + '</span>' +
+          '<span class="nh-res-name">' + esc(r.label) +
+          (r.source === 'proposal' ? '<em class="nh-api-badge">API</em>' : '') +
+          '</span>' +
+          '<span class="nh-res-ratio ' + statusCls + '">' + fmtNum(ratioCount) + ' / ' + fmtNum(r.total) + '</span>' +
+          '</div>' +
+          '<div class="nh-res-bar" aria-hidden="true">' +
+          (pctHealthy > 0 ? '<i class="is-healthy" style="width:' + pctHealthy.toFixed(2) + '%"></i>' : '') +
+          (pctWarn > 0 ? '<i class="is-warning" style="width:' + Math.max(pctWarn, 1.5).toFixed(2) + '%"></i>' : '') +
+          (pctFault > 0 ? '<i class="is-fault" style="width:' + Math.max(pctFault, 1.8).toFixed(2) + '%"></i>' : '') +
+          (pctUnk > 0 ? '<i class="is-unknown" style="width:' + Math.max(pctUnk, 1.2).toFixed(2) + '%"></i>' : '') +
+          '</div>' +
+          '</button>'
+        );
+      })
+      .join('');
 
     return (
       '<aside class="t4-float-health t9-exec-hero t10-exec-hero" aria-label="Network Health Overview — Executive Hero">' +
@@ -340,16 +372,18 @@
 
       '<div class="t10-hero-top">' +
       '<span class="t10-hero-kicker">NETWORK HEALTH OVERVIEW</span>' +
-      '<h2>PSS Live 광 네트워크<br>정상 관제 중</h2>' +
-      '<div class="t10-hero-status"><i class="t10-live-dot"></i><span>' + esc(D.src) + '</span></div>' +
-      '<div class="t10-hero-meta">노드 ' + D.summary.nodes + ' <em>|</em> 선로 ' + D.summary.spans + ' <em>|</em> 서비스 ' + D.summary.svc + '</div>' +
+      '<h2>PSS Live 광 네트워크 정상 관제 중</h2>' +
+      '<div class="t10-hero-meta-row">' +
+      '<span class="t10-hero-status"><i class="t10-live-dot"></i><span>' + esc(D.src) + '</span></span>' +
+      '<span class="t10-hero-meta">노드 ' + D.summary.nodes + ' <em>|</em> 선로 ' + D.summary.spans + ' <em>|</em> 서비스 ' + D.summary.svc + '</span>' +
+      '</div>' +
       '</div>' +
 
       '<div class="t10-hero-mid">' +
       '<div class="t10-hero-ring">' +
-      '<svg viewBox="0 0 84 84" aria-hidden="true">' +
-      '<circle class="t9-hr-bg" cx="42" cy="42" r="' + ringR + '" fill="none" stroke-width="8"/>' +
-      '<circle class="t9-hr-fg" cx="42" cy="42" r="' + ringR + '" fill="none" stroke-width="8" stroke-linecap="round" transform="rotate(-90 42 42)" stroke-dasharray="' +
+      '<svg viewBox="0 0 64 64" aria-hidden="true">' +
+      '<circle class="t9-hr-bg" cx="32" cy="32" r="' + ringR + '" fill="none" stroke-width="6.5"/>' +
+      '<circle class="t9-hr-fg" cx="32" cy="32" r="' + ringR + '" fill="none" stroke-width="6.5" stroke-linecap="round" transform="rotate(-90 32 32)" stroke-dasharray="' +
       ringFill.toFixed(1) + ' ' + ringC.toFixed(1) + '"/>' +
       '</svg>' +
       '</div>' +
@@ -365,6 +399,11 @@
       '</div>' +
       '</div>' +
 
+      '<div class="t4-fh-res t9-hero-res t10-hero-res">' +
+      '<div class="nh-res-head"><h4>By Resource Type</h4></div>' +
+      '<div class="t4-fh-res-list t10-res-grid">' + rows + '</div>' +
+      '</div>' +
+
       '<div class="t10-hero-bot">' +
       '<button type="button" class="t10-hero-alm-head" data-dash="go" data-v="fm">' +
       '<span>활성 경보 (' + alm.total + '건 ≠ 장애 ' + nh.fault + '개)</span>' + arrowIco +
@@ -373,6 +412,7 @@
       '<button type="button" class="t10-ha-chip is-crit' + (selSev === 'Critical' ? ' is-sel' : '') + '" data-ao-sev="Critical"><i></i><strong>' + cr + '</strong><span>Critical</span></button>' +
       '<button type="button" class="t10-ha-chip is-maj' + (selSev === 'Major' ? ' is-sel' : '') + '" data-ao-sev="Major"><i></i><strong>' + mj + '</strong><span>Major</span></button>' +
       '</div>' +
+      '<div class="t4-fh-note t9-fh-note t10-fh-note">' + ICONS.info + '<span>알람 <b>' + alm.total + '건</b> ≠ 장애 대상 <b>' + nh.fault + '개</b> (중복제거)</span></div>' +
       '</div>' +
       '</aside>'
     );
