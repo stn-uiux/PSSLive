@@ -829,6 +829,8 @@ body.t10-shell .t10-hero-nums b {
 }
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list {
+  flex: 0 1 auto !important;
+  min-height: 0;
   display: flex !important;
   flex-direction: column !important;
   gap: clamp(5px, 0.9vh, 11px) !important;
