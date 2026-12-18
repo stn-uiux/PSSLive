@@ -15,15 +15,8 @@
 @media (min-width: 1200px) {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-float-health.t9-exec-hero {
     width: 320px !important;
-    top: -46px !important;
-    left: 0 !important;
-    bottom: 0 !important;
     padding-left: 14px !important;
     padding-right: 14px !important;
-  }
-
-  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-drawer.t11-drawer-full {
-    margin-left: 334px !important;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t10-hero-top h2 {
