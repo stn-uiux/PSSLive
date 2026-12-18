@@ -33,10 +33,10 @@
   --stn-gray-950: #031224;
 
   /* STN Brand Deep Navy Obsidian Ramp (#051D39 Anchored at 800 — Hue 212°) */
-  --stn-obsidian-700: #0c3059;
-  --stn-obsidian-800: #051d39;
-  --stn-obsidian-900: #031326;
-  --stn-obsidian-950: #020b17;
+  --stn-obsidian-700: #223b87;
+  --stn-obsidian-800: #162862;
+  --stn-obsidian-900: #0e1b44;
+  --stn-obsidian-950: #08112d;
 
   /* Deep Marine Navy Surfaces (Dark Mode Ramp — Harmonized to #051D39 Hue 212°) */
   --stn-navy-600: #143861;
