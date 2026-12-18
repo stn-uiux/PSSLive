@@ -1,0 +1,757 @@
+/* ==========================================================================
+   PSS Live — Type 11: Multi-Project Tree + 23-Project Icon Grid & Topology
+   - Extends Type 10 (Executive Command Flow) with:
+     1. Left Project Navigation Tree docked on the left edge of the topology
+        area (4 regional groups, 23 projects, search + collapse toggle)
+     2. Initial "전체 사업" Canvas rendering all 23 projects as standalone
+        frosted-glass icon tiles (zero connecting lines)
+     3. Click any project (in tree or icon canvas) -> drills into that
+        project's dedicated ROADM/DWDM topology AND scopes the ENTIRE
+        dashboard (Hero, KPIs, Alarms, Drawer, Header #bLive) to that project
+   - 100% STN Semantic Tokens (0 raw hex/rgb/hsl literals)
+   ========================================================================== */
+
+/* ---- 1. Desktop Coordinate Alignment (Hero 388px + Tree 220px + Topology) ---- */
+@media (min-width: 1200px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-float-health.t9-exec-hero {
+    width: 388px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-topstrip.t10-card-topstrip {
+    padding: 2px 0 6px 402px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-topo-viewport {
+    padding-left: 636px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-dash.is-tree-closed .t4-topo-viewport {
+    padding-left: 458px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-canvas-badges {
+    left: 636px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-dash.is-tree-closed .t4-canvas-badges {
+    left: 458px !important;
+  }
+}
+
+/* ---- 2. Top Strip Back Button & Active Project Scope Pill ---- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-back-btn {
+  height: 30px;
+  padding: 0 11px 0 8px;
+  border-radius: var(--stn-radius-circle);
+  border: 1px solid var(--stn-glass-border-outer);
+  background: var(--stn-glass-pill-bg);
+  color: var(--stn-text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--stn-shadow-1);
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-back-btn:hover {
+  background: var(--stn-obsidian);
+  border-color: var(--stn-obsidian);
+  color: var(--stn-obsidian-fg);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-back-btn svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-scope-pill {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: var(--stn-radius-circle);
+  border: 1px solid color-mix(in srgb, var(--stn-secondary) 36%, transparent);
+  background: color-mix(in srgb, var(--stn-secondary) 12%, var(--stn-glass-pill-bg));
+  color: var(--stn-text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-scope-pill b {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--stn-accent-blue);
+  letter-spacing: 0.03em;
+}
+
+/* ---- 3. Left Multi-Project Tree Panel (Docked at Left Edge of Topology) ---- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-tree-pane {
+  position: absolute;
+  top: 0;
+  left: 402px;
+  bottom: 14px;
+  width: 220px;
+  z-index: 13;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 10px 10px;
+  border-radius: var(--stn-radius-12);
+  background: color-mix(in srgb, var(--stn-static-white) 72%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  backdrop-filter: blur(24px) saturate(185%);
+  border: 1px solid color-mix(in srgb, var(--stn-static-white) 86%, var(--stn-glass-border));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 92%, transparent),
+    0 10px 26px color-mix(in srgb, var(--stn-obsidian-950) 9%, transparent);
+  transition: width 180ms ease, padding 180ms ease;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t11-shell .t11-tree-pane {
+  background: color-mix(in srgb, var(--stn-obsidian-900) 68%, transparent);
+  border-color: color-mix(in srgb, var(--stn-ice-rim) 22%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stn-ice-rim) 22%, transparent),
+    0 14px 32px var(--stn-opacity-black-45);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-tree-pane.is-collapsed {
+  width: 42px;
+  padding: 10px 5px;
+  align-items: center;
+}
+
+body.t11-shell .t11-tree-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+body.t11-shell .t11-tree-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--stn-text-primary);
+}
+
+body.t11-shell .t11-tree-ico {
+  display: inline-flex;
+  color: var(--stn-secondary);
+}
+
+body.t11-shell .t11-tree-ico svg {
+  width: 14px;
+  height: 14px;
+}
+
+body.t11-shell .t11-tree-tot {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: var(--stn-radius-circle);
+  background: color-mix(in srgb, var(--stn-secondary) 16%, transparent);
+  color: var(--stn-accent-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+body.t11-shell .t11-tree-toggle {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--stn-radius-8);
+  border: 1px solid var(--stn-glass-border-outer);
+  background: transparent;
+  color: var(--stn-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+  padding: 0;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+body.t11-shell .t11-tree-toggle:hover {
+  background: var(--stn-glass-pill-bg);
+  color: var(--stn-text-primary);
+}
+
+body.t11-shell .t11-tree-toggle svg {
+  width: 14px;
+  height: 14px;
+}
+
+body.t11-shell .t11-tree-vert {
+  flex: 1 1 auto;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--stn-text-secondary);
+  font-size: 11.5px;
+  font-weight: 700;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  letter-spacing: 0.08em;
+}
+
+body.t11-shell .t11-tree-vert:hover {
+  color: var(--stn-primary);
+}
+
+/* Tree Search Box */
+body.t11-shell .t11-tree-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 9px;
+  border-radius: var(--stn-radius-8);
+  border: 1px solid var(--stn-glass-border-outer);
+  background: color-mix(in srgb, var(--stn-elevation-surface-0) 65%, transparent);
+}
+
+body.t11-shell .t11-tree-search:focus-within {
+  border-color: var(--stn-secondary);
+}
+
+body.t11-shell .t11-ts-ico {
+  display: inline-flex;
+  color: var(--stn-text-tertiary);
+}
+
+body.t11-shell .t11-ts-ico svg {
+  width: 13px;
+  height: 13px;
+}
+
+body.t11-shell .t11-tree-search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--stn-text-primary);
+  font-size: 11.5px;
+  font-family: inherit;
+}
+
+/* Root "전체 사업" Row */
+body.t11-shell .t11-tr-root {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 7px 9px;
+  border-radius: var(--stn-radius-8);
+  border: 1px solid transparent;
+  background: color-mix(in srgb, var(--stn-secondary) 8%, transparent);
+  color: var(--stn-text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+body.t11-shell .t11-tr-root:hover {
+  background: color-mix(in srgb, var(--stn-secondary) 16%, transparent);
+}
+
+body.t11-shell .t11-tr-root.is-active {
+  background: var(--stn-obsidian);
+  color: var(--stn-obsidian-fg);
+  border-color: transparent;
+}
+
+body.t11-shell .t11-tr-rico {
+  display: inline-flex;
+  flex: none;
+}
+
+body.t11-shell .t11-tr-rico svg {
+  width: 14px;
+  height: 14px;
+}
+
+body.t11-shell .t11-tr-rname {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body.t11-shell .t11-tr-rcnt {
+  font-size: 10.5px;
+  font-weight: 700;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollable Regional Tree Groups */
+body.t11-shell .t11-tree-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 2px;
+}
+
+body.t11-shell .t11-tr-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+body.t11-shell .t11-tr-ghead {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  padding: 4px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--stn-text-secondary);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: left;
+  border-radius: var(--stn-radius-6);
+}
+
+body.t11-shell .t11-tr-ghead:hover {
+  background: color-mix(in srgb, var(--stn-secondary) 10%, transparent);
+  color: var(--stn-text-primary);
+}
+
+body.t11-shell .t11-tr-chev {
+  display: inline-flex;
+  flex: none;
+  opacity: 0.7;
+}
+
+body.t11-shell .t11-tr-chev svg {
+  width: 12px;
+  height: 12px;
+}
+
+body.t11-shell .t11-tr-gname {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.t11-shell .t11-tr-gcnt {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--stn-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+body.t11-shell .t11-tr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 8px;
+  border-left: 1px solid var(--stn-divider-border);
+  margin-left: 8px;
+}
+
+body.t11-shell .t11-tr-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 5px 7px;
+  border: 1px solid transparent;
+  border-radius: var(--stn-radius-8);
+  background: transparent;
+  color: var(--stn-text-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: background 130ms ease, border-color 130ms ease, color 130ms ease;
+}
+
+body.t11-shell .t11-tr-item:hover {
+  background: color-mix(in srgb, var(--stn-secondary) 12%, transparent);
+}
+
+body.t11-shell .t11-tr-item.is-active {
+  background: var(--stn-obsidian);
+  color: var(--stn-obsidian-fg);
+  font-weight: 700;
+}
+
+body.t11-shell .t11-tr-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+
+body.t11-shell .t11-tr-dot.is-critical { background: var(--stn-critical); }
+body.t11-shell .t11-tr-dot.is-major    { background: var(--stn-major); }
+body.t11-shell .t11-tr-dot.is-minor    { background: var(--stn-minor); }
+body.t11-shell .t11-tr-dot.is-warning  { background: var(--stn-warning); }
+body.t11-shell .t11-tr-dot.is-healthy  { background: var(--stn-grade-normal); }
+
+body.t11-shell .t11-tr-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.t11-shell .t11-tr-cnt {
+  flex: none;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: var(--stn-radius-circle);
+  font-variant-numeric: tabular-nums;
+}
+
+body.t11-shell .t11-tr-cnt.is-crit {
+  background: color-mix(in srgb, var(--stn-critical) 16%, transparent);
+  color: var(--stn-critical);
+}
+
+body.t11-shell .t11-tr-cnt.is-maj {
+  background: color-mix(in srgb, var(--stn-major) 18%, transparent);
+  color: var(--stn-major);
+}
+
+body.t11-shell .t11-tr-cnt.is-min {
+  background: color-mix(in srgb, var(--stn-minor) 20%, transparent);
+  color: var(--stn-minor);
+}
+
+body.t11-shell .t11-tr-cnt.is-wrn {
+  background: color-mix(in srgb, var(--stn-warning) 16%, transparent);
+  color: var(--stn-warning);
+}
+
+body.t11-shell .t11-tr-cnt.is-ok {
+  background: color-mix(in srgb, var(--stn-grade-normal) 16%, transparent);
+  color: var(--stn-grade-normal);
+}
+
+body.t11-shell .t11-tr-item.is-active .t11-tr-cnt {
+  background: color-mix(in srgb, var(--stn-obsidian-fg) 16%, transparent);
+  color: var(--stn-obsidian-fg);
+}
+
+body.t11-shell .t11-tr-empty {
+  padding: 20px 8px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--stn-text-tertiary);
+}
+
+/* ---- 4. All-23-Projects Standalone Icon Grid (Zero Connecting Lines) ---- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-topo-viewport.is-projects-view {
+  display: block !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  cursor: default !important;
+  padding-top: 2px;
+  padding-bottom: 14px;
+}
+
+body.t11-shell .t11-proj-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 4px;
+}
+
+body.t11-shell .t11-proj-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 2px 2px 0;
+  font-size: 11.5px;
+  color: var(--stn-text-secondary);
+}
+
+body.t11-shell .t11-pb-cnt {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--stn-text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+body.t11-shell .t11-pb-cnt b {
+  color: var(--stn-text-primary);
+  font-weight: 800;
+}
+
+body.t11-shell .t11-proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(182px, 1fr));
+  gap: 10px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-proj-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 12px 10px;
+  border-radius: var(--stn-radius-12);
+  border: 1px solid color-mix(in srgb, var(--stn-static-white) 86%, var(--stn-glass-border));
+  background: color-mix(in srgb, var(--stn-static-white) 76%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+  backdrop-filter: blur(20px) saturate(185%);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 92%, transparent),
+    0 6px 18px color-mix(in srgb, var(--stn-obsidian-950) 7%, transparent);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t11-shell .t11-proj-tile {
+  background: color-mix(in srgb, var(--stn-obsidian-900) 70%, transparent);
+  border-color: color-mix(in srgb, var(--stn-ice-rim) 20%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stn-ice-rim) 20%, transparent),
+    0 8px 22px var(--stn-opacity-black-45);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-proj-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--stn-secondary);
+  box-shadow:
+    0 12px 26px color-mix(in srgb, var(--stn-cyan-400) 18%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--stn-secondary) 26%, transparent);
+}
+
+body.t11-shell .t11-pt-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+body.t11-shell .t11-pt-ico {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--stn-radius-10);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: color-mix(in srgb, var(--stn-secondary) 14%, transparent);
+  color: var(--stn-accent-blue);
+  border: 1px solid color-mix(in srgb, var(--stn-secondary) 24%, transparent);
+}
+
+body.t11-shell .t11-pt-ico svg {
+  width: 18px;
+  height: 18px;
+}
+
+body.t11-shell .t11-pt-ico.is-critical {
+  background: color-mix(in srgb, var(--stn-critical) 14%, transparent);
+  color: var(--stn-critical);
+  border-color: color-mix(in srgb, var(--stn-critical) 30%, transparent);
+}
+
+body.t11-shell .t11-pt-ico.is-major {
+  background: color-mix(in srgb, var(--stn-major) 14%, transparent);
+  color: var(--stn-major);
+  border-color: color-mix(in srgb, var(--stn-major) 30%, transparent);
+}
+
+body.t11-shell .t11-pt-ico.is-minor {
+  background: color-mix(in srgb, var(--stn-minor) 16%, transparent);
+  color: var(--stn-minor);
+  border-color: color-mix(in srgb, var(--stn-minor) 32%, transparent);
+}
+
+body.t11-shell .t11-pt-ico.is-warning {
+  background: color-mix(in srgb, var(--stn-warning) 14%, transparent);
+  color: var(--stn-warning);
+  border-color: color-mix(in srgb, var(--stn-warning) 30%, transparent);
+}
+
+body.t11-shell .t11-pt-ico.is-healthy {
+  background: color-mix(in srgb, var(--stn-grade-normal) 14%, transparent);
+  color: var(--stn-grade-normal);
+  border-color: color-mix(in srgb, var(--stn-grade-normal) 30%, transparent);
+}
+
+body.t11-shell .t11-pt-pulse {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  border: 2px solid var(--stn-elevation-surface-0);
+}
+
+body.t11-shell .t11-pt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+body.t11-shell .t11-pt-code {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--stn-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.t11-shell .t11-pt-name {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--stn-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.t11-shell .t11-pt-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 7px;
+  border-top: 1px solid var(--stn-divider-border);
+}
+
+body.t11-shell .t11-pt-stat {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--stn-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+body.t11-shell .t11-pt-sev {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: var(--stn-radius-circle);
+  font-variant-numeric: tabular-nums;
+}
+
+body.t11-shell .t11-pt-sev.is-crit {
+  background: color-mix(in srgb, var(--stn-critical) 16%, transparent);
+  color: var(--stn-critical);
+}
+
+body.t11-shell .t11-pt-sev.is-maj {
+  background: color-mix(in srgb, var(--stn-major) 18%, transparent);
+  color: var(--stn-major);
+}
+
+body.t11-shell .t11-pt-sev.is-min {
+  background: color-mix(in srgb, var(--stn-minor) 22%, transparent);
+  color: var(--stn-minor);
+}
+
+body.t11-shell .t11-pt-sev.is-wrn {
+  background: color-mix(in srgb, var(--stn-warning) 16%, transparent);
+  color: var(--stn-warning);
+}
+
+body.t11-shell .t11-pt-sev.is-ok {
+  background: color-mix(in srgb, var(--stn-grade-normal) 16%, transparent);
+  color: var(--stn-grade-normal);
+}
+
+body.t11-shell .t11-proj-empty {
+  grid-column: 1 / -1;
+  padding: 40px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--stn-text-tertiary);
+}
+
+/* ---- 5. Responsive Tablet & Mobile (<= 1199px) ---- */
+@media (max-width: 1199px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-tree-pane {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-height: 240px;
+    order: 2 !important;
+    margin: 0 0 10px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-tree-pane.is-collapsed {
+    width: 100% !important;
+    max-height: none;
+    padding: 8px 12px;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-tree-pane.is-collapsed .t11-tree-vert {
+    writing-mode: horizontal-tb;
+    justify-content: flex-start;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-topstrip.t10-card-topstrip {
+    order: 3 !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-topo-viewport {
+    order: 4 !important;
+    padding-left: 0 !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-topo-viewport.is-projects-view {
+    height: auto !important;
+    max-height: 460px;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 4px 0 12px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-drawer {
+    order: 5 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  body.t11-shell .t11-proj-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  body.t11-shell .t11-scope-pill {
+    display: none;
+  }
+}
