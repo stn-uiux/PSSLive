@@ -226,7 +226,8 @@
     treeOpen: true,
     treeQuery: '',
     collapsedGroups: {},
-    projSevFilter: 'all'   // 'all' | 'critical' | 'major' | 'healthy'
+    projSevFilter: 'all',  // 'all' | 'critical' | 'major' | 'healthy'
+    faultQuery: ''         // live filter inside bottom fault table
   };
 
   function getActiveScope() {
@@ -910,11 +911,34 @@
 
     /* Filtered Fault Rows */
     const allAlarms = D.recentAlarms || [];
-    const filteredAlarms = allAlarms.filter((a) => {
+    const fq = uiState.faultQuery.trim().toLowerCase();
+    const scopedByNode = allAlarms.filter((a) => !selNode || a.node === selNode);
+    const sevCounts = { Critical: 0, Major: 0, Minor: 0, Warning: 0 };
+    scopedByNode.forEach((a) => {
+      if (sevCounts[a.sev] != null) sevCounts[a.sev] += 1;
+    });
+    const filteredAlarms = scopedByNode.filter((a) => {
       if (selSev && a.sev !== selSev) return false;
-      if (selNode && a.node !== selNode) return false;
+      if (fq) {
+        const hay = [a.sev, a.project, a.node, a.port, a.desc, a.time].filter(Boolean).join(' ').toLowerCase();
+        if (!hay.includes(fq)) return false;
+      }
       return true;
     });
+
+    const sevFiltersHtml =
+      '<div class="t11-fault-sevs" role="group" aria-label="장애 등급별 보기">' +
+      '<button type="button" class="t11-fs-btn' + (!selSev ? ' is-active' : '') + '" data-t11-fault-sev="">전체 <em>' + scopedByNode.length + '</em></button>' +
+      ['Critical', 'Major', 'Minor', 'Warning']
+        .map((k) => {
+          const sm = sevMeta[k];
+          return (
+            '<button type="button" class="t11-fs-btn ' + sm.cls + (selSev === k ? ' is-active' : '') +
+            '" data-t11-fault-sev="' + k + '"><i></i>' + k + ' <em>' + sevCounts[k] + '</em></button>'
+          );
+        })
+        .join('') +
+      '</div>';
 
     /* Network & Service Status 4 Mini Cards */
     const statusDefs = [
@@ -958,15 +982,25 @@
 
       '<div class="t4-drawer-grid t11-dgrid-full">' +
       '<div class="t4-dcol t4-dcol-mid t11-dcol-full">' +
-      '<div class="t4-dhead">' +
+      '<div class="t4-dhead t11-dhead">' +
+      '<div class="t11-dhead-left">' +
       '<div class="t4-dtab-group" role="tablist">' +
       '<button type="button" role="tab" class="t4-dtab" data-t4-dtab="faults" aria-selected="' + (uiState.drawerTab === 'faults' ? 'true' : 'false') + '">실시간 장애 (' + filteredAlarms.length + ')</button>' +
       '<button type="button" role="tab" class="t4-dtab" data-t4-dtab="status" aria-selected="' + (uiState.drawerTab === 'status' ? 'true' : 'false') + '">Network &amp; Service (4)</button>' +
       '</div>' +
+      (uiState.drawerTab === 'faults' ? sevFiltersHtml : '') +
+      '</div>' +
       '<div class="t11-dhead-right">' +
-      (selSev || selNode
-        ? '<button type="button" class="nh-clear-filter" data-t4-clear-all>필터 해제 ✕</button>'
-        : '<span class="t4-dhint">좌측 Alarm Overview 도넛·노드 클릭 시 자동 필터</span>') +
+      (selNode
+        ? '<button type="button" class="nh-clear-filter" data-t4-node-clear>노드: ' + esc(selNode) + ' ✕</button>'
+        : '') +
+      (uiState.drawerTab === 'faults'
+        ? '<div class="t11-fault-search">' +
+          '<span class="t11-fsrc-ico" aria-hidden="true">' + ICONS.search + '</span>' +
+          '<input type="search" data-t11-fault-search value="' + esc(uiState.faultQuery) + '" placeholder="노드·포트·사업·내용 검색..." aria-label="장애 리스트 검색">' +
+          (uiState.faultQuery ? '<button type="button" class="t11-fsrc-clr" data-t11-fault-clear title="검색어 지우기" aria-label="검색어 지우기">×</button>' : '') +
+          '</div>'
+        : '') +
       '<button type="button" class="dp-link" data-dash="go" data-v="fm">전체 ↗</button>' +
       '</div>' +
       '</div>' +
@@ -1105,6 +1139,9 @@
       const activeTreeSearch = container.querySelector('[data-t11-tree-search]');
       const treeHadFocus = activeTreeSearch && document.activeElement === activeTreeSearch;
       const treeSelPos = treeHadFocus ? activeTreeSearch.selectionStart : null;
+      const activeFaultSearch = container.querySelector('[data-t11-fault-search]');
+      const faultHadFocus = activeFaultSearch && document.activeElement === activeFaultSearch;
+      const faultSelPos = faultHadFocus ? activeFaultSearch.selectionStart : null;
       const activeSearch = container.querySelector('[data-t4-search]');
       const hadFocus = activeSearch && document.activeElement === activeSearch;
       const selPos = hadFocus ? activeSearch.selectionStart : null;
@@ -1114,6 +1151,12 @@
         if (nextTreeInp) {
           nextTreeInp.focus();
           if (treeSelPos != null) nextTreeInp.setSelectionRange(treeSelPos, treeSelPos);
+        }
+      } else if (faultHadFocus) {
+        const nextFaultInp = container.querySelector('[data-t11-fault-search]');
+        if (nextFaultInp) {
+          nextFaultInp.focus();
+          if (faultSelPos != null) nextFaultInp.setSelectionRange(faultSelPos, faultSelPos);
         }
       } else if (hadFocus) {
         const nextInp = container.querySelector('[data-t4-search]');
@@ -1204,6 +1247,12 @@
         rerender();
         return;
       }
+      const faultInp = e.target.closest('[data-t11-fault-search]');
+      if (faultInp) {
+        uiState.faultQuery = faultInp.value;
+        rerender();
+        return;
+      }
       const inp = e.target.closest('[data-t4-search]');
       if (!inp) return;
       uiState.searchQuery = inp.value;
@@ -1211,6 +1260,21 @@
     });
 
     container.addEventListener('click', (e) => {
+      const fSevBtn = e.target.closest('[data-t11-fault-sev]');
+      if (fSevBtn) {
+        const val = fSevBtn.dataset.t11FaultSev || null;
+        uiState.selectedSev = uiState.selectedSev === val ? null : val;
+        uiState.drawerTab = 'faults';
+        rerender();
+        return;
+      }
+
+      if (e.target.closest('[data-t11-fault-clear]')) {
+        uiState.faultQuery = '';
+        rerender();
+        return;
+      }
+
       const projBtn = e.target.closest('[data-t11-select-proj]');
       if (projBtn) {
         const nextId = projBtn.dataset.t11SelectProj || null;
