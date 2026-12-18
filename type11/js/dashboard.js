@@ -502,13 +502,20 @@
       })
       .join('');
 
+    const heroKicker = scope.isAll
+      ? 'OPERATIONS OVERVIEW'
+      : 'PROJECT OVERVIEW · ' + scope.project.code;
+    const heroStatus = scope.isAll
+      ? '실시간 통합 관제'
+      : scope.project.regionLabel + ' · ' + scope.project.carrier;
+
     return (
-      '<aside class="t4-float-health t9-exec-hero t10-exec-hero" aria-label="Network Health Overview — Executive Hero">' +
+      '<aside class="t4-float-health t9-exec-hero t10-exec-hero" aria-label="Operations Overview — Executive Hero">' +
       '<div class="t10-hero-top">' +
-      '<span class="t10-hero-kicker">NETWORK HEALTH OVERVIEW</span>' +
+      '<span class="t10-hero-kicker">' + esc(heroKicker) + '</span>' +
       '<h2>' + esc(heroTitle) + '</h2>' +
       '<div class="t10-hero-meta-row">' +
-      '<span class="t10-hero-status"><i class="t10-live-dot"></i><span>' + esc(D.src) + '</span></span>' +
+      '<span class="t10-hero-status"><i class="t10-live-dot"></i><span>' + esc(heroStatus) + '</span></span>' +
       '<span class="t10-hero-meta">노드 ' + fmtNum(D.summary.nodes) + ' <em>|</em> 선로 ' + fmtNum(D.summary.spans) + ' <em>|</em> 서비스 ' + fmtNum(D.summary.svc) + '</span>' +
       '</div>' +
       '</div>' +
