@@ -725,7 +725,6 @@
         '</div>' +
         '</div>' +
         '</div>' +
-        renderFloatingHealth(scope) +
         '</div>'
       );
     }
@@ -887,7 +886,6 @@
       '</div>' +
       '</div>' +
       '</div>' +
-      renderFloatingHealth(scope) +
       '</div>'
     );
   }
@@ -1041,6 +1039,7 @@
       '">' +
       renderTopStrip(scope, ts) +
       '<div class="t4-spatial-shell">' +
+      renderFloatingHealth(scope) +
       renderTopologyStage(scope) +
       renderBottomDrawer(D) +
       '</div>' +
