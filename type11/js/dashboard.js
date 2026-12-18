@@ -444,8 +444,7 @@
       { key: 'phys', ico: ICONS.pcon },
       { key: 'conn', ico: ICONS.conn },
       { key: 'inf', ico: ICONS.inf },
-      { key: 'svc', ico: ICONS.svc },
-      { key: 'hw', ico: ico('lucide:cpu', 1.85) }
+      { key: 'svc', ico: ICONS.svc }
     ];
 
     const rows = origCardDefs
