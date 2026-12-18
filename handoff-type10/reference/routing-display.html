@@ -4,19 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PSS Live — Routing Display (Type 10 Executive Command Flow)</title>
+  <title>PSS Live — Routing Display (Handoff Test)</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="">
   <link
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
     rel="stylesheet">
-  <!-- STN Design System Type 2 standalone tokens -->
+  <!-- STN Design System standalone tokens -->
   <link rel="stylesheet" href="css/stn-tokens.css">
   <!-- Original PSS Live stylesheets (shared with index.html) -->
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/dashboard.css">
   <link rel="stylesheet" href="css/services.css">
   <link rel="stylesheet" href="css/skin.css">
-  <!-- STN Design System Type 2 Glassmorphic Dock & Responsive theme layer -->
+  <!-- STN Design System theme & Type 10 override layer -->
   <link rel="stylesheet" href="css/stn-theme.css">
   <link rel="stylesheet" href="css/type10.css">
 </head>
@@ -75,8 +75,10 @@
           <button type="button" data-mb="admin" aria-expanded="false" aria-controls="mega">ADMINISTER <span
               class="cv">▾</span></button>
           <span class="dock-sep" aria-hidden="true"></span>
-          <button type="button" id="bOverview" class="dock-overview" aria-pressed="false"
-            title="열린 카드 전체보기 (Win+Tab 스타일)">전체보기 <span class="dock-cnt" id="dockCnt">4</span></button>
+          <button type="button" id="mbarThemeBtn" class="dock-ico-btn" aria-pressed="false"
+            title="다크 모드로 전환" aria-label="다크 모드로 전환"><stn-icon name="lucide:moon" size="16"></stn-icon></button>
+          <button type="button" id="mbarUserBtn" class="dock-ico-btn" aria-haspopup="dialog"
+            title="계정 정보 · 로그아웃 (admin)" aria-label="계정 정보 · 로그아웃"><stn-icon name="lucide:user" size="16"></stn-icon></button>
         </nav>
         <div class="crumbr">
           <button type="button" id="bVirt" class="ico virtb" hidden="" aria-pressed="false" title="가상 모드 OFF (실장비)"><i

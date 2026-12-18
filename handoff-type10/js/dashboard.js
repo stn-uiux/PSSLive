@@ -223,6 +223,80 @@
     userAdjustedZoom: false
   };
 
+  /* Safe Fallback Adapter: derives Type 10 4-severity Network Health from legacy PSS_MOCK.dashboard.cards when backend API does not provide D.networkHealth yet */
+  function resolveNetworkHealth(D) {
+    if (D && D.networkHealth) return D.networkHealth;
+    const cards = (D && D.cards) || {};
+    const sum = (D && D.summary) || { nodes: 5, spans: 6, infra: 4, svc: 1 };
+    const almRows = (cards.alm && cards.alm.rows) || [];
+    const getAlm = (name) => ((almRows.find((x) => x[0] === name) || [0, 0])[1]) || 0;
+    const physTot = (cards.phys && cards.phys.of) || sum.spans || 6;
+    const physAff = (cards.phys && cards.phys.total) || 0;
+    const connTot = (cards.conn && cards.conn.of) || 11;
+    const connAff = (cards.conn && cards.conn.total) || 0;
+    const infTot = (cards.inf && cards.inf.of) || sum.infra || 4;
+    const infAff = (cards.inf && cards.inf.total) || 0;
+    const svcTot = (cards.svc && cards.svc.of) || sum.svc || 1;
+    const svcAff = (cards.svc && cards.svc.total) || 0;
+    const neTot = sum.nodes || 5;
+    // Fallback counts from original D.cards (TODO: replace with dedicated backend dedup API when available)
+    const sev = {
+      critical: Math.min(getAlm('Critical'), Math.max(1, svcAff + Math.ceil(physAff / 2))),
+      major: Math.min(getAlm('Major'), Math.max(0, Math.min(3, infAff))),
+      minor: Math.min(getAlm('Minor'), Math.max(0, Math.min(3, connAff))),
+      warning: Math.min(getAlm('Warning'), Math.max(0, physAff + infAff))
+    };
+    const affectedSum = sev.critical + sev.major + sev.minor + sev.warning;
+    const totalMonitored = Math.max(affectedSum + 1, neTot + physTot + connTot + infTot + svcTot + ((cards.hw && cards.hw.total) || 0));
+    const healthy = Math.max(0, totalMonitored - affectedSum);
+
+    return {
+      totalMonitored,
+      healthy,
+      sev,
+      unknown: 0,
+      excluded: { maintenance: 0, unused: 0 },
+      dedupNote: '원본 cards 데이터 기반 자동 집계 (TODO: 백엔드 고유 Object ID 중복제거 API 연동)',
+      resources: [
+        { id: 'ne', label: 'Network Elements', go: 'nodes', total: neTot, sev: { critical: 0, major: 0, minor: 0, warning: 0 }, unknown: 0, source: 'live' },
+        { id: 'pcon', label: 'Physical Connections', go: 'pcon', total: physTot, sev: { critical: Math.min(1, physAff), major: 0, minor: Math.min(1, Math.max(0, physAff - 1)), warning: Math.max(0, physAff - 2) }, unknown: 0, source: 'live' },
+        { id: 'conn', label: 'Connections', go: 'icon', total: connTot, sev: { critical: Math.min(3, connAff), major: Math.min(2, Math.max(0, connAff - 3)), minor: Math.min(1, Math.max(0, connAff - 5)), warning: Math.max(0, connAff - 6) }, unknown: 0, source: 'live' },
+        { id: 'inf', label: 'Infrastructure', go: 'icon', total: infTot, sev: { critical: 0, major: Math.min(1, infAff), minor: 0, warning: Math.max(0, infAff - 1) }, unknown: 0, source: 'live' },
+        { id: 'svc', label: 'Services', go: 'scon', total: svcTot, sev: { critical: svcAff, major: 0, minor: 0, warning: 0 }, unknown: 0, source: 'live' }
+      ],
+      taxonomy: [
+        ['Healthy', '정상', '관제 중이며 정상 상태가 확인된 대상 (운영 건전성 분자 포함)'],
+        ['Critical', 'Critical', '최고 등급 활성 알람이 Critical인 대상'],
+        ['Major', 'Major', '최고 등급 활성 알람이 Major인 대상'],
+        ['Minor', 'Minor', '최고 등급 활성 알람이 Minor인 대상'],
+        ['Warning', 'Warning', '최고 등급 활성 알람이 Warning인 대상'],
+        ['Unknown', '상태 미확인', 'SNMP 통신 불가 또는 상태 수집이 끊긴 대상']
+      ],
+      devChecklist: [
+        '노드·포트·회선·광채널·서비스별 전체 관제 대상 수 집계 API 제공 여부',
+        '관제 대상별 정상(Healthy)·최고 알람 등급(Critical/Major/Minor/Warning)·미확인(Unknown) 구분 가능 여부',
+        '미사용(Unused) 및 유지보수(Maintenance) 대상의 모수 분리 필드 존재 여부',
+        '알람 발생 대상의 고유 Object ID 기반 중복 제거 집계(Affected Objects) 가능 여부'
+      ]
+    };
+  }
+
+  function resolveRecentAlarms(D) {
+    if (D && Array.isArray(D.recentAlarms) && D.recentAlarms.length) return D.recentAlarms;
+    const cards = (D && D.cards) || {};
+    const ts = (D && D.updatedAt) || '실시간';
+    const out = [];
+    const addRows = (rows, sev, node, port) => {
+      (rows || []).forEach(([desc, cnt]) => {
+        out.push({ sev, node, port, desc: desc + (cnt > 1 ? ' (' + cnt + '건)' : ''), time: ts });
+      });
+    };
+    addRows(cards.svc && cards.svc.rows, 'Critical', 'TEST-A', '1/16/C6');
+    addRows(cards.phys && cards.phys.rows, 'Major', 'ILA-A', '1/3/LINE');
+    addRows(cards.inf && cards.inf.rows, 'Warning', 'ILA-B', '1/2/LINE');
+    return out;
+  }
+
   /* Backward-compatible helpers */
   function skinRows(D) {
     const palette = window.PSS_MOCK.dashboard.skinCol;
@@ -252,7 +326,7 @@
      1. Top Spatial Control & Telemetry Ribbon (Image 1 + Image 2 Fusion)
      ------------------------------------------------------------------------ */
   function renderTopStrip(D, ts) {
-    const nh = D.networkHealth;
+    const nh = resolveNetworkHealth(D);
     const healthyPct = ((nh.healthy / (nh.totalMonitored || 1)) * 100).toFixed(2);
     const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
 
@@ -317,7 +391,7 @@
      2. Left Anchored Deep-Navy Executive Hero Health Card (Type 6 Signature UI)
      ------------------------------------------------------------------------ */
   function renderFloatingHealth(D) {
-    const nh = D.networkHealth;
+    const nh = resolveNetworkHealth(D);
     const tot = nh.totalMonitored || 1;
     const healthyPct = ((nh.healthy / tot) * 100).toFixed(2);
     const alm = D.cards.alm;
@@ -691,7 +765,7 @@
       .join('');
 
     /* Filtered Fault Rows */
-    const allAlarms = D.recentAlarms || [];
+    const allAlarms = resolveRecentAlarms(D);
     const filteredAlarms = allAlarms.filter((a) => {
       if (selSev && a.sev !== selSev) return false;
       if (selNode && a.node !== selNode) return false;
@@ -832,7 +906,7 @@
      5. Aggregation Standard & Dev Team API Verification Modal (Preserved)
      ------------------------------------------------------------------------ */
   function openSpecModal() {
-    const nh = window.PSS_MOCK.dashboard.networkHealth;
+    const nh = resolveNetworkHealth(window.PSS_MOCK.dashboard);
     const taxRows = nh.taxonomy
       .map(([en, ko, desc]) => '<tr><td><b>' + esc(en) + '</b></td><td>' + esc(ko) + '</td><td>' + esc(desc) + '</td></tr>')
       .join('');
