@@ -870,19 +870,54 @@ body.t10-shell .t10-hero-pct span {
 body.t10-shell .t10-hero-nums {
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  font-size: 11.5px;
-  min-width: 84px;
+  gap: 2px;
+  font-size: 11px;
+  min-width: 96px;
 }
 
 body.t10-shell .t10-hero-nums > div {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
 
 body.t10-shell .t10-hero-nums span {
-  color: color-mix(in srgb, var(--stn-static-white) 64%, transparent);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: color-mix(in srgb, var(--stn-static-white) 70%, transparent);
+}
+
+body.t10-shell .t10-hn-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+
+body.t10-shell .t10-hero-nums .is-crit .t10-hn-dot,
+body.t10-shell .t10-sev-legend .is-crit i,
+body.t10-shell .t10-rr-item.is-crit .t10-rr-dot {
+  background: var(--stn-critical);
+}
+
+body.t10-shell .t10-hero-nums .is-maj .t10-hn-dot,
+body.t10-shell .t10-sev-legend .is-maj i,
+body.t10-shell .t10-rr-item.is-maj .t10-rr-dot {
+  background: var(--stn-major);
+}
+
+body.t10-shell .t10-hero-nums .is-min .t10-hn-dot,
+body.t10-shell .t10-sev-legend .is-min i,
+body.t10-shell .t10-rr-item.is-min .t10-rr-dot {
+  background: var(--stn-minor);
+}
+
+body.t10-shell .t10-hero-nums .is-wrn .t10-hn-dot,
+body.t10-shell .t10-sev-legend .is-wrn i,
+body.t10-shell .t10-rr-item.is-wrn .t10-rr-dot {
+  background: var(--stn-warning);
 }
 
 body.t10-shell .t10-hero-nums b {
@@ -923,40 +958,86 @@ body.t10-shell .t10-hero-nums b {
   font-size: 11.5px !important;
 }
 
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+body.t10-shell .t10-sev-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--stn-static-white) 72%, transparent);
+}
+
+body.t10-shell .t10-sev-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+body.t10-shell .t10-sev-legend i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list .nh-res-ratio {
   font-size: 11px !important;
   display: inline-flex;
-  align-items: baseline;
-  gap: 3px;
+  align-items: center;
+  gap: 6px;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
-body.t10-shell .t10-res-ratio em {
+body.t10-shell .t10-rr-item {
   font-style: normal;
   font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--stn-static-white);
 }
 
-body.t10-shell .t10-res-ratio .t10-rr-fault {
-  color: var(--stn-critical);
+body.t10-shell .t10-rr-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
 }
 
-body.t10-shell .t10-res-ratio .t10-rr-warn {
-  color: var(--stn-major);
-}
-
-body.t10-shell .t10-res-ratio .t10-rr-ok {
+body.t10-shell .t10-rr-ok {
+  font-style: normal;
+  font-weight: 700;
   color: var(--stn-grade-normal);
 }
 
-body.t10-shell .t10-res-ratio .t10-rr-sep {
-  font-style: normal;
-  color: color-mix(in srgb, var(--stn-static-white) 38%, transparent);
+body.t10-shell .t10-rr-tot {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--stn-static-white) 62%, transparent);
 }
 
-body.t10-shell .t10-res-ratio .t10-rr-tot {
-  font-weight: 600;
-  color: color-mix(in srgb, var(--stn-static-white) 66%, transparent);
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list .nh-res-bar i.is-crit {
+  background: var(--stn-critical);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list .nh-res-bar i.is-maj {
+  background: var(--stn-major);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list .nh-res-bar i.is-min {
+  background: var(--stn-minor);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list .nh-res-bar i.is-wrn {
+  background: var(--stn-warning);
 }
 
 body.t10-shell .t10-hero-bot {
@@ -1059,14 +1140,24 @@ body.t10-shell .t9-hr-fg {
   filter: drop-shadow(0 0 8px color-mix(in srgb, var(--stn-cyan-400) 64%, transparent));
 }
 
-body.t10-shell .t9-hr-warn {
+body.t10-shell .t9-hr-crit {
+  stroke: var(--stn-critical);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--stn-critical) 65%, transparent));
+}
+
+body.t10-shell .t9-hr-maj {
   stroke: var(--stn-major);
   filter: drop-shadow(0 0 5px color-mix(in srgb, var(--stn-major) 55%, transparent));
 }
 
-body.t10-shell .t9-hr-fault {
-  stroke: var(--stn-critical);
-  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--stn-critical) 65%, transparent));
+body.t10-shell .t9-hr-min {
+  stroke: var(--stn-minor);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--stn-minor) 55%, transparent));
+}
+
+body.t10-shell .t9-hr-wrn {
+  stroke: var(--stn-warning);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--stn-warning) 55%, transparent));
 }
 
 body.t10-shell .t9-hero-stat {

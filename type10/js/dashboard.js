@@ -325,43 +325,77 @@
     const mj = (alm.rows.find((x) => x[0] === 'Major') || [0, 0])[1];
     const selSev = uiState.selectedSev;
 
+    const sev = nh.sev || { critical: 0, major: 0, minor: 0, warning: 0 };
+    const affectedTotal = (sev.critical || 0) + (sev.major || 0) + (sev.minor || 0) + (sev.warning || 0);
     const ringR = 26;
     const ringC = 2 * Math.PI * ringR;
     const nonHealthyPct = Math.max(0, 100 - Number(healthyPct)).toFixed(2);
-    const segGap = 1.6;
-    const warnRaw = (nh.warning / tot) * ringC;
-    const faultRaw = (nh.fault / tot) * ringC;
-    const warnArc = nh.warning > 0 ? Math.max(4.4, warnRaw) : 0;
-    const faultArc = nh.fault > 0 ? Math.max(3.6, faultRaw) : 0;
+    const segGap = 1.4;
+    const ringSpecs = [
+      { key: 'critical', cls: 't9-hr-crit', count: sev.critical || 0, min: 3.6 },
+      { key: 'major', cls: 't9-hr-maj', count: sev.major || 0, min: 3.2 },
+      { key: 'minor', cls: 't9-hr-min', count: sev.minor || 0, min: 3.2 },
+      { key: 'warning', cls: 't9-hr-wrn', count: sev.warning || 0, min: 4.0 }
+    ].filter((s) => s.count > 0);
+    ringSpecs.forEach((s) => {
+      s.arc = Math.max(s.min, (s.count / tot) * ringC);
+    });
+    const activeSegCount = ringSpecs.length;
     const nonHealthyTotal =
-      warnArc + faultArc + (warnArc > 0 ? segGap : 0) + (faultArc > 0 ? segGap : 0) + (warnArc > 0 || faultArc > 0 ? segGap : 0);
+      ringSpecs.reduce((acc, s) => acc + s.arc, 0) + (activeSegCount > 0 ? segGap * (activeSegCount + 1) : 0);
     const healthyArc = Math.max(0, ringC - nonHealthyTotal);
-    const warnOffset = -(healthyArc + segGap);
-    const faultOffset = -(healthyArc + segGap + (warnArc > 0 ? warnArc + segGap : 0));
-    const arrowIco = window.STNIcon ? window.STNIcon.html('lucide:arrow-right', { size: 14, strokeWidth: 2 }) : '→';
+    let cursorOffset = -(healthyArc + segGap);
+    const ringSevCircles = ringSpecs
+      .map((s) => {
+        const html =
+          '<circle class="' + s.cls + '" cx="32" cy="32" r="' + ringR +
+          '" fill="none" stroke-width="6.5" stroke-linecap="butt" transform="rotate(-90 32 32)" stroke-dasharray="' +
+          s.arc.toFixed(2) + ' ' + ringC.toFixed(2) + '" stroke-dashoffset="' + cursorOffset.toFixed(2) + '"/>';
+        cursorOffset -= s.arc + segGap;
+        return html;
+      })
+      .join('');
+    const ringTip =
+      '정상 ' + healthyPct + '% (' + fmtNum(nh.healthy) + ') · 비정상 ' + nonHealthyPct + '%' +
+      ' (Critical ' + sev.critical + ' · Major ' + sev.major + ' · Minor ' + sev.minor + ' · Warning ' + sev.warning +
+      (nh.unknown ? ' · 미확인 ' + nh.unknown : '') + ')';
 
     const rows = nh.resources
       .map((r) => {
-        const affected = r.fault + r.warning + r.unknown;
+        const rs = r.sev || { critical: 0, major: 0, minor: 0, warning: 0 };
+        const crC = rs.critical || 0;
+        const mjC = rs.major || 0;
+        const mnC = rs.minor || 0;
+        const wrC = rs.warning || 0;
+        const unkC = r.unknown || 0;
+        const affected = crC + mjC + mnC + wrC + unkC;
         const healthyCnt = Math.max(0, r.total - affected);
-        const statusCls = r.fault > 0 ? 'is-fault' : r.warning > 0 ? 'is-warning' : 'is-healthy';
+        const statusCls =
+          crC > 0 ? 'is-critical' : mjC > 0 ? 'is-major' : mnC > 0 ? 'is-minor' : wrC > 0 ? 'is-warning' : 'is-healthy';
         const pctHealthy = r.total ? (healthyCnt / r.total) * 100 : 100;
-        const pctWarn = r.total ? (r.warning / r.total) * 100 : 0;
-        const pctFault = r.total ? (r.fault / r.total) * 100 : 0;
-        const pctUnk = r.total ? (r.unknown / r.total) * 100 : 0;
+        const pctWr = r.total ? (wrC / r.total) * 100 : 0;
+        const pctMn = r.total ? (mnC / r.total) * 100 : 0;
+        const pctMj = r.total ? (mjC / r.total) * 100 : 0;
+        const pctCr = r.total ? (crC / r.total) * 100 : 0;
+        const pctUnk = r.total ? (unkC / r.total) * 100 : 0;
 
-        const parts = [];
-        if (r.fault > 0) parts.push('<em class="t10-rr-fault">장애 ' + fmtNum(r.fault) + '</em>');
-        if (r.warning > 0) parts.push('<em class="t10-rr-warn">주의 ' + fmtNum(r.warning) + '</em>');
-        if (parts.length === 0) parts.push('<em class="t10-rr-ok">정상 ' + fmtNum(healthyCnt) + '</em>');
+        const sevChips = [];
+        if (crC > 0) sevChips.push('<em class="t10-rr-item is-crit" title="Critical ' + crC + '"><i class="t10-rr-dot"></i>' + fmtNum(crC) + '</em>');
+        if (mjC > 0) sevChips.push('<em class="t10-rr-item is-maj" title="Major ' + mjC + '"><i class="t10-rr-dot"></i>' + fmtNum(mjC) + '</em>');
+        if (mnC > 0) sevChips.push('<em class="t10-rr-item is-min" title="Minor ' + mnC + '"><i class="t10-rr-dot"></i>' + fmtNum(mnC) + '</em>');
+        if (wrC > 0) sevChips.push('<em class="t10-rr-item is-wrn" title="Warning ' + wrC + '"><i class="t10-rr-dot"></i>' + fmtNum(wrC) + '</em>');
         const ratioHtml =
-          parts.join('<i class="t10-rr-sep">·</i>') +
-          '<span class="t10-rr-tot"> / ' + fmtNum(r.total) + '</span>';
+          (sevChips.length
+            ? sevChips.join('')
+            : '<em class="t10-rr-ok">정상 ' + fmtNum(healthyCnt) + '</em>') +
+          '<span class="t10-rr-tot">/ ' + fmtNum(r.total) + '</span>';
         const tipText =
           r.label + ' — 정상 ' + fmtNum(healthyCnt) +
-          (r.warning ? ' · 주의 ' + fmtNum(r.warning) : '') +
-          (r.fault ? ' · 장애 ' + fmtNum(r.fault) : '') +
-          (r.unknown ? ' · 미확인 ' + fmtNum(r.unknown) : '') +
+          (crC ? ' · Critical ' + crC : '') +
+          (mjC ? ' · Major ' + mjC : '') +
+          (mnC ? ' · Minor ' + mnC : '') +
+          (wrC ? ' · Warning ' + wrC : '') +
+          (unkC ? ' · 미확인 ' + unkC : '') +
           ' (전체 ' + fmtNum(r.total) + ')' +
           (r.note ? ' — ' + r.note : '');
 
@@ -377,8 +411,10 @@
           '</div>' +
           '<div class="nh-res-bar" aria-hidden="true">' +
           (pctHealthy > 0 ? '<i class="is-healthy" style="width:' + pctHealthy.toFixed(2) + '%"></i>' : '') +
-          (pctWarn > 0 ? '<i class="is-warning" style="width:' + Math.max(pctWarn, 1.5).toFixed(2) + '%"></i>' : '') +
-          (pctFault > 0 ? '<i class="is-fault" style="width:' + Math.max(pctFault, 1.8).toFixed(2) + '%"></i>' : '') +
+          (pctWr > 0 ? '<i class="is-wrn" style="width:' + Math.max(pctWr, 1.4).toFixed(2) + '%"></i>' : '') +
+          (pctMn > 0 ? '<i class="is-min" style="width:' + Math.max(pctMn, 1.4).toFixed(2) + '%"></i>' : '') +
+          (pctMj > 0 ? '<i class="is-maj" style="width:' + Math.max(pctMj, 1.5).toFixed(2) + '%"></i>' : '') +
+          (pctCr > 0 ? '<i class="is-crit" style="width:' + Math.max(pctCr, 1.8).toFixed(2) + '%"></i>' : '') +
           (pctUnk > 0 ? '<i class="is-unknown" style="width:' + Math.max(pctUnk, 1.2).toFixed(2) + '%"></i>' : '') +
           '</div>' +
           '</button>'
@@ -398,19 +434,12 @@
       '</div>' +
 
       '<div class="t10-hero-mid">' +
-      '<div class="t10-hero-ring" title="정상 ' + healthyPct + '% (' + fmtNum(nh.healthy) + ') · 주의·장애 등 ' + nonHealthyPct + '% (주의 ' + nh.warning + ' · 장애 ' + nh.fault + ')">' +
+      '<div class="t10-hero-ring" title="' + esc(ringTip) + '">' +
       '<svg viewBox="0 0 64 64" aria-hidden="true">' +
       '<circle class="t9-hr-bg" cx="32" cy="32" r="' + ringR + '" fill="none" stroke-width="6.5"/>' +
       '<circle class="t9-hr-fg" cx="32" cy="32" r="' + ringR + '" fill="none" stroke-width="6.5" stroke-linecap="butt" transform="rotate(-90 32 32)" stroke-dasharray="' +
       healthyArc.toFixed(2) + ' ' + ringC.toFixed(2) + '"/>' +
-      (warnArc > 0
-        ? '<circle class="t9-hr-warn" cx="32" cy="32" r="' + ringR + '" fill="none" stroke-width="6.5" stroke-linecap="butt" transform="rotate(-90 32 32)" stroke-dasharray="' +
-          warnArc.toFixed(2) + ' ' + ringC.toFixed(2) + '" stroke-dashoffset="' + warnOffset.toFixed(2) + '"/>'
-        : '') +
-      (faultArc > 0
-        ? '<circle class="t9-hr-fault" cx="32" cy="32" r="' + ringR + '" fill="none" stroke-width="6.5" stroke-linecap="butt" transform="rotate(-90 32 32)" stroke-dasharray="' +
-          faultArc.toFixed(2) + ' ' + ringC.toFixed(2) + '" stroke-dashoffset="' + faultOffset.toFixed(2) + '"/>'
-        : '') +
+      ringSevCircles +
       '</svg>' +
       '</div>' +
       '<div class="t10-hero-pct">' +
@@ -420,18 +449,28 @@
       '<div class="t10-hero-nums">' +
       '<div><span>전체</span><b>' + fmtNum(nh.totalMonitored) + '</b></div>' +
       '<div><span>정상</span><b>' + fmtNum(nh.healthy) + '</b></div>' +
-      '<div><span>주의</span><b>' + nh.warning + '</b></div>' +
-      '<div><span>장애</span><b>' + nh.fault + '</b></div>' +
+      '<div class="is-sev is-crit"><span><i class="t10-hn-dot"></i>Critical</span><b>' + sev.critical + '</b></div>' +
+      '<div class="is-sev is-maj"><span><i class="t10-hn-dot"></i>Major</span><b>' + sev.major + '</b></div>' +
+      '<div class="is-sev is-min"><span><i class="t10-hn-dot"></i>Minor</span><b>' + sev.minor + '</b></div>' +
+      '<div class="is-sev is-wrn"><span><i class="t10-hn-dot"></i>Warning</span><b>' + sev.warning + '</b></div>' +
       '</div>' +
       '</div>' +
 
       '<div class="t4-fh-res t9-hero-res t10-hero-res">' +
-      '<div class="nh-res-head"><h4>By Resource Type</h4></div>' +
+      '<div class="nh-res-head t10-res-head">' +
+      '<h4>By Resource Type</h4>' +
+      '<div class="t10-sev-legend" aria-label="알람 등급 범례">' +
+      '<span class="is-crit"><i></i>Critical</span>' +
+      '<span class="is-maj"><i></i>Major</span>' +
+      '<span class="is-min"><i></i>Minor</span>' +
+      '<span class="is-wrn"><i></i>Warning</span>' +
+      '</div>' +
+      '</div>' +
       '<div class="t4-fh-res-list t10-res-list">' + rows + '</div>' +
       '</div>' +
 
       '<div class="t10-hero-bot">' +
-      '<div class="t4-fh-note t9-fh-note t10-fh-note">' + ICONS.info + '<span>알람 <b>' + alm.total + '건</b> ≠ 장애 대상 <b>' + nh.fault + '개</b> (중복제거)</span></div>' +
+      '<div class="t4-fh-note t9-fh-note t10-fh-note">' + ICONS.info + '<span>알람 <b>' + alm.total + '건</b> ≠ 영향 대상 <b>' + affectedTotal + '개</b> (최고 등급 기준 · 중복제거)</span></div>' +
       '</div>' +
       '</aside>'
     );
@@ -803,7 +842,7 @@
 
     const body =
       '<div class="nh-spec-modal">' +
-      '<p class="nh-spec-lead">전체 관제 대상 대비 정상·주의·장애·미확인 비율을 산정하기 위한 상태 분류 기준 및 개발팀 확인 항목입니다.</p>' +
+      '<p class="nh-spec-lead">전체 관제 대상 대비 정상·Critical·Major·Minor·Warning·미확인 비율을 산정하기 위한 상태 분류 기준 및 개발팀 확인 항목입니다.</p>' +
       '<h5>1. 관제 대상 상태 집계 기준 (Status Taxonomy)</h5>' +
       '<div class="cntw"><table class="cnt"><thead><tr><th>Status</th><th>구분</th><th>집계 기준</th></tr></thead><tbody>' +
       taxRows +

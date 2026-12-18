@@ -43,91 +43,45 @@ window.PSS_MOCK = {
     networkHealth: {
       totalMonitored: 1280,
       healthy: 1252,
-      warning: 17,
-      fault: 9,
+      // Affected objects counted once at their highest active alarm severity (dedup by Object ID)
+      sev: { critical: 6, major: 3, minor: 5, warning: 12 },
       unknown: 2,
       excluded: {
         maintenance: 4,
         unused: 186
       },
-      dedupNote: '고유 장애 대상 9개 · 주의 대상 17개 (복수 알람 중복 제거)',
+      dedupNote: '알람 발생 대상 26개 (최고 등급 기준 · 복수 알람 중복 제거)',
       resources: [
-        {
-          id: 'ne',
-          label: 'Network Elements',
-          go: 'nodes',
-          total: 5,
-          fault: 0,
-          warning: 0,
-          unknown: 0,
-          source: 'live'
-        },
-        {
-          id: 'ports',
-          label: 'Optical Ports',
-          go: 'trend',
-          total: 1240,
-          fault: 5,
-          warning: 14,
-          unknown: 2,
-          source: 'proposal',
-          note: '포트 전체 수량·상태 집계 (개발팀 API 확인 필요)'
-        },
-        {
-          id: 'pcon',
-          label: 'Physical Connections',
-          go: 'pcon',
-          total: 6,
-          fault: 1,
-          warning: 2,
-          unknown: 0,
-          source: 'live'
-        },
-        {
-          id: 'conn',
-          label: 'Connections',
-          go: 'icon',
-          total: 11,
-          fault: 5,
-          warning: 3,
-          unknown: 0,
-          source: 'live'
-        },
-        {
-          id: 'inf',
-          label: 'Infrastructure',
-          go: 'icon',
-          total: 4,
-          fault: 1,
-          warning: 3,
-          unknown: 0,
-          source: 'live'
-        },
-        {
-          id: 'svc',
-          label: 'Services',
-          go: 'scon',
-          total: 1,
-          fault: 1,
-          warning: 0,
-          unknown: 0,
-          source: 'live'
-        }
+        { id: 'ne', label: 'Network Elements', go: 'nodes', total: 5,
+          sev: { critical: 0, major: 0, minor: 0, warning: 0 }, unknown: 0, source: 'live' },
+        { id: 'ports', label: 'Optical Ports', go: 'trend', total: 1240,
+          sev: { critical: 3, major: 2, minor: 4, warning: 10 }, unknown: 2, source: 'proposal',
+          note: '포트 전체 수량·상태 집계 (개발팀 API 확인 필요)' },
+        { id: 'pcon', label: 'Physical Connections', go: 'pcon', total: 6,
+          sev: { critical: 1, major: 0, minor: 1, warning: 1 }, unknown: 0, source: 'live' },
+        { id: 'conn', label: 'Connections', go: 'icon', total: 11,
+          sev: { critical: 3, major: 2, minor: 1, warning: 2 }, unknown: 0, source: 'live' },
+        { id: 'inf', label: 'Infrastructure', go: 'icon', total: 4,
+          sev: { critical: 0, major: 1, minor: 0, warning: 3 }, unknown: 0, source: 'live' },
+        { id: 'svc', label: 'Services', go: 'scon', total: 1,
+          sev: { critical: 1, major: 0, minor: 0, warning: 0 }, unknown: 0, source: 'live' }
       ],
       taxonomy: [
         ['Healthy', '정상', '관제 중이며 정상 상태가 확인된 대상 (운영 건전성 분자 포함)'],
-        ['Warning', '주의', '광 파워 저하 등 임계치 근접·이상 징후가 발생한 대상'],
-        ['Fault', '장애', '서비스/링크 단절 또는 모듈 누락 등 장애가 확인된 대상'],
+        ['Critical', 'Critical', '최고 등급 활성 알람이 Critical인 대상 (서비스/링크 단절, 모듈 누락 등)'],
+        ['Major', 'Major', '최고 등급 활성 알람이 Major인 대상'],
+        ['Minor', 'Minor', '최고 등급 활성 알람이 Minor인 대상'],
+        ['Warning', 'Warning', '최고 등급 활성 알람이 Warning인 대상 (광 파워 마진 저하 등)'],
         ['Unknown', '상태 미확인', 'SNMP 통신 불가 또는 상태 수집이 끊긴 대상 (알람 없음 ≠ 정상)'],
         ['Maintenance', '유지보수 (제외)', '계획된 작업/점검 중인 대상 — 운영 건전성 모수에서 분리'],
         ['Unused', '미사용 (제외)', '미개통·미사용 포트/자원 — 운영 건전성 모수에서 분리']
       ],
       devChecklist: [
         '노드, 카드, 물리·논리 포트, 회선, 광 채널, 서비스별 전체 관제 대상 수 집계 API 제공 여부',
-        '관제 대상별 정상(Healthy)·주의(Warning)·장애(Fault)·미확인(Unknown) 상태 구분 가능 여부',
+        '관제 대상별 정상(Healthy)·최고 알람 등급(Critical/Major/Minor/Warning)·미확인(Unknown) 상태 구분 가능 여부',
         '미사용(Unused) 및 유지보수(Maintenance) 대상의 모수 분리 필드 존재 여부',
         '알람 발생 대상의 고유 Object ID 기반 중복 제거 집계(Affected Objects) 가능 여부',
-        '장애 발생 시 영향 받는 상위 회선 및 클라이언트 서비스(Affected Services) 매핑 가능 여부'
+        '알람 발생 시 영향 받는 상위 회선 및 클라이언트 서비스(Affected Services) 매핑 가능 여부'
       ]
     },
     cards: {
