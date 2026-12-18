@@ -941,93 +941,53 @@
         .join('') +
       '</div>';
 
-    /* Network & Service Status 4 Mini Cards */
-    const statusDefs = [
-      { key: 'phys', id: 'pcon', label: 'Physical Connections', go: 'pcon' },
-      { key: 'conn', id: 'conn', label: 'Connections', go: 'icon' },
-      { key: 'inf', id: 'inf', label: 'Infrastructure', go: 'icon' },
-      { key: 'svc', id: 'svc', label: 'Services', go: 'scon', hasRd: true }
-    ];
-
-    const statusGridHtml =
-      '<div class="t4-ns-mini t11-ns-full">' +
-      statusDefs
-        .map((def) => {
-          const c = D.cards[def.key];
-          const tot = c.of != null ? c.of : c.total;
-          const pct = tot ? Math.round((c.total / tot) * 100) : 0;
-          const stCls = c.total === 0 ? 'is-healthy' : pct >= 80 ? 'is-fault' : 'is-warning';
-          return (
-            '<div class="t4-ns-tile ' + stCls + '" data-dash="go" data-v="' + def.go + '" role="button" tabindex="0">' +
-            '<div class="t4-ns-top">' +
-            '<span class="t4-ns-ico">' + ICONS[def.id] + '</span>' +
-            '<b>' + esc(def.label) + '</b>' +
-            '<span class="t4-ns-ratio">' + c.total + ' <i>/ ' + tot + '</i></span>' +
-            '</div>' +
-            '<div class="t4-ns-bot">' +
-            '<span class="t4-ns-cause">' + esc(c.rows[0] ? c.rows[0][0] : 'No Alarms') + '</span>' +
-            (def.hasRd ? '<button type="button" class="ns-quick-btn" data-dash="open-rd">Routing ↗</button>' : '') +
-            '</div>' +
-            '</div>'
-          );
-        })
-        .join('') +
-      '</div>';
-
     return (
       '<section class="t4-drawer t11-drawer-full' + (uiState.drawerOpen ? '' : ' is-collapsed') + '" aria-label="하단 실시간 장애 목록">' +
       '<button type="button" class="t4-drawer-handle" data-t4-toggle-drawer title="' + (uiState.drawerOpen ? '장애 목록 접기' : '장애 목록 펼치기') + '">' +
       '<span class="t4-chev" aria-hidden="true">' + (uiState.drawerOpen ? ICONS.chevD : ICONS.chevU) + '</span>' +
-      (uiState.drawerOpen ? '' : '<span class="t4-handle-lbl">실시간 장애 (' + filteredAlarms.length + ') · Network &amp; Service 펼치기</span>') +
+      (uiState.drawerOpen ? '' : '<span class="t4-handle-lbl">실시간 장애 (' + filteredAlarms.length + ') 펼치기</span>') +
       '</button>' +
 
       '<div class="t4-drawer-grid t11-dgrid-full">' +
       '<div class="t4-dcol t4-dcol-mid t11-dcol-full">' +
       '<div class="t4-dhead t11-dhead">' +
       '<div class="t11-dhead-left">' +
-      '<div class="t4-dtab-group" role="tablist">' +
-      '<button type="button" role="tab" class="t4-dtab" data-t4-dtab="faults" aria-selected="' + (uiState.drawerTab === 'faults' ? 'true' : 'false') + '">실시간 장애 (' + filteredAlarms.length + ')</button>' +
-      '<button type="button" role="tab" class="t4-dtab" data-t4-dtab="status" aria-selected="' + (uiState.drawerTab === 'status' ? 'true' : 'false') + '">Network &amp; Service (4)</button>' +
-      '</div>' +
-      (uiState.drawerTab === 'faults' ? sevFiltersHtml : '') +
+      '<h4>실시간 장애 <span class="t11-f-cnt">' + filteredAlarms.length + '</span></h4>' +
+      sevFiltersHtml +
       '</div>' +
       '<div class="t11-dhead-right">' +
       (selNode
         ? '<button type="button" class="nh-clear-filter" data-t4-node-clear>노드: ' + esc(selNode) + ' ✕</button>'
         : '') +
-      (uiState.drawerTab === 'faults'
-        ? '<div class="t11-fault-search">' +
-          '<span class="t11-fsrc-ico" aria-hidden="true">' + ICONS.search + '</span>' +
-          '<input type="search" data-t11-fault-search value="' + esc(uiState.faultQuery) + '" placeholder="노드·포트·사업·내용 검색..." aria-label="장애 리스트 검색">' +
-          (uiState.faultQuery ? '<button type="button" class="t11-fsrc-clr" data-t11-fault-clear title="검색어 지우기" aria-label="검색어 지우기">×</button>' : '') +
-          '</div>'
-        : '') +
+      '<div class="t11-fault-search">' +
+      '<span class="t11-fsrc-ico" aria-hidden="true">' + ICONS.search + '</span>' +
+      '<input type="search" data-t11-fault-search value="' + esc(uiState.faultQuery) + '" placeholder="노드·포트·사업·내용 검색..." aria-label="장애 리스트 검색">' +
+      (uiState.faultQuery ? '<button type="button" class="t11-fsrc-clr" data-t11-fault-clear title="검색어 지우기" aria-label="검색어 지우기">×</button>' : '') +
+      '</div>' +
       '<button type="button" class="dp-link" data-dash="go" data-v="fm">전체 ↗</button>' +
       '</div>' +
       '</div>' +
-      (uiState.drawerTab === 'faults'
-        ? '<div class="t4-fault-table t11-fault-table">' +
-          '<div class="t4-ft-head t11-ft-head"><span>Severity</span><span>사업</span><span>Node</span><span>Port</span><span>Description</span><span>Time</span></div>' +
-          '<div class="t4-ft-body">' +
-          (filteredAlarms.length
-            ? filteredAlarms
-                .map((a) => {
-                  const sm = sevMeta[a.sev] || { cls: 'is-wrn', code: a.sev };
-                  return (
-                    '<button type="button" class="t4-ft-row t11-ft-row" data-dash="go" data-v="fm">' +
-                    '<span class="t4-pill-sev ' + sm.cls + '">' + esc(sm.code) + '</span>' +
-                    '<span class="t11-ft-proj">' + esc(a.project || '-') + '</span>' +
-                    '<b>' + esc(a.node) + '</b>' +
-                    '<span class="m">' + esc(a.port) + '</span>' +
-                    '<span class="t4-ft-desc">' + esc(a.desc) + '</span>' +
-                    '<span class="t4-ft-tm">' + esc(a.time) + '</span>' +
-                    '</button>'
-                  );
-                })
-                .join('')
-            : '<div class="t4-ft-empty">선택한 조건에 해당하는 경보가 없습니다.</div>') +
-          '</div></div>'
-        : statusGridHtml) +
+      '<div class="t4-fault-table t11-fault-table">' +
+      '<div class="t4-ft-head t11-ft-head"><span>Severity</span><span>사업</span><span>Node</span><span>Port</span><span>Description</span><span>Time</span></div>' +
+      '<div class="t4-ft-body">' +
+      (filteredAlarms.length
+        ? filteredAlarms
+            .map((a) => {
+              const sm = sevMeta[a.sev] || { cls: 'is-wrn', code: a.sev };
+              return (
+                '<button type="button" class="t4-ft-row t11-ft-row" data-dash="go" data-v="fm">' +
+                '<span class="t4-pill-sev ' + sm.cls + '">' + esc(sm.code) + '</span>' +
+                '<span class="t11-ft-proj">' + esc(a.project || '-') + '</span>' +
+                '<b>' + esc(a.node) + '</b>' +
+                '<span class="m">' + esc(a.port) + '</span>' +
+                '<span class="t4-ft-desc">' + esc(a.desc) + '</span>' +
+                '<span class="t4-ft-tm">' + esc(a.time) + '</span>' +
+                '</button>'
+              );
+            })
+            .join('')
+        : '<div class="t4-ft-empty">선택한 조건에 해당하는 경보가 없습니다.</div>') +
+      '</div></div>' +
       '</div>' +
       '</div>' +
       '</section>'

@@ -1012,6 +1012,26 @@ body.t11-shell .t11-dhead-left {
   min-width: 0;
 }
 
+body.t11-shell .t11-dhead-left h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--stn-text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.t11-shell .t11-f-cnt {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: var(--stn-radius-circle);
+  background: color-mix(in srgb, var(--stn-critical) 14%, transparent);
+  color: var(--stn-critical);
+  font-variant-numeric: tabular-nums;
+}
+
 /* Position 1: Inline Severity Filter Buttons (Critical / Major / Minor / Warning) */
 body.t11-shell .t11-fault-sevs {
   display: inline-flex;
