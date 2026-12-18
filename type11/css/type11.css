@@ -890,6 +890,103 @@ body.t11-shell .t11-hao-row em {
   text-align: right;
 }
 
+/* Original PSS Live 5-Row Resource & Hardware Breakdown Inside Hero Card */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t10-res-list .t11-orig-row {
+  padding: 6px 9px !important;
+  gap: 5px !important;
+}
+
+body.t11-shell .t11-or-val {
+  font-weight: 800;
+  color: var(--stn-static-white);
+  font-variant-numeric: tabular-nums;
+}
+
+body.t11-shell .t11-or-val.is-alert {
+  color: var(--stn-cyan-300);
+}
+
+body.t11-shell .t11-or-val.is-ok {
+  color: var(--stn-grade-normal);
+}
+
+body.t11-shell .t11-or-bar {
+  display: flex;
+  gap: 2px;
+  height: 4px !important;
+}
+
+body.t11-shell .t11-or-seg.s-1,
+body.t11-shell .t11-or-dot.s-1 { background: var(--stn-chart-series-1); }
+body.t11-shell .t11-or-seg.s-2,
+body.t11-shell .t11-or-dot.s-2 { background: var(--stn-chart-series-2); }
+body.t11-shell .t11-or-seg.s-3,
+body.t11-shell .t11-or-dot.s-3 { background: var(--stn-chart-series-3); }
+body.t11-shell .t11-or-seg.s-4,
+body.t11-shell .t11-or-dot.s-4 { background: var(--stn-chart-series-4); }
+body.t11-shell .t11-or-seg.s-5,
+body.t11-shell .t11-or-dot.s-5 { background: var(--stn-chart-series-5); }
+body.t11-shell .t11-or-seg.s-6,
+body.t11-shell .t11-or-dot.s-6 { background: var(--stn-major); }
+body.t11-shell .t11-or-seg.s-7,
+body.t11-shell .t11-or-dot.s-7 { background: var(--stn-critical); }
+
+body.t11-shell .t11-or-legs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+body.t11-shell .t11-or-leg {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  font-size: 9.5px;
+  color: color-mix(in srgb, var(--stn-static-white) 72%, transparent);
+}
+
+body.t11-shell .t11-or-leg.is-ok {
+  color: var(--stn-grade-normal);
+  font-weight: 600;
+}
+
+body.t11-shell .t11-or-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 2px;
+  flex: none;
+}
+
+body.t11-shell .t11-or-leg em {
+  font-style: normal;
+  max-width: 82px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.t11-shell .t11-or-leg b {
+  font-weight: 700;
+  color: var(--stn-static-white);
+  font-variant-numeric: tabular-nums;
+}
+
+body.t11-shell .t11-or-leg small {
+  font-size: 9px;
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+
+body.t11-shell .t11-or-more {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--stn-cyan-300);
+  flex: none;
+}
+
 /* ---- 4-C. Full-Width Bottom Real-Time Fault Drawer (Type 6 Edge-to-Edge Table) ---- */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-dgrid-full {
   grid-template-columns: 1fr !important;

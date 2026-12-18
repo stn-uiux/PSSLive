@@ -440,63 +440,66 @@
       })
       .join('');
 
-    const rows = nh.resources
-      .map((r) => {
-        const rs = r.sev || { critical: 0, major: 0, minor: 0, warning: 0 };
-        const crC = rs.critical || 0;
-        const mjC = rs.major || 0;
-        const mnC = rs.minor || 0;
-        const wrC = rs.warning || 0;
-        const unkC = r.unknown || 0;
-        const affected = crC + mjC + mnC + wrC + unkC;
-        const healthyCnt = Math.max(0, r.total - affected);
-        const statusCls =
-          crC > 0 ? 'is-critical' : mjC > 0 ? 'is-major' : mnC > 0 ? 'is-minor' : wrC > 0 ? 'is-warning' : 'is-healthy';
-        const pctHealthy = r.total ? (healthyCnt / r.total) * 100 : 100;
-        const pctWr = r.total ? (wrC / r.total) * 100 : 0;
-        const pctMn = r.total ? (mnC / r.total) * 100 : 0;
-        const pctMj = r.total ? (mjC / r.total) * 100 : 0;
-        const pctCr = r.total ? (crC / r.total) * 100 : 0;
-        const pctUnk = r.total ? (unkC / r.total) * 100 : 0;
+    const origCardDefs = [
+      { key: 'phys', ico: ICONS.pcon },
+      { key: 'conn', ico: ICONS.conn },
+      { key: 'inf', ico: ICONS.inf },
+      { key: 'svc', ico: ICONS.svc },
+      { key: 'hw', ico: ico('lucide:cpu', 1.85) }
+    ];
 
-        const sevChips = [];
-        if (crC > 0) sevChips.push('<em class="t10-rr-item is-crit" title="Critical ' + crC + '"><i class="t10-rr-dot"></i>' + fmtNum(crC) + '</em>');
-        if (mjC > 0) sevChips.push('<em class="t10-rr-item is-maj" title="Major ' + mjC + '"><i class="t10-rr-dot"></i>' + fmtNum(mjC) + '</em>');
-        if (mnC > 0) sevChips.push('<em class="t10-rr-item is-min" title="Minor ' + mnC + '"><i class="t10-rr-dot"></i>' + fmtNum(mnC) + '</em>');
-        if (wrC > 0) sevChips.push('<em class="t10-rr-item is-wrn" title="Warning ' + wrC + '"><i class="t10-rr-dot"></i>' + fmtNum(wrC) + '</em>');
+    const rows = origCardDefs
+      .map((def) => {
+        const c = D.cards[def.key];
+        if (!c) return '';
+        const list = c.rows || [];
+        const sum = list.reduce((s, x) => s + x[1], 0);
         const ratioHtml =
-          (sevChips.length
-            ? sevChips.join('')
-            : '<em class="t10-rr-ok">정상 ' + fmtNum(healthyCnt) + '</em>') +
-          '<span class="t10-rr-tot">/ ' + fmtNum(r.total) + '</span>';
+          c.of != null
+            ? '<b class="t11-or-val' + (c.total > 0 ? ' is-alert' : ' is-ok') + '">' + fmtNum(c.total) + '</b><span class="t10-rr-tot">/ ' + fmtNum(c.of) + '</span>'
+            : '<b class="t11-or-val">' + fmtNum(c.total) + (c.unit ? ' ' + esc(c.unit) : '') + '</b>';
+
+        const barHtml = sum > 0
+          ? list
+              .map(([lbl, val], i) => {
+                const pct = Math.round((val / sum) * 100);
+                return '<i class="t11-or-seg s-' + ((i % 7) + 1) + '" style="flex:' + val + ' 1 0" title="' + esc(lbl + ': ' + val + ' (' + pct + '%)') + '"></i>';
+              })
+              .join('')
+          : '<i class="is-healthy" style="width:100%"></i>';
+
+        const legHtml = sum > 0
+          ? list
+              .slice(0, 3)
+              .map(([lbl, val], i) => {
+                const pct = Math.round((val / sum) * 100);
+                return (
+                  '<span class="t11-or-leg">' +
+                  '<i class="t11-or-dot s-' + ((i % 7) + 1) + '"></i>' +
+                  '<em>' + esc(lbl) + '</em>' +
+                  '<b>' + fmtNum(val) + '</b>' +
+                  '<small>' + pct + '%</small>' +
+                  '</span>'
+                );
+              })
+              .join('') +
+            (list.length > 3 ? '<span class="t11-or-more">+' + (list.length - 3) + '</span>' : '')
+          : '<span class="t11-or-leg is-ok">경보 없음 (정상)</span>';
+
         const tipText =
-          r.label + ' — 정상 ' + fmtNum(healthyCnt) +
-          (crC ? ' · Critical ' + crC : '') +
-          (mjC ? ' · Major ' + mjC : '') +
-          (mnC ? ' · Minor ' + mnC : '') +
-          (wrC ? ' · Warning ' + wrC : '') +
-          (unkC ? ' · 미확인 ' + unkC : '') +
-          ' (전체 ' + fmtNum(r.total) + ')' +
-          (r.note ? ' — ' + r.note : '');
+          c.title +
+          (c.of != null ? ' (' + fmtNum(c.total) + ' / ' + fmtNum(c.of) + ')' : ' (' + fmtNum(c.total) + (c.unit || '') + ')') +
+          (list.length ? ' — ' + list.map(([l, v]) => l + ' ' + v).join(', ') : ' — 정상');
 
         return (
-          '<button type="button" class="nh-res-row ' + statusCls +
-          '" data-dash="go" data-v="' + esc(r.go) + '" title="' + esc(tipText) + '">' +
+          '<button type="button" class="nh-res-row t11-orig-row" data-dash="go" data-v="' + esc(c.go) + '" title="' + esc(tipText) + '">' +
           '<div class="nh-res-top">' +
-          '<span class="nh-res-ico">' + (ICONS[r.id] || ICONS.ne) + '</span>' +
-          '<span class="nh-res-name">' + esc(r.label) +
-          (r.source === 'proposal' ? '<em class="nh-api-badge">API</em>' : '') +
-          '</span>' +
+          '<span class="nh-res-ico">' + def.ico + '</span>' +
+          '<span class="nh-res-name">' + esc(c.title) + '</span>' +
           '<span class="nh-res-ratio t10-res-ratio">' + ratioHtml + '</span>' +
           '</div>' +
-          '<div class="nh-res-bar" aria-hidden="true">' +
-          (pctHealthy > 0 ? '<i class="is-healthy" style="width:' + pctHealthy.toFixed(2) + '%"></i>' : '') +
-          (pctWr > 0 ? '<i class="is-wrn" style="width:' + Math.max(pctWr, 1.4).toFixed(2) + '%"></i>' : '') +
-          (pctMn > 0 ? '<i class="is-min" style="width:' + Math.max(pctMn, 1.4).toFixed(2) + '%"></i>' : '') +
-          (pctMj > 0 ? '<i class="is-maj" style="width:' + Math.max(pctMj, 1.5).toFixed(2) + '%"></i>' : '') +
-          (pctCr > 0 ? '<i class="is-crit" style="width:' + Math.max(pctCr, 1.8).toFixed(2) + '%"></i>' : '') +
-          (pctUnk > 0 ? '<i class="is-unknown" style="width:' + Math.max(pctUnk, 1.2).toFixed(2) + '%"></i>' : '') +
-          '</div>' +
+          '<div class="nh-res-bar t11-or-bar" aria-hidden="true">' + barHtml + '</div>' +
+          '<div class="t11-or-legs">' + legHtml + '</div>' +
           '</button>'
         );
       })
@@ -550,18 +553,8 @@
       '<div class="t4-fh-res t9-hero-res t10-hero-res">' +
       '<div class="nh-res-head t10-res-head">' +
       '<h4>By Resource Type</h4>' +
-      '<div class="t10-sev-legend" aria-label="알람 등급 범례">' +
-      '<span class="is-crit"><i></i>Critical</span>' +
-      '<span class="is-maj"><i></i>Major</span>' +
-      '<span class="is-min"><i></i>Minor</span>' +
-      '<span class="is-wrn"><i></i>Warning</span>' +
-      '</div>' +
       '</div>' +
       '<div class="t4-fh-res-list t10-res-list">' + rows + '</div>' +
-      '</div>' +
-
-      '<div class="t10-hero-bot">' +
-      '<div class="t4-fh-note t9-fh-note t10-fh-note">' + ICONS.info + '<span>알람 <b>' + alm.total + '건</b> ≠ 영향 대상 <b>' + affectedTotal + '개</b> (최고 등급 기준 · 중복제거)</span></div>' +
       '</div>' +
       '</aside>'
     );

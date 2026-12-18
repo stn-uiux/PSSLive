@@ -324,6 +324,31 @@
       '알람 발생 대상의 고유 Object ID 기반 중복 제거 집계(Affected Objects) 가능 여부'
     ];
 
+    const physAff = resources[2].sev.critical + resources[2].sev.minor + resources[2].sev.warning;
+    const infAff = resources[4].sev.major + resources[4].sev.warning;
+    const svcAff = resources[5].sev.critical;
+    const connAff = physAff + infAff + svcAff;
+    const physRows = physAff > 0
+      ? [
+          ['OPRH tidemark Threshold Cros', Math.max(1, Math.ceil(physAff * 0.65))],
+          ...(physAff > 1 ? [['Power Adjustment Required', physAff - Math.max(1, Math.ceil(physAff * 0.65))]] : [])
+        ].filter((x) => x[1] > 0)
+      : [];
+    const connRows = connAff > 0
+      ? [
+          ['Physical', physAff],
+          ['Infrastructure', infAff],
+          ['Service', svcAff]
+        ].filter((x) => x[1] > 0)
+      : [];
+    const infRows = infAff > 0
+      ? [
+          ['OPRH tidemark Threshold Cros', Math.max(1, Math.ceil(infAff * 0.7))],
+          ...(infAff > 1 ? [['Power Adjustment Required', infAff - Math.max(1, Math.ceil(infAff * 0.7))]] : [])
+        ].filter((x) => x[1] > 0)
+      : [];
+    const svcRows = svcAff > 0 ? [['Pluggable Module missing', svcAff]] : [];
+
     return {
       id,
       code,
@@ -373,34 +398,34 @@
           phys: {
             title: 'Alarmed Physical Connections',
             go: 'pcon',
-            total: resources[2].sev.critical + resources[2].sev.minor + resources[2].sev.warning,
+            total: physAff,
             of: pconTot,
             unit: '',
-            rows: []
+            rows: physRows
           },
           conn: {
             title: 'Alarmed Connections',
             go: 'icon',
-            total: resources[3].sev.critical + resources[3].sev.major + resources[3].sev.minor + resources[3].sev.warning,
+            total: connAff,
             of: connTot,
             unit: '',
-            rows: []
+            rows: connRows
           },
           inf: {
             title: 'Alarmed Infrastructure',
             go: 'icon',
-            total: resources[4].sev.major + resources[4].sev.warning,
+            total: infAff,
             of: infTot,
             unit: '',
-            rows: []
+            rows: infRows
           },
           svc: {
             title: 'Alarmed Services',
             go: 'scon',
-            total: resources[5].sev.critical,
+            total: svcAff,
             of: svcTot,
             unit: '',
-            rows: []
+            rows: svcRows
           },
           hw: {
             title: 'Hardware Inventory',
@@ -492,6 +517,20 @@
     const affected = sev.critical + sev.major + sev.minor + sev.warning;
     const hwRows = Object.keys(hwMap).map((k) => [k, hwMap[k]]);
 
+    const mergeRows = (cardKey) => {
+      const m = {};
+      PROJECTS.forEach((p) => {
+        (p.dashboard.cards[cardKey].rows || []).forEach(([k, v]) => {
+          m[k] = (m[k] || 0) + v;
+        });
+      });
+      return Object.keys(m).map((k) => [k, m[k]]);
+    };
+    const allPhysTot = PROJECTS.reduce((s, p) => s + p.dashboard.cards.phys.total, 0);
+    const allConnTot = PROJECTS.reduce((s, p) => s + p.dashboard.cards.conn.total, 0);
+    const allInfTot = PROJECTS.reduce((s, p) => s + p.dashboard.cards.inf.total, 0);
+    const allSvcTot = PROJECTS.reduce((s, p) => s + p.dashboard.cards.svc.total, 0);
+
     return {
       isAll: true,
       project: null,
@@ -534,34 +573,34 @@
           phys: {
             title: 'Alarmed Physical Connections',
             go: 'pcon',
-            total: resources[2].sev.critical + resources[2].sev.minor + resources[2].sev.warning,
+            total: allPhysTot,
             of: resources[2].total,
             unit: '',
-            rows: []
+            rows: mergeRows('phys')
           },
           conn: {
             title: 'Alarmed Connections',
             go: 'icon',
-            total: resources[3].sev.critical + resources[3].sev.major + resources[3].sev.minor + resources[3].sev.warning,
+            total: allConnTot,
             of: resources[3].total,
             unit: '',
-            rows: []
+            rows: mergeRows('conn')
           },
           inf: {
             title: 'Alarmed Infrastructure',
             go: 'icon',
-            total: resources[4].sev.major + resources[4].sev.warning,
+            total: allInfTot,
             of: resources[4].total,
             unit: '',
-            rows: []
+            rows: mergeRows('inf')
           },
           svc: {
             title: 'Alarmed Services',
             go: 'scon',
-            total: resources[5].sev.critical,
+            total: allSvcTot,
             of: resources[5].total,
             unit: '',
-            rows: []
+            rows: mergeRows('svc')
           },
           hw: {
             title: 'Hardware Inventory',
