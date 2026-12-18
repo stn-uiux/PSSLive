@@ -505,17 +505,13 @@
       })
       .join('');
 
-    const heroKicker = scope.isAll
-      ? 'OPERATIONS OVERVIEW'
-      : 'PROJECT OVERVIEW · ' + scope.project.code;
     const heroStatus = scope.isAll
       ? '실시간 통합 관제'
-      : scope.project.regionLabel + ' · ' + scope.project.carrier;
+      : scope.project.code + ' · ' + scope.project.regionLabel + ' · ' + scope.project.carrier;
 
     return (
       '<aside class="t4-float-health t9-exec-hero t10-exec-hero" aria-label="Operations Overview — Executive Hero">' +
       '<div class="t10-hero-top">' +
-      '<span class="t10-hero-kicker">' + esc(heroKicker) + '</span>' +
       '<h2>' + esc(heroTitle) + '</h2>' +
       '<div class="t10-hero-meta-row">' +
       '<span class="t10-hero-status"><i class="t10-live-dot"></i><span>' + esc(heroStatus) + '</span></span>' +
