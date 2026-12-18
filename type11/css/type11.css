@@ -54,6 +54,9 @@
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t10-res-list .nh-res-ratio {
     font-size: 10.5px !important;
     gap: 4px;
+    justify-content: flex-end !important;
+    margin-left: auto;
+    text-align: right;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-topstrip.t10-card-topstrip {
@@ -894,6 +897,12 @@ body.t11-shell .t11-hao-row em {
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t10-res-list .t11-orig-row {
   padding: 6px 9px !important;
   gap: 5px !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t10-res-list .t11-orig-row .nh-res-ratio {
+  justify-content: flex-end !important;
+  margin-left: auto;
+  text-align: right;
 }
 
 body.t11-shell .t11-or-val {
