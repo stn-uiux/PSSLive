@@ -49,19 +49,19 @@
   --stn-navy-950: #020a16;
   --stn-ice-rim: #7cc4f8;
 
-  /* Royal Indigo / Electric Periwinkle (Type 4 Signature Brand) */
-  --stn-blue-50: #eef2ff;
-  --stn-blue-100: #dce4ff;
-  --stn-blue-200: #b7c6fe;
-  --stn-blue-250: #91a6fc;
-  --stn-blue-300: #6c85fa;
-  --stn-blue-350: #536ef8;
-  --stn-blue-400: #3e5af2;
-  --stn-blue-450: #314be0;
-  --stn-blue-500: #253dc7;
-  --stn-blue-550: #1e32a8;
-  --stn-blue-600: #18288a;
-  --stn-blue-700: #13206b;
+  /* Vibrant Azure Blue Scale (Anchored at --stn-blue-400: #3e7cf2) */
+  --stn-blue-50: #edf4ff;
+  --stn-blue-100: #d8e8ff;
+  --stn-blue-200: #b3d0fe;
+  --stn-blue-250: #8cb6fc;
+  --stn-blue-300: #699cfa;
+  --stn-blue-350: #528bf6;
+  --stn-blue-400: #3e7cf2;
+  --stn-blue-450: #2c6ae0;
+  --stn-blue-500: #2059c7;
+  --stn-blue-550: #1949a8;
+  --stn-blue-600: #143b8a;
+  --stn-blue-700: #0f2e6b;
 
   /* Soft Lavender & Cobalt Ambient Accent */
   --stn-cobalt-75: #e4e1fc;
