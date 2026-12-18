@@ -11,30 +11,69 @@
    - 100% STN Semantic Tokens (0 raw hex/rgb/hsl literals)
    ========================================================================== */
 
-/* ---- 1. Desktop Coordinate Alignment (Hero 388px + Tree 220px + Topology) ---- */
+/* ---- 1. Desktop Coordinate Alignment (Hero 320px + Tree 220px + Topology) ---- */
 @media (min-width: 1200px) {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-float-health.t9-exec-hero {
-    width: 388px !important;
+    width: 320px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t10-hero-top h2 {
+    font-size: 17.5px;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t10-hero-mid {
+    grid-template-columns: 52px 1fr auto;
+    gap: 8px;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t10-hero-ring {
+    width: 52px;
+    height: 52px;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t10-hero-pct strong {
+    font-size: 20px;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t10-hero-nums {
+    min-width: 78px;
+    font-size: 10.5px;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t10-sev-legend {
+    gap: 5px;
+    font-size: 9.5px;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t10-res-list .nh-res-name {
+    font-size: 11px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t10-res-list .nh-res-ratio {
+    font-size: 10.5px !important;
+    gap: 4px;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-topstrip.t10-card-topstrip {
-    padding: 2px 0 6px 402px !important;
+    padding: 2px 0 6px 334px !important;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-topo-viewport {
-    padding-left: 636px !important;
+    padding-left: 568px !important;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-dash.is-tree-closed .t4-topo-viewport {
-    padding-left: 458px !important;
+    padding-left: 390px !important;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-canvas-badges {
-    left: 636px !important;
+    left: 568px !important;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-dash.is-tree-closed .t4-canvas-badges {
-    left: 458px !important;
+    left: 390px !important;
   }
 }
 
@@ -95,7 +134,7 @@
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-tree-pane {
   position: absolute;
   top: 0;
-  left: 402px;
+  left: 334px;
   bottom: 14px;
   width: 220px;
   z-index: 13;
