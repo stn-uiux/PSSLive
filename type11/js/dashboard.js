@@ -227,6 +227,7 @@
     treeQuery: '',
     collapsedGroups: {},
     projSevFilter: 'all',  // 'all' | 'critical' | 'major' | 'healthy'
+    faultSev: null,        // independent severity filter for bottom fault list only
     faultQuery: ''         // live filter inside bottom fault table
   };
 
@@ -899,7 +900,7 @@
      4. Bottom Full-Width Collapsible Real-Time Fault Drawer (Type 6 Full-Width Table)
      ------------------------------------------------------------------------ */
   function renderBottomDrawer(D) {
-    const selSev = uiState.selectedSev;
+    const activeFaultSev = uiState.faultSev;
     const selNode = uiState.selectedNode;
 
     const sevMeta = {
@@ -918,7 +919,7 @@
       if (sevCounts[a.sev] != null) sevCounts[a.sev] += 1;
     });
     const filteredAlarms = scopedByNode.filter((a) => {
-      if (selSev && a.sev !== selSev) return false;
+      if (activeFaultSev && a.sev !== activeFaultSev) return false;
       if (fq) {
         const hay = [a.sev, a.project, a.node, a.port, a.desc, a.time].filter(Boolean).join(' ').toLowerCase();
         if (!hay.includes(fq)) return false;
@@ -928,12 +929,12 @@
 
     const sevFiltersHtml =
       '<div class="t11-fault-sevs" role="group" aria-label="장애 등급별 보기">' +
-      '<button type="button" class="t11-fs-btn' + (!selSev ? ' is-active' : '') + '" data-t11-fault-sev="">전체 <em>' + scopedByNode.length + '</em></button>' +
+      '<button type="button" class="t11-fs-btn' + (!activeFaultSev ? ' is-active' : '') + '" data-t11-fault-sev="">전체 <em>' + scopedByNode.length + '</em></button>' +
       ['Critical', 'Major', 'Minor', 'Warning']
         .map((k) => {
           const sm = sevMeta[k];
           return (
-            '<button type="button" class="t11-fs-btn ' + sm.cls + (selSev === k ? ' is-active' : '') +
+            '<button type="button" class="t11-fs-btn ' + sm.cls + (activeFaultSev === k ? ' is-active' : '') +
             '" data-t11-fault-sev="' + k + '"><i></i>' + k + ' <em>' + sevCounts[k] + '</em></button>'
           );
         })
@@ -1263,7 +1264,7 @@
       const fSevBtn = e.target.closest('[data-t11-fault-sev]');
       if (fSevBtn) {
         const val = fSevBtn.dataset.t11FaultSev || null;
-        uiState.selectedSev = uiState.selectedSev === val ? null : val;
+        uiState.faultSev = uiState.faultSev === val ? null : val;
         uiState.drawerTab = 'faults';
         rerender();
         return;
@@ -1281,6 +1282,8 @@
         uiState.selectedProject = nextId;
         uiState.selectedNode = null;
         uiState.selectedSev = null;
+        uiState.faultSev = null;
+        uiState.faultQuery = '';
         uiState.pathFilter = 'all';
         uiState.userAdjustedZoom = false;
         rerender();
@@ -1361,6 +1364,7 @@
       if (e.target.closest('[data-t4-clear-all]')) {
         uiState.selectedNode = null;
         uiState.selectedSev = null;
+        uiState.faultSev = null;
         rerender();
         return;
       }
@@ -1407,6 +1411,7 @@
       if (sevBtn) {
         const key = sevBtn.dataset.aoSev;
         uiState.selectedSev = uiState.selectedSev === key ? null : key;
+        uiState.faultSev = uiState.selectedSev;
         uiState.drawerTab = 'faults';
         rerender();
         return;
