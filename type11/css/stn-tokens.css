@@ -479,7 +479,7 @@
   color-scheme: dark;
 
   --stn-primary: var(--stn-cyan-300);
-  --stn-secondary: var(--stn-blue-300);
+  --stn-secondary: var(--stn-violet-300);
   --stn-accent-blue: var(--stn-blue-300);
   --stn-on-primary: var(--stn-obsidian-950);
   --stn-obsidian: var(--stn-cyan-400);
