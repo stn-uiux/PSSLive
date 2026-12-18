@@ -735,6 +735,200 @@ body.t11-shell .t11-proj-empty {
   color: var(--stn-text-tertiary);
 }
 
+/* ---- 4-B. Alarm Overview Integrated Inside Executive Hero Card ---- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t10-hero-mid.t11-hero-ao {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  padding: clamp(10px, 1.4vh, 16px) 0 !important;
+}
+
+body.t11-shell .t11-hao-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+body.t11-shell .t11-hao-head h4 {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--stn-static-white) 88%, transparent);
+}
+
+body.t11-shell .t11-hao-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--stn-cyan-300);
+  cursor: pointer;
+}
+
+body.t11-shell .t11-hao-link:hover {
+  color: var(--stn-static-white);
+}
+
+body.t11-shell .t11-hao-body {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+body.t11-shell .t11-hao-donut {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  flex: none;
+}
+
+body.t11-shell .t11-hao-donut svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+body.t11-shell .t11-hao-track {
+  stroke: color-mix(in srgb, var(--stn-static-white) 12%, transparent);
+}
+
+body.t11-shell .t11-hao-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+body.t11-shell .t11-hao-center strong {
+  font-size: 19px;
+  line-height: 1.05;
+  font-weight: 800;
+  color: var(--stn-static-white);
+  font-variant-numeric: tabular-nums;
+}
+
+body.t11-shell .t11-hao-center strong.is-crit { color: var(--stn-critical); }
+body.t11-shell .t11-hao-center strong.is-maj  { color: var(--stn-major); }
+body.t11-shell .t11-hao-center strong.is-min  { color: var(--stn-minor); }
+body.t11-shell .t11-hao-center strong.is-wrn  { color: var(--stn-warning); }
+
+body.t11-shell .t11-hao-center span {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--stn-static-white) 64%, transparent);
+  margin-top: 2px;
+}
+
+body.t11-shell .t11-hao-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+body.t11-shell .t11-hao-row {
+  display: grid;
+  grid-template-columns: 7px 1fr auto 28px;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: var(--stn-radius-6);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--stn-static-white);
+  font-size: 11px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+
+body.t11-shell .t11-hao-row:hover {
+  background: color-mix(in srgb, var(--stn-static-white) 10%, transparent);
+}
+
+body.t11-shell .t11-hao-row.is-selected {
+  background: color-mix(in srgb, var(--stn-cyan-400) 20%, transparent);
+  border-color: color-mix(in srgb, var(--stn-cyan-300) 44%, transparent);
+}
+
+body.t11-shell .t11-hao-row.is-dim {
+  opacity: 0.42;
+}
+
+body.t11-shell .t11-hao-row i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+body.t11-shell .t11-hao-row span {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--stn-static-white) 82%, transparent);
+}
+
+body.t11-shell .t11-hao-row b {
+  font-weight: 800;
+  color: var(--stn-static-white);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+body.t11-shell .t11-hao-row em {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--stn-static-white) 56%, transparent);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ---- 4-C. Full-Width Bottom Real-Time Fault Drawer (Type 6 Edge-to-Edge Table) ---- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-dgrid-full {
+  grid-template-columns: 1fr !important;
+  gap: 0 !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-dcol-full {
+  border-right: 0 !important;
+  padding-right: 0 !important;
+  width: 100%;
+}
+
+body.t11-shell .t11-dhead-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-ft-head,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-ft-row {
+  grid-template-columns: 88px 168px 110px 104px minmax(220px, 1fr) 82px !important;
+  gap: 12px !important;
+  align-items: center;
+}
+
+body.t11-shell .t11-ft-proj {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--stn-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-ns-full {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+}
+
 /* ---- 5. Responsive Tablet & Mobile (<= 1199px) ---- */
 @media (max-width: 1199px) {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-tree-pane {
@@ -792,5 +986,22 @@ body.t11-shell .t11-proj-empty {
 
   body.t11-shell .t11-scope-pill {
     display: none;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-ft-head,
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-ft-row {
+    grid-template-columns: 74px 90px minmax(120px, 1fr) 64px !important;
+    gap: 8px !important;
+  }
+
+  body.t11-shell .t11-ft-head > span:nth-child(2),
+  body.t11-shell .t11-ft-head > span:nth-child(4),
+  body.t11-shell .t11-ft-row .t11-ft-proj,
+  body.t11-shell .t11-ft-row .m {
+    display: none;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-ns-full {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }

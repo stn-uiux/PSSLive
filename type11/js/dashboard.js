@@ -399,38 +399,44 @@
 
     const sev = nh.sev || { critical: 0, major: 0, minor: 0, warning: 0 };
     const affectedTotal = (sev.critical || 0) + (sev.major || 0) + (sev.minor || 0) + (sev.warning || 0);
-    const ringR = 26;
-    const ringC = 2 * Math.PI * ringR;
-    const nonHealthyPct = Math.max(0, 100 - Number(healthyPct)).toFixed(2);
-    const segGap = 1.4;
-    const ringSpecs = [
-      { key: 'critical', cls: 't9-hr-crit', count: sev.critical || 0, min: 3.6 },
-      { key: 'major', cls: 't9-hr-maj', count: sev.major || 0, min: 3.2 },
-      { key: 'minor', cls: 't9-hr-min', count: sev.minor || 0, min: 3.2 },
-      { key: 'warning', cls: 't9-hr-wrn', count: sev.warning || 0, min: 4.0 }
-    ].filter((s) => s.count > 0);
-    ringSpecs.forEach((s) => {
-      s.arc = Math.max(s.min, (s.count / tot) * ringC);
-    });
-    const activeSegCount = ringSpecs.length;
-    const nonHealthyTotal =
-      ringSpecs.reduce((acc, s) => acc + s.arc, 0) + (activeSegCount > 0 ? segGap * (activeSegCount + 1) : 0);
-    const healthyArc = Math.max(0, ringC - nonHealthyTotal);
-    let cursorOffset = -(healthyArc + segGap);
-    const ringSevCircles = ringSpecs
-      .map((s) => {
-        const html =
-          '<circle class="' + s.cls + '" cx="32" cy="32" r="' + ringR +
-          '" fill="none" stroke-width="6.5" stroke-linecap="butt" transform="rotate(-90 32 32)" stroke-dasharray="' +
-          s.arc.toFixed(2) + ' ' + ringC.toFixed(2) + '" stroke-dashoffset="' + cursorOffset.toFixed(2) + '"/>';
-        cursorOffset -= s.arc + segGap;
-        return html;
+    const totalAlm = alm.rows.reduce((s, x) => s + x[1], 0) || 1;
+    const aoSevMeta = {
+      Critical: { cls: 'is-crit', token: 'var(--stn-critical)' },
+      Major: { cls: 'is-maj', token: 'var(--stn-major)' },
+      Minor: { cls: 'is-min', token: 'var(--stn-minor)' },
+      Warning: { cls: 'is-wrn', token: 'var(--stn-warning)' }
+    };
+    const aoItems = alm.rows.map(([k, v]) => ({
+      key: k,
+      val: v,
+      pct: Math.round((v / totalAlm) * 100),
+      ...(aoSevMeta[k] || { cls: 'is-wrn', token: 'var(--stn-warning)' })
+    }));
+    const aoR = 40;
+    const aoCx = 50;
+    const aoCy = 50;
+    const aoC = 2 * Math.PI * aoR;
+    const aoGap = 2.4;
+    let aoAcc = 0;
+    const activeAoSev = selSev ? aoItems.find((i) => i.key === selSev) : null;
+    const aoArcs = aoItems
+      .filter((i) => i.val > 0)
+      .map((it) => {
+        const seg = (it.val / totalAlm) * aoC;
+        const draw = Math.max(2, seg - aoGap);
+        const off = -aoAcc;
+        aoAcc += seg;
+        const isSel = selSev === it.key;
+        const isDim = selSev && !isSel;
+        return (
+          '<circle class="ao-arc ' + it.cls + (isSel ? ' is-selected' : '') + (isDim ? ' is-dim' : '') +
+          '" cx="' + aoCx + '" cy="' + aoCy + '" r="' + aoR + '" fill="none" stroke="' + it.token +
+          '" stroke-width="' + (isSel ? 12 : 10) + '" stroke-dasharray="' + draw.toFixed(2) + ' ' +
+          (aoC - draw).toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) +
+          '" data-ao-sev="' + esc(it.key) + '"><title>' + esc(it.key) + ': ' + it.val + '건 (' + it.pct + '%)</title></circle>'
+        );
       })
       .join('');
-    const ringTip =
-      '정상 ' + healthyPct + '% (' + fmtNum(nh.healthy) + ') · 비정상 ' + nonHealthyPct + '%' +
-      ' (Critical ' + sev.critical + ' · Major ' + sev.major + ' · Minor ' + sev.minor + ' · Warning ' + sev.warning +
-      (nh.unknown ? ' · 미확인 ' + nh.unknown : '') + ')';
 
     const rows = nh.resources
       .map((r) => {
@@ -505,26 +511,30 @@
       '</div>' +
       '</div>' +
 
-      '<div class="t10-hero-mid">' +
-      '<div class="t10-hero-ring" title="' + esc(ringTip) + '">' +
-      '<svg viewBox="0 0 64 64" aria-hidden="true">' +
-      '<circle class="t9-hr-bg" cx="32" cy="32" r="' + ringR + '" fill="none" stroke-width="6.5"/>' +
-      '<circle class="t9-hr-fg" cx="32" cy="32" r="' + ringR + '" fill="none" stroke-width="6.5" stroke-linecap="butt" transform="rotate(-90 32 32)" stroke-dasharray="' +
-      healthyArc.toFixed(2) + ' ' + ringC.toFixed(2) + '"/>' +
-      ringSevCircles +
+      '<div class="t10-hero-mid t11-hero-ao">' +
+      '<div class="t11-hao-head"><h4>Alarm Overview</h4><button type="button" class="t11-hao-link" data-dash="go" data-v="fm">전체 ↗</button></div>' +
+      '<div class="t11-hao-body">' +
+      '<div class="t11-hao-donut">' +
+      '<svg class="ao-donut" viewBox="0 0 100 100" role="img" aria-label="활성 알람 도넛">' +
+      '<circle class="t11-hao-track" cx="' + aoCx + '" cy="' + aoCy + '" r="' + aoR + '" fill="none" stroke-width="10"/>' +
+      '<g transform="rotate(-90 ' + aoCx + ' ' + aoCy + ')">' + aoArcs + '</g>' +
       '</svg>' +
+      '<div class="t11-hao-center">' +
+      '<strong class="' + (activeAoSev ? activeAoSev.cls : '') + '">' + fmtNum(activeAoSev ? activeAoSev.val : alm.total) + '</strong>' +
+      '<span>' + esc(activeAoSev ? activeAoSev.key : 'Alarms') + '</span>' +
       '</div>' +
-      '<div class="t10-hero-pct">' +
-      '<strong>' + healthyPct + '%</strong>' +
-      '<span>정상 대상 비율<br>제외: 유지보수 ' + nh.excluded.maintenance + ' · 미사용 ' + nh.excluded.unused + '</span>' +
       '</div>' +
-      '<div class="t10-hero-nums">' +
-      '<div><span>전체</span><b>' + fmtNum(nh.totalMonitored) + '</b></div>' +
-      '<div><span>정상</span><b>' + fmtNum(nh.healthy) + '</b></div>' +
-      '<div class="is-sev is-crit"><span><i class="t10-hn-dot"></i>Critical</span><b>' + sev.critical + '</b></div>' +
-      '<div class="is-sev is-maj"><span><i class="t10-hn-dot"></i>Major</span><b>' + sev.major + '</b></div>' +
-      '<div class="is-sev is-min"><span><i class="t10-hn-dot"></i>Minor</span><b>' + sev.minor + '</b></div>' +
-      '<div class="is-sev is-wrn"><span><i class="t10-hn-dot"></i>Warning</span><b>' + sev.warning + '</b></div>' +
+      '<div class="t11-hao-list">' +
+      aoItems
+        .map(
+          (it) =>
+            '<button type="button" class="t11-hao-row' + (selSev === it.key ? ' is-selected' : '') + (selSev && selSev !== it.key ? ' is-dim' : '') +
+            '" data-ao-sev="' + esc(it.key) + '">' +
+            '<i style="background:' + it.token + '"></i><span>' + esc(it.key) + '</span><b>' + fmtNum(it.val) + '</b><em>' + it.pct + '%</em>' +
+            '</button>'
+        )
+        .join('') +
+      '</div>' +
       '</div>' +
       '</div>' +
 
@@ -885,56 +895,18 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Bottom Collapsible Frosted Glass Analytics Drawer (Image 1 Bottom Panel)
+     4. Bottom Full-Width Collapsible Real-Time Fault Drawer (Type 6 Full-Width Table)
      ------------------------------------------------------------------------ */
   function renderBottomDrawer(D) {
-    const alm = D.cards.alm;
-    const hw = D.cards.hw;
-    const totalAlm = alm.rows.reduce((s, x) => s + x[1], 0) || 1;
     const selSev = uiState.selectedSev;
     const selNode = uiState.selectedNode;
 
     const sevMeta = {
-      Critical: { cls: 'is-crit', token: 'var(--stn-critical)', code: 'Alert' },
-      Major: { cls: 'is-maj', token: 'var(--stn-major)', code: 'Warn' },
-      Minor: { cls: 'is-min', token: 'var(--stn-minor)', code: 'Minor' },
-      Warning: { cls: 'is-wrn', token: 'var(--stn-warning)', code: 'Info' }
+      Critical: { cls: 'is-crit', code: 'Critical' },
+      Major: { cls: 'is-maj', code: 'Major' },
+      Minor: { cls: 'is-min', code: 'Minor' },
+      Warning: { cls: 'is-wrn', code: 'Warning' }
     };
-
-    const items = alm.rows.map(([k, v]) => ({
-      key: k,
-      val: v,
-      pct: Math.round((v / totalAlm) * 100),
-      ...(sevMeta[k] || { cls: 'is-wrn', token: 'var(--stn-warning)', code: k })
-    }));
-
-    /* SVG Donut */
-    const r = 46;
-    const cx = 60;
-    const cy = 60;
-    const C = 2 * Math.PI * r;
-    const gap = 2.6;
-    let acc = 0;
-    const activeSev = selSev ? items.find((i) => i.key === selSev) : null;
-
-    const arcs = items
-      .filter((i) => i.val > 0)
-      .map((it) => {
-        const seg = (it.val / totalAlm) * C;
-        const draw = Math.max(2, seg - gap);
-        const off = -acc;
-        acc += seg;
-        const isSel = selSev === it.key;
-        const isDim = selSev && !isSel;
-        return (
-          '<circle class="ao-arc ' + it.cls + (isSel ? ' is-selected' : '') + (isDim ? ' is-dim' : '') +
-          '" cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="' + it.token +
-          '" stroke-width="' + (isSel ? 15 : 12) + '" stroke-dasharray="' + draw.toFixed(2) + ' ' +
-          (C - draw).toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) +
-          '" data-ao-sev="' + esc(it.key) + '"><title>' + esc(it.key) + ': ' + it.val + '건 (' + it.pct + '%)</title></circle>'
-        );
-      })
-      .join('');
 
     /* Filtered Fault Rows */
     const allAlarms = D.recentAlarms || [];
@@ -953,7 +925,7 @@
     ];
 
     const statusGridHtml =
-      '<div class="t4-ns-mini">' +
+      '<div class="t4-ns-mini t11-ns-full">' +
       statusDefs
         .map((def) => {
           const c = D.cards[def.key];
@@ -977,82 +949,42 @@
         .join('') +
       '</div>';
 
-    /* Hardware Inventory */
-    const hwTot = hw.rows.reduce((s, x) => s + x[1], 0) || hw.total || 1;
-    const hwSegs = hw.rows
-      .map(([name, val], i) => '<div class="hw-seg s-' + ((i % 7) + 1) + '" style="flex:' + val + ' 1 0" data-hw-idx="' + i + '" title="' + esc(name) + ': ' + val + '개"></div>')
-      .join('');
-    const hwLegend = hw.rows
-      .map(
-        ([name, val], i) =>
-          '<div class="hw-item" data-hw-idx="' + i + '">' +
-          '<span class="hw-item-l"><i class="hw-dot s-' + ((i % 7) + 1) + '"></i><span class="hw-name">' + esc(name) + '</span></span>' +
-          '<span class="hw-item-r"><b>' + val + '</b><em>' + Math.round((val / hwTot) * 100) + '%</em></span>' +
-          '</div>'
-      )
-      .join('');
-
     return (
-      '<section class="t4-drawer' + (uiState.drawerOpen ? '' : ' is-collapsed') + '" aria-label="하단 실시간 분석 드로어">' +
-      '<button type="button" class="t4-drawer-handle" data-t4-toggle-drawer title="' + (uiState.drawerOpen ? '분석 드로어 접기' : '분석 드로어 펼치기') + '">' +
+      '<section class="t4-drawer t11-drawer-full' + (uiState.drawerOpen ? '' : ' is-collapsed') + '" aria-label="하단 실시간 장애 목록">' +
+      '<button type="button" class="t4-drawer-handle" data-t4-toggle-drawer title="' + (uiState.drawerOpen ? '장애 목록 접기' : '장애 목록 펼치기') + '">' +
       '<span class="t4-chev" aria-hidden="true">' + (uiState.drawerOpen ? ICONS.chevD : ICONS.chevU) + '</span>' +
-      (uiState.drawerOpen ? '' : '<span class="t4-handle-lbl">Alarm Overview · 실시간 장애 · Hardware Inventory 펼치기</span>') +
+      (uiState.drawerOpen ? '' : '<span class="t4-handle-lbl">실시간 장애 (' + filteredAlarms.length + ') · Network &amp; Service 펼치기</span>') +
       '</button>' +
 
-      '<div class="t4-drawer-grid">' +
-      /* Col 1: Alarm Overview Donut + Severity Pills */
-      '<div class="t4-dcol t4-dcol-alm">' +
-      '<div class="t4-dhead"><h4>Alarm Overview</h4><button type="button" class="dp-link" data-dash="go" data-v="fm">전체 ↗</button></div>' +
-      '<div class="t4-alm-wrap">' +
-      '<div class="t4-donut-box">' +
-      '<svg class="ao-donut" viewBox="0 0 120 120" role="img" aria-label="활성 알람 도넛">' +
-      '<circle class="ao-track" cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke-width="12"/>' +
-      '<g transform="rotate(-90 ' + cx + ' ' + cy + ')">' + arcs + '</g>' +
-      '</svg>' +
-      '<div class="ao-center">' +
-      '<strong class="t4-dnum' + (activeSev ? ' ' + activeSev.cls : '') + '">' + (activeSev ? activeSev.val : alm.total) + '</strong>' +
-      '<span class="t4-dlbl">' + esc(activeSev ? activeSev.key : 'Alarms') + '</span>' +
-      '</div>' +
-      '</div>' +
-      '<div class="t4-sev-list">' +
-      items
-        .map(
-          (it) =>
-            '<button type="button" class="t4-sev-row' + (selSev === it.key ? ' is-selected' : '') + (selSev && selSev !== it.key ? ' is-dim' : '') +
-            '" data-ao-sev="' + esc(it.key) + '">' +
-            '<i style="background:' + it.token + '"></i><span>' + esc(it.key) + '</span><b>' + it.val + '</b><em>' + it.pct + '%</em>' +
-            '</button>'
-        )
-        .join('') +
-      '</div>' +
-      '</div>' +
-      '</div>' +
-
-      /* Col 2: Borderless Real-Time Fault Table ↔ Network & Service Status (Image 1 Service Overview Style) */
-      '<div class="t4-dcol t4-dcol-mid">' +
+      '<div class="t4-drawer-grid t11-dgrid-full">' +
+      '<div class="t4-dcol t4-dcol-mid t11-dcol-full">' +
       '<div class="t4-dhead">' +
       '<div class="t4-dtab-group" role="tablist">' +
       '<button type="button" role="tab" class="t4-dtab" data-t4-dtab="faults" aria-selected="' + (uiState.drawerTab === 'faults' ? 'true' : 'false') + '">실시간 장애 (' + filteredAlarms.length + ')</button>' +
       '<button type="button" role="tab" class="t4-dtab" data-t4-dtab="status" aria-selected="' + (uiState.drawerTab === 'status' ? 'true' : 'false') + '">Network &amp; Service (4)</button>' +
       '</div>' +
+      '<div class="t11-dhead-right">' +
       (selSev || selNode
         ? '<button type="button" class="nh-clear-filter" data-t4-clear-all>필터 해제 ✕</button>'
-        : '<span class="t4-dhint">도넛·노드 클릭 시 자동 필터</span>') +
+        : '<span class="t4-dhint">좌측 Alarm Overview 도넛·노드 클릭 시 자동 필터</span>') +
+      '<button type="button" class="dp-link" data-dash="go" data-v="fm">전체 ↗</button>' +
+      '</div>' +
       '</div>' +
       (uiState.drawerTab === 'faults'
-        ? '<div class="t4-fault-table">' +
-          '<div class="t4-ft-head"><span>Node</span><span>Port</span><span>Description</span><span>Status</span><span>Time</span></div>' +
+        ? '<div class="t4-fault-table t11-fault-table">' +
+          '<div class="t4-ft-head t11-ft-head"><span>Severity</span><span>사업</span><span>Node</span><span>Port</span><span>Description</span><span>Time</span></div>' +
           '<div class="t4-ft-body">' +
           (filteredAlarms.length
             ? filteredAlarms
                 .map((a) => {
                   const sm = sevMeta[a.sev] || { cls: 'is-wrn', code: a.sev };
                   return (
-                    '<button type="button" class="t4-ft-row" data-dash="go" data-v="fm">' +
+                    '<button type="button" class="t4-ft-row t11-ft-row" data-dash="go" data-v="fm">' +
+                    '<span class="t4-pill-sev ' + sm.cls + '">' + esc(sm.code) + '</span>' +
+                    '<span class="t11-ft-proj">' + esc(a.project || '-') + '</span>' +
                     '<b>' + esc(a.node) + '</b>' +
                     '<span class="m">' + esc(a.port) + '</span>' +
                     '<span class="t4-ft-desc">' + esc(a.desc) + '</span>' +
-                    '<span class="t4-pill-sev ' + sm.cls + '">' + esc(sm.code) + '</span>' +
                     '<span class="t4-ft-tm">' + esc(a.time) + '</span>' +
                     '</button>'
                   );
@@ -1061,13 +993,6 @@
             : '<div class="t4-ft-empty">선택한 조건에 해당하는 경보가 없습니다.</div>') +
           '</div></div>'
         : statusGridHtml) +
-      '</div>' +
-
-      /* Col 3: Hardware Inventory */
-      '<div class="t4-dcol t4-dcol-hw hw-card">' +
-      '<div class="t4-dhead"><h4>Hardware Inventory</h4><button type="button" class="dp-link" data-dash="go" data-v="hwinv">' + hw.total + '개 ↗</button></div>' +
-      '<div class="hw-bar">' + hwSegs + '</div>' +
-      '<div class="t4-hw-legend">' + hwLegend + '</div>' +
       '</div>' +
       '</div>' +
       '</section>'
