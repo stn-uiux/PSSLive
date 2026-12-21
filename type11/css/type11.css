@@ -1292,6 +1292,15 @@ body.t11-shell .t11-ft-proj {
   stroke: var(--stn-cyan-500) !important;
 }
 
+/* Match OSNR Legend Dots to Working (Cyan) & Protection (Violet) Stroke Tokens */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-osnr-pill.is-w i {
+  background: var(--stn-routing-working-stroke) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-osnr-pill.is-p i {
+  background: var(--stn-routing-protection-stroke) !important;
+}
+
 /* ---- 5. Responsive Tablet & Mobile (<= 1199px) ---- */
 @media (max-width: 1199px) {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-tree-pane {
