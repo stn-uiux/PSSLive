@@ -1301,6 +1301,31 @@ body.t11-shell .t11-ft-proj {
   background: var(--stn-routing-protection-stroke) !important;
 }
 
+/* Fault Management Table 4-Severity Pills (Exact STN Token Match) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .pill.t11-sev-crit {
+  background: var(--stn-severity-critical-bg) !important;
+  border: 1px solid var(--stn-severity-critical-border) !important;
+  color: var(--stn-critical) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .pill.t11-sev-maj {
+  background: var(--stn-severity-major-bg) !important;
+  border: 1px solid var(--stn-severity-major-border) !important;
+  color: var(--stn-major) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .pill.t11-sev-min {
+  background: var(--stn-severity-minor-bg) !important;
+  border: 1px solid var(--stn-severity-minor-border) !important;
+  color: var(--stn-minor) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .pill.t11-sev-wrn {
+  background: var(--stn-severity-warning-bg) !important;
+  border: 1px solid var(--stn-severity-warning-border) !important;
+  color: var(--stn-warning) !important;
+}
+
 /* ---- 5. Responsive Tablet & Mobile (<= 1199px) ---- */
 @media (max-width: 1199px) {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-tree-pane {

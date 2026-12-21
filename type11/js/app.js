@@ -180,7 +180,7 @@
           .map(
             ([sev, nd, pt, cond, desc, tm]) =>
               '<tr><td><span class="pill ' +
-              (sev === 'CRITICAL' ? 'crit' : sev === 'MAJOR' ? 'warn' : 'ok') +
+              (sev === 'CRITICAL' ? 't11-sev-crit' : sev === 'MAJOR' ? 't11-sev-maj' : sev === 'MINOR' ? 't11-sev-min' : 't11-sev-wrn') +
               '">' +
               sev +
               '</span></td><td><b>' +
