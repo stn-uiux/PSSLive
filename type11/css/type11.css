@@ -440,19 +440,6 @@ body.t11-shell .t11-tr-item.is-active {
   font-weight: 700;
 }
 
-body.t11-shell .t11-tr-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex: none;
-}
-
-body.t11-shell .t11-tr-dot.is-critical { background: var(--stn-critical); }
-body.t11-shell .t11-tr-dot.is-major    { background: var(--stn-major); }
-body.t11-shell .t11-tr-dot.is-minor    { background: var(--stn-minor); }
-body.t11-shell .t11-tr-dot.is-warning  { background: var(--stn-warning); }
-body.t11-shell .t11-tr-dot.is-healthy  { background: var(--stn-grade-normal); }
-
 body.t11-shell .t11-tr-name {
   flex: 1 1 auto;
   min-width: 0;

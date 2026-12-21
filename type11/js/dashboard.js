@@ -603,7 +603,6 @@
                   return (
                     '<button type="button" class="t11-tr-item' + (active ? ' is-active' : '') +
                     '" data-t11-select-proj="' + esc(p.id) + '" title="' + esc(p.code + ' · ' + p.name + ' (' + p.carrier + ')') + '">' +
-                    '<i class="t11-tr-dot is-' + p.highestSev + '"></i>' +
                     '<span class="t11-tr-name">' + esc(p.name) + '</span>' +
                     sevBadge(p) +
                     '</button>'
