@@ -464,7 +464,7 @@
   --stn-routing-card-passive-bg: var(--stn-gray-50);
   --stn-routing-card-border: var(--stn-gray-150);
   --stn-routing-working-stroke: var(--stn-cyan-400);
-  --stn-routing-protection-stroke: var(--stn-purple-400);
+  --stn-routing-protection-stroke: var(--stn-violet-300);
   --stn-routing-fiber-stroke: var(--stn-green-400);
   --stn-routing-port-bg: var(--stn-green-400);
   --stn-routing-port-border: var(--stn-static-white);
@@ -641,7 +641,7 @@
   --stn-routing-card-passive-bg: var(--stn-navy-800);
   --stn-routing-card-border: color-mix(in srgb, var(--stn-ice-rim) 22%, transparent);
   --stn-routing-working-stroke: var(--stn-cyan-350);
-  --stn-routing-protection-stroke: var(--stn-purple-300);
+  --stn-routing-protection-stroke: var(--stn-violet-300);
   --stn-routing-fiber-stroke: var(--stn-green-350);
   --stn-routing-port-bg: var(--stn-green-350);
   --stn-routing-port-border: var(--stn-navy-900);
