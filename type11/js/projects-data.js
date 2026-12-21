@@ -63,8 +63,12 @@
   function buildTopology(bp) {
     const [, , , , , carrier, , nodeA, nodeB, ilaA, ilaB, ilaC, cr, mj, mn, wr] = bp;
     const has5 = !!ilaC;
-    const hasCrit = cr > 0;
-    const hasWarn = mj + mn + wr > 0;
+    const crA = Math.ceil(cr / 2);
+    const crB = Math.floor(cr / 2);
+    const hasCritA = crA > 0;
+    const hasCritB = crB > 0;
+    const hasWarnB = mn > 0 || (has5 ? Math.ceil(wr / 2) > 0 : wr > 0);
+    const hasWarnC = has5 && Math.floor(wr / 2) > 0;
 
     const nodes = [
       {
@@ -72,8 +76,8 @@
         model: 'PSS-32',
         role: 'Terminal · ' + carrier.split(' ').pop(),
         tone: 'terminal',
-        badge: hasCrit ? 'CR ' + Math.max(1, Math.ceil(cr / 2)) : mj > 0 ? 'MJ ' + mj : '정상',
-        badgeCls: hasCrit ? 'is-crit' : mj > 0 ? 'is-warn' : 'is-ok',
+        badge: hasCritA ? 'CR ' + crA : '정상',
+        badgeCls: hasCritA ? 'is-crit' : 'is-ok',
         x: 36,
         y: 112,
         pathRole: 'both',
@@ -81,8 +85,8 @@
           { name: 'OPS85 · 1/10', meta: carrier, state: 'ok' },
           {
             name: 'S6AD600E · 1/16',
-            meta: hasCrit ? '모듈 미완료 (CR)' : '광신호 정상',
-            state: hasCrit ? 'crit' : 'ok'
+            meta: hasCritA ? '모듈 미완료 (CR)' : '광신호 정상',
+            state: hasCritA ? 'crit' : 'ok'
           },
           {
             name: 'IR9 · 1/2 · 1/6',
@@ -96,7 +100,7 @@
         model: 'PSS-16',
         role: 'Working Amp',
         tone: 'working',
-        badge: mj > 0 ? 'MJ ' + Math.max(1, Math.ceil(mj / 2)) : '정상',
+        badge: mj > 0 ? 'MJ ' + mj : '정상',
         badgeCls: mj > 0 ? 'is-warn' : 'is-ok',
         x: 426,
         y: 26,
@@ -115,14 +119,14 @@
           model: 'PSS-16',
           role: 'Protection Amp',
           tone: 'prot',
-          badge: hasWarn ? '광파워 주의' : '정상',
-          badgeCls: hasWarn ? 'is-warn' : 'is-ok',
+          badge: hasWarnB ? '광파워 주의' : '정상',
+          badgeCls: hasWarnB ? 'is-warn' : 'is-ok',
           x: 318,
           y: 234,
           pathRole: 'P',
           modules: [
-            { name: 'AHPHG · 1/3', meta: 'LINE -14.2 dBm', state: hasWarn ? 'warn' : 'ok' },
-            { name: 'AHPHG · 1/2', meta: hasWarn ? 'PWRADJ +2.7dB' : 'Margin +0.2 dB', state: hasWarn ? 'warn' : 'ok' }
+            { name: 'AHPHG · 1/3', meta: 'LINE -14.2 dBm', state: hasWarnB ? 'warn' : 'ok' },
+            { name: 'AHPHG · 1/2', meta: hasWarnB ? 'PWRADJ +2.7dB' : 'Margin +0.2 dB', state: hasWarnB ? 'warn' : 'ok' }
           ]
         },
         {
@@ -130,13 +134,13 @@
           model: 'PSS-16',
           role: 'Protection Amp',
           tone: 'prot',
-          badge: mn + wr > 2 ? '광파워 주의' : '정상',
-          badgeCls: mn + wr > 2 ? 'is-warn' : 'is-ok',
+          badge: hasWarnC ? '광파워 주의' : '정상',
+          badgeCls: hasWarnC ? 'is-warn' : 'is-ok',
           x: 562,
           y: 234,
           pathRole: 'P',
           modules: [
-            { name: 'AHPHG · 1/3', meta: 'LINE -12.3 dBm', state: mn + wr > 2 ? 'warn' : 'ok' },
+            { name: 'AHPHG · 1/3', meta: 'LINE -12.3 dBm', state: hasWarnC ? 'warn' : 'ok' },
             { name: 'AHPHG · 1/2', meta: 'Margin -1.8 dB', state: 'ok' }
           ]
         }
@@ -147,14 +151,14 @@
         model: 'PSS-16',
         role: 'Protection Amp',
         tone: 'prot',
-        badge: hasWarn ? '광파워 주의' : '정상',
-        badgeCls: hasWarn ? 'is-warn' : 'is-ok',
+        badge: hasWarnB ? '광파워 주의' : '정상',
+        badgeCls: hasWarnB ? 'is-warn' : 'is-ok',
         x: 426,
         y: 234,
         pathRole: 'P',
         modules: [
-          { name: 'AHPHG · 1/3', meta: 'LINE -13.6 dBm', state: hasWarn ? 'warn' : 'ok' },
-          { name: 'AHPHG · 1/2', meta: hasWarn ? 'PWRADJ +1.9dB' : 'LINE -1.1 dBm', state: 'ok' }
+          { name: 'AHPHG · 1/3', meta: 'LINE -13.6 dBm', state: hasWarnB ? 'warn' : 'ok' },
+          { name: 'AHPHG · 1/2', meta: hasWarnB ? 'PWRADJ +1.9dB' : 'LINE -1.1 dBm', state: 'ok' }
         ]
       });
     }
@@ -164,8 +168,8 @@
       model: 'PSS-32',
       role: 'Terminal · ' + carrier.split(' ').pop(),
       tone: 'terminal',
-      badge: cr > 1 ? 'CR ' + Math.floor(cr / 2) : '정상',
-      badgeCls: cr > 1 ? 'is-crit' : 'is-ok',
+      badge: hasCritB ? 'CR ' + crB : '정상',
+      badgeCls: hasCritB ? 'is-crit' : 'is-ok',
       x: 816,
       y: 112,
       pathRole: 'both',
@@ -180,6 +184,7 @@
       ]
     });
 
+    const hasWarn = mj + mn + wr > 0;
     const spans = has5
       ? [
           { id: 'w1', from: nodeA, to: ilaA, leg: 'W', d: 'M 244 172 H 340 V 96 H 426', p1: [244, 172], p2: [426, 96], label: '30 km · 13.0/15.2 dB', lx: 334, ly: 82 },
@@ -275,22 +280,59 @@
       }
     ];
 
-    // Project-specific real-time alarms
+    // Project-specific real-time alarms — exact 1:1 count match with node badges (CR/MJ/MN/WR)
     const recentAlarms = [];
     const baseMin = 58 - (idx % 12);
-    const fmtT = (sec) => '11:' + String(baseMin).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
-    if (cr > 0) {
-      recentAlarms.push({ sev: 'Critical', node: nodeA, port: '1/16/C6', desc: 'Pluggable Module missing (' + carrier + ')', time: fmtT(12), project: name, projectId: id });
-      if (cr > 1) recentAlarms.push({ sev: 'Critical', node: nodeB, port: '1/16/C6', desc: 'Loss of Signal — Client Port Down', time: fmtT(10), project: name, projectId: id });
+    const fmtT = (sec) => '11:' + String(baseMin).padStart(2, '0') + ':' + String(((sec % 60) + 60) % 60).padStart(2, '0');
+    const crPorts = ['1/16/C6', '1/34/C6', '1/10/C2', '1/18/C4', '1/22/C1'];
+    const crDescs = [
+      'Pluggable Module missing (' + carrier + ')',
+      'Loss of Signal — Client Port Down',
+      'Client Optical Input Fail (LOS)',
+      'Transponder Line Module Fault',
+      'Protection Client Link Down'
+    ];
+    const mjPorts = ['1/3/LINE', '1/2/LINE', '1/4/LINEIN'];
+    const mjDescs = [
+      'Indicates a OPRH tidemark Threshold Crossed',
+      'Optical Amplifier Gain Tilt Exceeded',
+      'Working Span Attenuation High'
+    ];
+    const mnPorts = ['1/2/LINE', '1/3/LINE', '1/1/LINEOUT'];
+    const mnDescs = [
+      'Pre-FEC Signal Degrade Threshold Near',
+      'Optical Input Power Low Warning',
+      'OSNR Margin Degrade Notice'
+    ];
+    const wrPorts = ['1/2/LINE', '1/3/LINE', '1/2/LINEIN', '1/4/LINEOUT'];
+    const wrDescs = [
+      'Power Adjustment Required (Span Loss +2.4dB)',
+      'SNMP Trap Poll Latency Notice',
+      'Span Tilt Optimization Recommended',
+      'Optical Power Margin Below Target'
+    ];
+
+    const crA = Math.ceil(cr / 2);
+    const crB = Math.floor(cr / 2);
+    for (let i = 0; i < crA; i++) {
+      recentAlarms.push({ sev: 'Critical', node: nodeA, port: crPorts[i % crPorts.length], desc: crDescs[i % crDescs.length], time: fmtT(52 - i * 4), project: name, projectId: id });
     }
-    if (mj > 0) {
-      recentAlarms.push({ sev: 'Major', node: ilaA, port: '1/3/LINE', desc: 'Indicates a OPRH tidemark Threshold Crossed', time: fmtT(41), project: name, projectId: id });
+    for (let i = 0; i < crB; i++) {
+      recentAlarms.push({ sev: 'Critical', node: nodeB, port: crPorts[(i + 1) % crPorts.length], desc: crDescs[(i + 1) % crDescs.length], time: fmtT(48 - i * 4), project: name, projectId: id });
     }
-    if (mn > 0) {
-      recentAlarms.push({ sev: 'Minor', node: ilaB, port: '1/2/LINE', desc: 'Pre-FEC Signal Degrade Threshold Near', time: fmtT(33), project: name, projectId: id });
+    for (let i = 0; i < mj; i++) {
+      recentAlarms.push({ sev: 'Major', node: ilaA, port: mjPorts[i % mjPorts.length], desc: mjDescs[i % mjDescs.length], time: fmtT(41 - i * 3), project: name, projectId: id });
     }
-    if (wr > 0) {
-      recentAlarms.push({ sev: 'Warning', node: ilaC || ilaB, port: '1/2/LINE', desc: 'Power Adjustment Required (Span Loss +2.4dB)', time: fmtT(22), project: name, projectId: id });
+    for (let i = 0; i < mn; i++) {
+      recentAlarms.push({ sev: 'Minor', node: ilaB, port: mnPorts[i % mnPorts.length], desc: mnDescs[i % mnDescs.length], time: fmtT(33 - i * 2), project: name, projectId: id });
+    }
+    const wrB = ilaC ? Math.ceil(wr / 2) : wr;
+    const wrC = ilaC ? Math.floor(wr / 2) : 0;
+    for (let i = 0; i < wrB; i++) {
+      recentAlarms.push({ sev: 'Warning', node: ilaB, port: wrPorts[i % wrPorts.length], desc: wrDescs[i % wrDescs.length], time: fmtT(24 - i * 2), project: name, projectId: id });
+    }
+    for (let i = 0; i < wrC; i++) {
+      recentAlarms.push({ sev: 'Warning', node: ilaC, port: wrPorts[(i + 1) % wrPorts.length], desc: wrDescs[(i + 1) % wrDescs.length], time: fmtT(20 - i * 2), project: name, projectId: id });
     }
 
     // Hardware distribution
@@ -544,7 +586,7 @@
         summary,
         updatedAt: '오전 11:59:43',
         skinCol: ['#6d8dff', '#3bb8dc', '#9b8cf0', '#2fbf9f', '#a6cf5a', '#ffd977', '#e2474b'],
-        recentAlarms: recentAlarms.slice(0, 24),
+        recentAlarms,
         networkHealth: {
           totalMonitored,
           healthy,
