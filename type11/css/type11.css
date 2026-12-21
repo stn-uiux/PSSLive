@@ -1226,6 +1226,72 @@ body.t11-shell .t11-ft-proj {
   gap: 10px !important;
 }
 
+/* ---- 4-D. Topology Nodes: Situational Semantic Colors (No --stn-obsidian) ---- */
+/* Critical Node (CR) -> Red */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-st-crit {
+  border-color: color-mix(in srgb, var(--stn-critical) 48%, var(--stn-glass-border)) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-st-crit::before {
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--stn-critical) 26%, transparent) 0%, transparent 72%) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node-corner.is-st-crit {
+  background: var(--stn-critical) !important;
+  color: var(--stn-static-white) !important;
+}
+
+/* Warning / Major Node (MJ / 광파워 주의) -> Amber/Orange */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-st-warn {
+  border-color: color-mix(in srgb, var(--stn-major) 48%, var(--stn-glass-border)) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-st-warn::before {
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--stn-major) 26%, transparent) 0%, transparent 72%) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node-corner.is-st-warn {
+  background: var(--stn-major) !important;
+  color: var(--stn-static-white) !important;
+}
+
+/* Healthy Terminal Node -> Green (Normal) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-terminal.is-st-ok {
+  border-color: color-mix(in srgb, var(--stn-grade-normal) 46%, var(--stn-glass-border)) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-terminal.is-st-ok::before {
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--stn-grade-normal) 24%, transparent) 0%, transparent 72%) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node-corner.is-terminal.is-st-ok {
+  background: var(--stn-grade-normal) !important;
+  color: var(--stn-static-white) !important;
+}
+
+/* Healthy Working Amp -> Working Blue */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-working.is-st-ok {
+  border-color: color-mix(in srgb, var(--stn-routing-working-stroke) 50%, var(--stn-glass-border)) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-working.is-st-ok::before {
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--stn-routing-working-stroke) 26%, transparent) 0%, transparent 72%) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node-corner.is-working.is-st-ok {
+  background: var(--stn-routing-working-stroke) !important;
+  color: var(--stn-static-white) !important;
+}
+
+/* Healthy Protection Amp -> Protection Purple */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-prot.is-st-ok {
+  border-color: color-mix(in srgb, var(--stn-routing-protection-stroke) 50%, var(--stn-glass-border)) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-prot.is-st-ok::before {
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--stn-routing-protection-stroke) 26%, transparent) 0%, transparent 72%) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node-corner.is-prot.is-st-ok {
+  background: var(--stn-routing-protection-stroke) !important;
+  color: var(--stn-static-white) !important;
+}
+
+/* Minimap Terminal Node -> Cyan instead of Obsidian */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .rd-mm-node.is-terminal {
+  stroke: var(--stn-cyan-500) !important;
+}
+
 /* ---- 5. Responsive Tablet & Mobile (<= 1199px) ---- */
 @media (max-width: 1199px) {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-tree-pane {

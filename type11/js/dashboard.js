@@ -801,13 +801,15 @@
         (pf === 'alert' && nd.pathRole === 'W');
       const isSelected = selNode === nd.id;
       const dimBySel = selNode && !isSelected;
+      const stateCls =
+        nd.badgeCls === 'is-crit' ? 'is-st-crit' : nd.badgeCls === 'is-warn' ? 'is-st-warn' : 'is-st-ok';
 
       return (
-        '<div class="t4-node is-' + nd.tone +
+        '<div class="t4-node is-' + nd.tone + ' ' + stateCls +
         (isSelected ? ' is-selected' : '') +
         (!matchSearch || dimByPath || dimBySel ? ' is-dim' : '') +
         '" style="left:' + nd.x + 'px;top:' + nd.y + 'px" data-t4-node="' + esc(nd.id) + '" role="button" tabindex="0">' +
-        '<span class="t4-node-corner is-' + nd.tone +
+        '<span class="t4-node-corner is-' + nd.tone + ' ' + stateCls +
         '" title="' + esc(nd.tone === 'terminal' ? '종단 ROADM 노드' : nd.tone === 'working' ? 'Working 경로 광증폭기' : 'Protection 경로 광증폭기') +
         '" aria-hidden="true">' +
         (nd.tone === 'terminal' ? ICONS.terminal : ICONS.amp) +
