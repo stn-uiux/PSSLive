@@ -864,7 +864,9 @@
           k +
           '" title="카드 닫기" aria-label="' +
           esc(tabTitle) +
-          ' 카드 닫기">×</span>' +
+          ' 카드 닫기">' +
+          (window.STNIcon ? window.STNIcon.html('lucide:x', { size: 12, strokeWidth: 2.3 }) : '×') +
+          '</span>' +
           '</button>'
         );
       })
@@ -1278,7 +1280,9 @@
       (state.split && state.split.right
         ? '<button type="button" class="deck-card-ov" data-split-swap title="좌·우 화면 바꾸기">⇄</button>'
         : '') +
-      '<button type="button" class="deck-card-close" data-split-close="' + side + '" title="이 분할 패널 닫기" aria-label="분할 패널 닫기">×</button>' +
+      '<button type="button" class="deck-card-close" data-split-close="' + side + '" title="이 분할 패널 닫기" aria-label="분할 패널 닫기">' +
+      (window.STNIcon ? window.STNIcon.html('lucide:x', { size: 15, strokeWidth: 2.1 }) : '×') +
+      '</button>' +
       '</div>';
 
     const pickBtn = head.querySelector('[data-split-pick]');
@@ -1335,7 +1339,9 @@
       '<strong class="deck-card-title">새 분할 뷰 — 화면 선택</strong>' +
       '</div>' +
       '<div class="deck-card-actions">' +
-      '<button type="button" class="deck-card-close" title="분할 뷰 닫기" aria-label="분할 뷰 닫기">×</button>' +
+      '<button type="button" class="deck-card-close" title="분할 뷰 닫기" aria-label="분할 뷰 닫기">' +
+      (window.STNIcon ? window.STNIcon.html('lucide:x', { size: 15, strokeWidth: 2.1 }) : '×') +
+      '</button>' +
       '</div>';
     head.querySelector('.deck-card-close').addEventListener('click', () => exitSplit(leftKey));
 
@@ -1515,7 +1521,9 @@
       '<div class="deck-card-actions">' +
       '<span class="deck-swipe-hint">← 헤더 드래그 또는 화살표로 카드 넘기기 →</span>' +
       '<button type="button" class="deck-card-ov" title="카드 전체보기">⊞</button>' +
-      '<button type="button" class="deck-card-close" title="이 카드 닫기" aria-label="카드 닫기">×</button>' +
+      '<button type="button" class="deck-card-close" title="이 카드 닫기" aria-label="카드 닫기">' +
+      (window.STNIcon ? window.STNIcon.html('lucide:x', { size: 15, strokeWidth: 2.1 }) : '×') +
+      '</button>' +
       '</div>';
 
     head.querySelector('.deck-card-ov').addEventListener('click', () => setOverview(true));
@@ -1697,7 +1705,9 @@
           esc(k) +
           '" title="카드 닫기" aria-label="' +
           esc(meta.title) +
-          ' 닫기">×</button>' +
+          ' 닫기">' +
+          (window.STNIcon ? window.STNIcon.html('lucide:x', { size: 14, strokeWidth: 2.1 }) : '×') +
+          '</button>' +
           '</div>' +
           '<div class="ov-card-thumb" aria-hidden="true" inert><div class="ov-thumb-scale' +
           (k === 'dash' ? ' is-dash-preview' : '') +

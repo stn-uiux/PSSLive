@@ -1152,7 +1152,9 @@
           '<span class="t4-node-badge ' + esc(expandedNd.badgeCls) + '">' + esc(expandedNd.badge) + '</span>' +
           (card.compact
             ? ''
-            : '<button type="button" class="t11-nc-close" data-t4-node-clear title="노드 접기" aria-label="' + esc(expandedNd.id) + ' 상세 접기">×</button>') +
+            : '<button type="button" class="t11-nc-close" data-t4-node-clear title="노드 접기" aria-label="' + esc(expandedNd.id) + ' 상세 접기">' +
+              (window.STNIcon ? window.STNIcon.html('lucide:x', { size: 13, strokeWidth: 2.1 }) : '×') +
+              '</button>') +
           '</div>' +
           '<div class="t11-nc-body">' +
           '<div class="t11-np-sec">포트 · 모듈 상태</div>' +
@@ -1325,7 +1327,11 @@
       '<div class="t11-fault-search">' +
       '<span class="t11-fsrc-ico" aria-hidden="true">' + ICONS.search + '</span>' +
       '<input type="search" data-t11-fault-search value="' + esc(uiState.faultQuery) + '" placeholder="노드·포트·Condition·사업·내용 검색..." aria-label="장애 리스트 검색">' +
-      (uiState.faultQuery ? '<button type="button" class="t11-fsrc-clr" data-t11-fault-clear title="검색어 지우기" aria-label="검색어 지우기">×</button>' : '') +
+      (uiState.faultQuery
+        ? '<button type="button" class="t11-fsrc-clr" data-t11-fault-clear title="검색어 지우기" aria-label="검색어 지우기">' +
+          (window.STNIcon ? window.STNIcon.html('lucide:x', { size: 12, strokeWidth: 2.2 }) : '×') +
+          '</button>'
+        : '') +
       '</div>' +
       '<button type="button" class="dp-link" data-dash="go" data-v="fm">전체 ↗</button>' +
       '</div>' +
