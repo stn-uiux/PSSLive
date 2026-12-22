@@ -52,11 +52,13 @@
               <kbd class="t10-kbd" aria-hidden="true">Ctrl+K</kbd>
               <div class="t10-search-pop" id="t10SearchPop" role="listbox" hidden></div>
             </div>
-            <button class="btn topalm almflash" id="bLive" type="button"
-              title="등급별 현재 경보 수 — 누르면 Fault Management&#10;마지막 갱신 오후 12:03:31 · 15초마다 alm 조회 + SNMP Trap 즉시 반영"
-              data-sig="19,7,3,42">Alarms<span class="ac cr" title="Critical 19개">19</span><span class="ac mj"
-                title="Major 7개">7</span><span class="ac mn" title="Minor 3개">3</span><span class="ac wr"
-                title="Warning 42개">42</span></button>
+            <span class="t11-hdr-clock" id="t11TopClock" title="마지막 대시보드 갱신 시각"><i class="nh-live-dot" aria-hidden="true"></i><span id="t11TopTime">오전 11:59:43</span></span>
+            <button class="btn topalm almflash" id="bLive" type="button" aria-label="전체 23개 사업 글로벌 활성 장애"
+              title="전체 23개 사업 글로벌 활성 장애 (총 172건 · 사업 선택과 무관하게 전체 기준 유지)&#10;Critical 24 · Major 23 · Minor 32 · Warning 93&#10;누르면 Fault Management 열기"
+              data-sig="24,23,32,93"><span class="ac cr" title="Critical 24건 (전체 23개 사업)">24</span><span class="ac mj"
+                title="Major 23건 (전체 23개 사업)">23</span><span class="ac mn" title="Minor 32건 (전체 23개 사업)">32</span><span class="ac wr"
+                title="Warning 93건 (전체 23개 사업)">93</span></button>
+            <button type="button" class="t4-icon-circle t11-hdr-refresh" id="t11TopRefresh" title="대시보드 새로고침 (선택 사업·필터 유지)" aria-label="새로고침"><stn-icon name="lucide:refresh-cw" size="15"></stn-icon></button>
           </span>
           <button class="navbtn txt" id="bProj" type="button" hidden="" title="고객사 정보 · 장비 버전">R25.12</button>
           <button class="navbtn txt" id="bNews" type="button" title="현재 버전 20261204v37" hidden="">What's NEW</button>

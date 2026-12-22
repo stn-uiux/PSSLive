@@ -19,9 +19,9 @@
   }
 
   const VIEW_META = {
-    dash: { title: 'Dashboard', bc: 'Operate | Network Status', menu: 'operate', badge: '97.8% Healthy' },
+    dash: { title: 'Dashboard', bc: 'Operate | Network Status', menu: 'operate', badge: '' },
     scon: { title: 'Services', bc: 'Operate | Connections', menu: 'operate', badge: '1 Service' },
-    fm: { title: 'Fault Management', bc: 'Operate | Network Status', menu: 'operate', badge: '19 CR' },
+    fm: { title: 'Fault Management', bc: 'Operate | Network Status', menu: 'operate', badge: '24 CR' },
     nodes: { title: 'Nodes', bc: 'Operate | Network Equipment', menu: 'operate', badge: '5 NEs' },
     pcon: { title: 'Physical Connections', bc: 'Operate | Connections', menu: 'operate', badge: '6 Spans' },
     icon: { title: 'Infrastructure Connections', bc: 'Operate | Connections', menu: 'operate', badge: '4 OCh' },
@@ -153,7 +153,8 @@
     overviewMode: 'grid', // 'grid' | 'radial'
     emptyFilter: 'all',   // 'all' | 'core' | 'conn' | 'equip'
     split: null,          // null | { left: string, right: string | null }
-    splitRatio: 0.5
+    splitRatio: 0.5,
+    returnTo: {}          // { [viewKey]: prevViewKey } to return to opener tab on close
   };
 
   /* ------------------------------------------------------------------------
@@ -161,40 +162,34 @@
      ------------------------------------------------------------------------ */
   function renderExtraView(key) {
     if (key === 'fm') {
-      const rows = [
-        ['CRITICAL', 'TEST-A', '1/16/C6', 'REPLUNITMISSMOD', 'Pluggable Module missing', '11:58:12'],
-        ['CRITICAL', 'TEST-B', '1/16/C6', 'REPLUNITMISSMOD', 'Pluggable Module missing', '11:58:10'],
-        ['CRITICAL', 'TEST-A', '1/34/C6', 'REPLUNITMISSMOD', 'Pluggable Module missing', '11:57:44'],
-        ['MAJOR', 'ILA-A', '1/3/LINE', 'OPRH-TIDE', 'Indicates a OPRH tidemark Threshold Crossing', '11:55:21'],
-        ['MAJOR', 'ILA-B', '1/2/LINE', 'PWRADJREQ', 'Power Adjustment Required', '11:52:09'],
-        ['MINOR', 'ILA-C', '1/3/LINE', 'OPRL-LOW', 'Optical Input Power Degrade Warning', '11:49:33'],
-        ['WARNING', 'TEST-B', '1/2/LINEIN', 'SYNC-INFO', 'SNMP Trap Polling Active (15s)', '11:45:02']
-      ];
+      const globalScope = window.PSS_PROJECTS && window.PSS_PROJECTS.getGlobalAggregate ? window.PSS_PROJECTS.getGlobalAggregate() : null;
+      const list = (globalScope && globalScope.dashboard && globalScope.dashboard.recentAlarms) || [];
+      const counts = window.PSS_PROJECTS && window.PSS_PROJECTS.countAlarmsBySeverity
+        ? window.PSS_PROJECTS.countAlarmsBySeverity(list)
+        : { Critical: 0, Major: 0, Minor: 0, Warning: 0, total: list.length };
       return (
         '<div class="cn">' +
-        '<div class="dashh"><b>Fault Management</b><span class="note" style="margin:0">실시간 경보 · Critical 19 · Major 7 · Minor 3 · Warning 42 (총 71개)</span></div>' +
+        '<div class="dashh"><b>Fault Management</b><span class="note" style="margin:0">실시간 장애 · Critical ' +
+        counts.Critical + ' · Major ' + counts.Major + ' · Minor ' + counts.Minor + ' · Warning ' + counts.Warning +
+        ' (총 ' + counts.total + '건)</span></div>' +
         '<div class="cntw"><table class="cnt"><thead><tr>' +
-        '<th>Severity</th><th>Node</th><th>Port</th><th>Condition</th><th>Description</th><th>Time</th>' +
+        '<th>Severity</th><th>사업</th><th>Node</th><th>Port</th><th>Condition</th><th>Description</th><th>Time</th>' +
         '</tr></thead><tbody>' +
-        rows
-          .map(
-            ([sev, nd, pt, cond, desc, tm]) =>
-              '<tr><td><span class="pill ' +
-              (sev === 'CRITICAL' ? 't11-sev-crit' : sev === 'MAJOR' ? 't11-sev-maj' : sev === 'MINOR' ? 't11-sev-min' : 't11-sev-wrn') +
-              '">' +
-              sev +
-              '</span></td><td><b>' +
-              nd +
-              '</b></td><td class="m">' +
-              pt +
-              '</td><td class="m">' +
-              cond +
-              '</td><td>' +
-              desc +
-              '</td><td class="m">' +
-              tm +
-              '</td></tr>'
-          )
+        list
+          .map((a) => {
+            const sevUp = String(a.sev || '').toUpperCase();
+            const pillCls =
+              a.sev === 'Critical' ? 't11-sev-crit' : a.sev === 'Major' ? 't11-sev-maj' : a.sev === 'Minor' ? 't11-sev-min' : 't11-sev-wrn';
+            return (
+              '<tr><td><span class="pill ' + pillCls + '">' + esc(sevUp) + '</span></td>' +
+              '<td>' + esc(a.project || '-') + '</td>' +
+              '<td><b>' + esc(a.node) + '</b></td>' +
+              '<td class="m">' + esc(a.port) + '</td>' +
+              '<td class="m">' + esc(a.cond || '—') + '</td>' +
+              '<td>' + esc(a.desc) + '</td>' +
+              '<td class="m">' + esc(a.time) + '</td></tr>'
+            );
+          })
           .join('') +
         '</tbody></table></div></div>'
       );
@@ -403,9 +398,33 @@
   /* ------------------------------------------------------------------------
      Unified Left Rail & Mobile Dock Mega-Menu
      ------------------------------------------------------------------------ */
+  function hideMegaPills() {
+    const mega = $('mega');
+    if (!mega) return;
+    mega.querySelectorAll('.t11-mega-hl').forEach((hl) => {
+      hl.style.opacity = '0';
+    });
+  }
+
+  function moveMegaPill(mi) {
+    if (!mi) return;
+    const pane = mi.closest('.mpane');
+    const hl = pane && pane.querySelector('.t11-mega-hl');
+    if (!pane || !hl) return;
+    const pr = pane.getBoundingClientRect();
+    const ir = mi.getBoundingClientRect();
+    const left = Math.round(ir.left - pr.left + pane.scrollLeft);
+    const top = Math.round(ir.top - pr.top + pane.scrollTop);
+    hl.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0)';
+    hl.style.width = Math.round(ir.width) + 'px';
+    hl.style.height = Math.round(ir.height) + 'px';
+    hl.style.opacity = '1';
+  }
+
   function closeMega() {
     const mega = $('mega');
     if (mega) {
+      hideMegaPills();
       mega.hidden = true;
       delete mega.dataset.mpActive;
     }
@@ -491,6 +510,15 @@
 
     const ico = (name, sw) => (window.STNIcon ? window.STNIcon.html(name, { strokeWidth: sw || 1.95 }) : '');
     const icoStar = ico('lucide:star', 2);
+
+    // 0) Sliding hover/focus glass pill per .mpane
+    mega.querySelectorAll('.mpane').forEach((pane) => {
+      if (pane.querySelector('.t11-mega-hl')) return;
+      const hl = document.createElement('div');
+      hl.className = 't11-mega-hl';
+      hl.setAttribute('aria-hidden', 'true');
+      pane.insertBefore(hl, pane.firstChild);
+    });
 
     // 1) Semantic section heading icons (replaces generic 4-square ::before mask)
     mega.querySelectorAll('.mpane h5').forEach((h5) => {
@@ -663,6 +691,7 @@
     rail.className = 't4-rail';
     rail.setAttribute('aria-label', '주 메뉴 및 즐겨찾기');
     rail.innerHTML =
+      '<div class="t11-rail-hl" aria-hidden="true"></div>' +
       '<div class="t4-rail-group is-menus" role="group" aria-label="주 메뉴">' +
       menus
         .map(
@@ -721,6 +750,25 @@
       } else {
         openView(k);
       }
+    });
+
+    rail.addEventListener('mouseover', (e) => {
+      const btn = e.target.closest('.t4-rail-btn');
+      const hl = rail.querySelector('.t11-rail-hl');
+      if (!btn || !hl) return;
+      const rr = rail.getBoundingClientRect();
+      const br = btn.getBoundingClientRect();
+      hl.style.transform = 'translate3d(' + Math.round(br.left - rr.left) + 'px,' + Math.round(br.top - rr.top) + 'px,0)';
+      hl.style.width = Math.round(br.width) + 'px';
+      hl.style.height = Math.round(br.height) + 'px';
+      hl.style.borderRadius = btn.classList.contains('is-menu') ? 'var(--stn-radius-12)' : 'var(--stn-radius-circle)';
+      const hide = btn.classList.contains('is-active') || btn.getAttribute('aria-expanded') === 'true';
+      hl.style.opacity = hide ? '0' : '1';
+    });
+
+    rail.addEventListener('mouseleave', () => {
+      const hl = rail.querySelector('.t11-rail-hl');
+      if (hl) hl.style.opacity = '0';
     });
 
     document.body.appendChild(rail);
@@ -860,11 +908,14 @@
       pillsEl.scrollLeft = prevScroll;
       const activeTab = pillsEl.querySelector('[role="tab"].vt[aria-selected="true"]');
       if (activeTab && pillsEl.scrollWidth > pillsEl.clientWidth + 2) {
+        const pr = pillsEl.getBoundingClientRect();
+        const tr = activeTab.getBoundingClientRect();
+        const tabLeft = tr.left - pr.left + pillsEl.scrollLeft;
         const target = Math.max(
           0,
           Math.min(
             pillsEl.scrollWidth - pillsEl.clientWidth,
-            activeTab.offsetLeft - (pillsEl.clientWidth - activeTab.offsetWidth) / 2
+            tabLeft - (pillsEl.clientWidth - tr.width) / 2
           )
         );
         requestAnimationFrame(() => {
@@ -1069,7 +1120,10 @@
     if (state.split) {
       if (state.split.left === key || state.split.right === key) {
         state.split = null;
-        state.currentView = key;
+        if (state.currentView && state.currentView !== key) {
+      state.returnTo[key] = state.currentView;
+    }
+    state.currentView = key;
         renderView();
         toast('분할 뷰를 해제했습니다.');
         return;
@@ -1086,7 +1140,10 @@
       renderView();
       toast('분할 뷰: ' + (VIEW_META[state.split.left]?.title || state.split.left) + ' | ' + (VIEW_META[key]?.title || key));
     } else {
-      state.currentView = key;
+      if (state.currentView && state.currentView !== key) {
+      state.returnTo[key] = state.currentView;
+    }
+    state.currentView = key;
       state.split = { left: key, right: null };
       state.splitRatio = 0.5;
       renderView();
@@ -1483,8 +1540,46 @@
   }
 
   /* ------------------------------------------------------------------------
-     Card Overview Overlay (Win+Tab Grid ↔ Radial Center-Outward Burst)
+     Card Overview Overlay (Fixed Win+Tab Grid with True-Ratio Scaled Previews)
      ------------------------------------------------------------------------ */
+  function sanitizePreviewHtml(html, prefix) {
+    if (!html) return '';
+    const ids = new Set();
+    let out = String(html).replace(/\bid="([^"]+)"/g, (_, id) => {
+      ids.add(id);
+      return 'id="' + prefix + '-' + id + '"';
+    });
+    ids.forEach((id) => {
+      const safe = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      out = out
+        .replace(new RegExp('url\\(#' + safe + '\\)', 'g'), 'url(#' + prefix + '-' + id + ')')
+        .replace(new RegExp('(aria-controls|aria-labelledby|for)="' + safe + '"', 'g'), '$1="' + prefix + '-' + id + '"');
+    });
+    return out.replace(/\btabindex="0"/g, 'tabindex="-1"');
+  }
+
+  function getOverviewStageMetrics() {
+    const viewEl = $('view');
+    const rect = viewEl && viewEl.getBoundingClientRect ? viewEl.getBoundingClientRect() : null;
+    const winW = window.innerWidth || 1440;
+    const winH = window.innerHeight || 860;
+    const stageW = Math.max(1320, Math.round((rect && rect.width > 600 ? rect.width : winW - 96)));
+    const stageH = Math.max(720, Math.round((rect && rect.height > 400 ? rect.height : winH - 96)));
+    return { stageW, stageH };
+  }
+
+  function getOverviewBadge(key, meta) {
+    if (key === 'dash') {
+      if (window.PSSDashboard && window.PSSDashboard.getActiveAlarmTotal) {
+        return '장애 ' + window.PSSDashboard.getActiveAlarmTotal() + '건';
+      }
+      const g = window.PSS_PROJECTS && window.PSS_PROJECTS.getGlobalAggregate ? window.PSS_PROJECTS.getGlobalAggregate() : null;
+      const tot = g && g.dashboard && g.dashboard.recentAlarms ? g.dashboard.recentAlarms.length : 0;
+      return '장애 ' + tot + '건';
+    }
+    return (meta && meta.badge) || '';
+  }
+
   function ensureOverviewEl() {
     let ov = $('cardOverview');
     if (ov) return ov;
@@ -1498,10 +1593,6 @@
     ov.innerHTML =
       '<div class="ov-bar">' +
       '<div class="ov-title"><strong>열린 카드 전체보기</strong><span class="ov-sub" id="ovCount"></span></div>' +
-      '<div class="ov-modes" role="tablist" aria-label="배치 방식">' +
-      '<button type="button" role="tab" class="ov-mode" data-ovmode="grid" aria-selected="true">⊞ 바둑판 (Win+Tab)</button>' +
-      '<button type="button" role="tab" class="ov-mode" data-ovmode="radial" aria-selected="false">✦ 중심 확산</button>' +
-      '</div>' +
       '<button type="button" class="btn ov-close" id="ovClose">닫기 (ESC)</button>' +
       '</div>' +
       '<div class="ov-canvas" id="ovCanvas"></div>';
@@ -1509,12 +1600,6 @@
     ov.addEventListener('click', (e) => {
       if (e.target === ov || e.target.id === 'ovCanvas') {
         setOverview(false);
-        return;
-      }
-      const modeBtn = e.target.closest('[data-ovmode]');
-      if (modeBtn) {
-        state.overviewMode = modeBtn.dataset.ovmode;
-        renderOverview();
         return;
       }
       if (e.target.closest('#ovClose')) {
@@ -1540,52 +1625,24 @@
     return ov;
   }
 
-  function computeRadialOffsets(keys, activeKey, W, H) {
-    const isTablet = window.innerWidth <= 1199;
-    const cardW = isTablet ? 236 : 284;
-    const cardH = isTablet ? 162 : 188;
-    const rx = Math.max(150, Math.min(W / 2 - cardW / 2 - 28, isTablet ? 290 : 410));
-    const ry = Math.max(110, Math.min(H / 2 - cardH / 2 - 22, isTablet ? 155 : 194));
-
-    const others = keys.filter((k) => k !== activeKey);
-    const n = others.length;
-    const map = {};
-
-    if (n === 0) {
-      map[activeKey] = { x: 0, y: 0, rot: 0, center: true };
-      return map;
-    }
-
-    if (n === 1) {
-      map[activeKey] = { x: -rx * 0.48, y: 0, rot: -2, center: true };
-      map[others[0]] = { x: rx * 0.48, y: 0, rot: 2, center: false };
-      return map;
-    }
-
-    map[activeKey] = { x: 0, y: 0, rot: 0, center: true };
-
-    if (n === 2) {
-      map[others[0]] = { x: -rx * 0.9, y: 14, rot: -4, center: false };
-      map[others[1]] = { x: rx * 0.9, y: 14, rot: 4, center: false };
-    } else if (n === 3) {
-      map[others[0]] = { x: -rx * 0.92, y: -ry * 0.44, rot: -4, center: false };
-      map[others[1]] = { x: rx * 0.92, y: -ry * 0.44, rot: 4, center: false };
-      map[others[2]] = { x: 0, y: ry * 0.96, rot: 0, center: false };
-    } else if (n === 4) {
-      map[others[0]] = { x: -rx * 0.94, y: -ry * 0.78, rot: -4, center: false };
-      map[others[1]] = { x: rx * 0.94, y: -ry * 0.78, rot: 4, center: false };
-      map[others[2]] = { x: -rx * 0.94, y: ry * 0.78, rot: 3, center: false };
-      map[others[3]] = { x: rx * 0.94, y: ry * 0.78, rot: -3, center: false };
-    } else {
-      others.forEach((k, i) => {
-        const ang = -Math.PI / 2 + (2 * Math.PI * i) / n;
-        const x = Math.cos(ang) * rx;
-        const y = Math.sin(ang) * ry;
-        const rot = Math.round((x / rx) * 5);
-        map[k] = { x, y, rot, center: false };
-      });
-    }
-    return map;
+  function syncOverviewThumbScales() {
+    const ov = $('cardOverview');
+    if (!ov || ov.hidden) return;
+    const { stageW } = getOverviewStageMetrics();
+    ov.querySelectorAll('.ov-card-thumb').forEach((thumb) => {
+      const inner = thumb.querySelector('.ov-thumb-scale');
+      if (!inner) return;
+      // Use untransformed clientWidth/clientHeight so stnOvPop/hover scale animations never shrink the computed ratio
+      const tw = thumb.clientWidth;
+      const th = thumb.clientHeight;
+      if (!tw || !th) return;
+      const w = stageW;
+      const scale = tw / w;
+      const h = Math.max(560, Math.round(th / scale));
+      inner.style.width = w + 'px';
+      inner.style.height = h + 'px';
+      inner.style.transform = 'scale(' + scale.toFixed(4) + ')';
+    });
   }
 
   function renderOverview() {
@@ -1594,48 +1651,38 @@
     const countEl = $('ovCount');
     if (!canvas) return;
 
-    ov.dataset.layout = state.overviewMode;
-    ov.querySelectorAll('[data-ovmode]').forEach((b) => {
-      b.setAttribute('aria-selected', b.dataset.ovmode === state.overviewMode ? 'true' : 'false');
-    });
+    // Always fixed to Win+Tab grid mode regardless of any prior setting
+    state.overviewMode = 'grid';
+    ov.dataset.layout = 'grid';
     if (countEl) {
       countEl.textContent = state.openTabs.length + '개 카드 열림 · 클릭하면 해당 카드로 전환';
     }
 
-    const rect = canvas.getBoundingClientRect();
-    const W = rect.width || window.innerWidth - 48;
-    const H = rect.height || Math.max(460, window.innerHeight - 190);
-    const isMobile = window.innerWidth <= 767;
-    const radialPos =
-      state.overviewMode === 'radial' && !isMobile
-        ? computeRadialOffsets(state.openTabs, state.currentView, W, H)
-        : null;
+    const { stageW, stageH } = getOverviewStageMetrics();
 
     canvas.innerHTML = state.openTabs
       .map((k, idx) => {
         const meta = VIEW_META[k] || { title: k, bc: 'Operate' };
         const isActive = k === state.currentView;
-        const pos = radialPos && radialPos[k];
-        const styleAttr = pos
-          ? ' style="--ov-x:' +
-          Math.round(pos.x) +
-          'px;--ov-y:' +
-          Math.round(pos.y) +
-          'px;--ov-rot:' +
-          pos.rot +
-          'deg;--ov-delay:' +
-          idx * 35 +
-          'ms"'
-          : ' style="--ov-delay:' + idx * 35 + 'ms"';
+        const badgeText = getOverviewBadge(k, meta);
+        const rawHtml =
+          k === 'dash' && window.PSSDashboard && window.PSSDashboard.viewDash
+            ? window.PSSDashboard.viewDash(window.PSS_MOCK && window.PSS_MOCK.dashboard && window.PSS_MOCK.dashboard.updatedAt, {
+                preview: true,
+                stageW,
+                stageH
+              })
+            : renderViewContent(k);
+        const safeHtml = sanitizePreviewHtml(rawHtml, 'ov-' + k + '-' + idx);
 
         return (
           '<div class="ov-card' +
           (isActive ? ' is-current' : '') +
           '" role="button" tabindex="0" data-ovkey="' +
           esc(k) +
-          '"' +
-          styleAttr +
-          '>' +
+          '" style="--ov-delay:' +
+          idx * 35 +
+          'ms">' +
           '<div class="ov-card-head">' +
           '<span class="ov-card-idx">' +
           (idx + 1) +
@@ -1643,22 +1690,53 @@
           '<span class="ov-card-name">' +
           esc(meta.title) +
           '</span>' +
-          '<span class="ov-card-badge">' +
-          esc(meta.badge || '') +
-          '</span>' +
+          (badgeText ? '<span class="ov-card-badge">' + esc(badgeText) + '</span>' : '') +
           '<button type="button" class="ov-card-x" data-ovclose="' +
           esc(k) +
           '" title="카드 닫기" aria-label="' +
           esc(meta.title) +
           ' 닫기">×</button>' +
           '</div>' +
-          '<div class="ov-card-thumb"><div class="ov-thumb-scale">' +
-          renderViewContent(k) +
+          '<div class="ov-card-thumb" aria-hidden="true" inert><div class="ov-thumb-scale' +
+          (k === 'dash' ? ' is-dash-preview' : '') +
+          '" data-ov-dash="' +
+          (k === 'dash' ? '1' : '0') +
+          '" style="width:' +
+          stageW +
+          'px;height:' +
+          stageH +
+          'px">' +
+          safeHtml +
           '</div></div>' +
           '</div>'
         );
       })
       .join('');
+
+    requestAnimationFrame(() => syncOverviewThumbScales());
+  }
+
+  if (!window.__t11OvResizeBound) {
+    window.__t11OvResizeBound = true;
+    window.addEventListener('resize', () => {
+      if (state.overviewOpen) syncOverviewThumbScales();
+    });
+    // One-shot spring icon pop on hover for Left Rail, Mobile Dock, and Project Tiles (submenu icons stay fixed)
+    document.addEventListener('pointerover', (e) => {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const host =
+        e.target && e.target.closest
+          ? e.target.closest('#t4Rail .t4-rail-btn, #mbar .dock-ico-btn, .t11-proj-tile')
+          : null;
+      if (!host) return;
+      if (e.relatedTarget && host.contains(e.relatedTarget)) return;
+      const ico = host.querySelector('.t11-pt-ico, svg');
+      if (!ico) return;
+      ico.classList.remove('t11-pop');
+      void ico.offsetWidth;
+      ico.classList.add('t11-pop');
+      ico.addEventListener('animationend', () => ico.classList.remove('t11-pop'), { once: true });
+    });
   }
 
   function setOverview(open) {
@@ -1694,6 +1772,9 @@
     if (state.split && state.split.left !== key && state.split.right !== key) {
       state.split = null;
     }
+    if (state.currentView && state.currentView !== key) {
+      state.returnTo[key] = state.currentView;
+    }
     state.currentView = key;
     closeMega();
     closeTabMenu();
@@ -1720,8 +1801,13 @@
         renderView();
         return;
       }
+      const returnTarget = state.returnTo[key];
+      delete state.returnTo[key];
       if (state.currentView === key) {
-        state.currentView = state.openTabs[Math.max(0, idx - 1)];
+        state.currentView =
+          returnTarget && state.openTabs.includes(returnTarget)
+            ? returnTarget
+            : state.openTabs[Math.max(0, idx - 1)];
       }
       renderView();
     }
@@ -1836,6 +1922,18 @@
             closeMega();
             toast('Type 4 공간형 관제 데모 환경입니다.');
           }
+        });
+        mega.addEventListener('mouseover', (e) => {
+          const mi = e.target.closest('.mi');
+          if (mi) moveMegaPill(mi);
+        });
+        mega.addEventListener('focusin', (e) => {
+          const mi = e.target.closest('.mi');
+          if (mi) moveMegaPill(mi);
+        });
+        mega.addEventListener('mouseleave', hideMegaPills);
+        mega.addEventListener('focusout', (e) => {
+          if (!e.relatedTarget || !mega.contains(e.relatedTarget)) hideMegaPills();
         });
         mega.addEventListener('keydown', (e) => {
           const pinBtn = e.target.closest('.mi-pin[data-pin-view]');
@@ -2137,6 +2235,15 @@
           e.preventDefault();
           openTabContextMenu(tabBtn.dataset.v, e.clientX, e.clientY);
         });
+
+        vtabs.addEventListener('wheel', (e) => {
+          const pillsEl = e.target.closest('.deck-pills');
+          if (!pillsEl || pillsEl.scrollWidth <= pillsEl.clientWidth + 2) return;
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.preventDefault();
+            pillsEl.scrollLeft += e.deltaY;
+          }
+        }, { passive: false });
       }
 
       document.addEventListener('click', (e) => {

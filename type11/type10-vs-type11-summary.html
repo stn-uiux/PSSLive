@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSS Live Type 11 변경 정리 — [20261218 ROADM] 회의 반영 &amp; Type 10 비교</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/stn-tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--stn-elevation-surface-0);
+      background-image: var(--stn-gradient-l0-background);
+      background-attachment: fixed;
+      color: var(--stn-text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Top Header */
+    .hero {
+      position: relative;
+      padding: 26px 28px;
+      border-radius: var(--stn-radius-12);
+      background: var(--stn-obsidian);
+      color: var(--stn-static-white);
+      box-shadow: var(--stn-shadow-3);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 55% 80% at 92% 10%, color-mix(in srgb, var(--stn-cyan-400) 24%, transparent), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero > * { position: relative; z-index: 1; }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--stn-cyan-300);
+      margin-bottom: 8px;
+    }
+
+    .hero-eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--stn-grade-normal);
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 13.5px;
+      color: color-mix(in srgb, var(--stn-static-white) 78%, transparent);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: var(--stn-radius-circle);
+      border: 1px solid color-mix(in srgb, var(--stn-static-white) 24%, transparent);
+      background: color-mix(in srgb, var(--stn-static-white) 10%, transparent);
+      color: var(--stn-static-white);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+
+    .hbtn:hover {
+      background: color-mix(in srgb, var(--stn-static-white) 20%, transparent);
+      border-color: var(--stn-cyan-300);
+    }
+
+    .hbtn.primary {
+      height: 44px;
+      padding: 0 22px;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      background: var(--stn-secondary);
+      border-color: var(--stn-secondary);
+      color: var(--stn-static-white);
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--stn-secondary) 42%, transparent);
+    }
+
+    .hbtn.primary:hover {
+      background: color-mix(in srgb, var(--stn-secondary) 88%, var(--stn-static-white));
+      border-color: var(--stn-cyan-300);
+      transform: translateY(-1px);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .kpi {
+      padding: 15px 16px;
+      border-radius: var(--stn-radius-12);
+      background: color-mix(in srgb, var(--stn-elevation-surface-2) 84%, transparent);
+      border: 1px solid var(--stn-glass-border-outer);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--stn-shadow-1);
+    }
+
+    .kpi-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--stn-text-tertiary);
+    }
+
+    .kpi-val {
+      margin-top: 4px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--stn-text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--stn-text-secondary);
+    }
+
+    /* Anchor Tabs */
+    .sec-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 22px 0 8px;
+    }
+
+    .sec-nav a {
+      padding: 6px 13px;
+      border-radius: var(--stn-radius-circle);
+      background: var(--stn-glass-pill-bg);
+      border: 1px solid var(--stn-glass-border-outer);
+      color: var(--stn-text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+
+    .sec-nav a:hover {
+      border-color: var(--stn-secondary);
+      color: var(--stn-text-primary);
+    }
+
+    /* Section Header */
+    .sec {
+      margin-top: 26px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .sec-head span {
+      font-size: 12px;
+      color: var(--stn-text-tertiary);
+      font-weight: 600;
+    }
+
+    /* Meeting Checklist Cards */
+    .req-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .req-card {
+      padding: 16px 18px;
+      border-radius: var(--stn-radius-12);
+      background: color-mix(in srgb, var(--stn-elevation-surface-2) 86%, transparent);
+      border: 1px solid var(--stn-glass-border-outer);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--stn-shadow-1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .req-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .req-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--stn-text-primary);
+    }
+
+    .req-num i {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--stn-radius-8);
+      background: color-mix(in srgb, var(--stn-secondary) 14%, transparent);
+      color: var(--stn-secondary);
+      font-style: normal;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: var(--stn-radius-circle);
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge.done {
+      background: color-mix(in srgb, var(--stn-grade-normal) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--stn-grade-normal) 34%, transparent);
+      color: var(--stn-grade-normal);
+    }
+
+    .badge.note {
+      background: var(--stn-severity-major-bg);
+      border: 1px solid var(--stn-severity-major-border);
+      color: var(--stn-major);
+    }
+
+    .req-orig {
+      font-size: 12px;
+      color: var(--stn-text-tertiary);
+      padding: 6px 9px;
+      border-radius: var(--stn-radius-8);
+      background: color-mix(in srgb, var(--stn-elevation-surface-0) 75%, transparent);
+      border: 1px solid var(--stn-divider-border);
+    }
+
+    .req-apply {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: var(--stn-text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .req-apply b {
+      color: var(--stn-text-primary);
+      font-weight: 700;
+    }
+
+    /* Comparison Table */
+    .tbl-box {
+      border-radius: var(--stn-radius-12);
+      background: color-mix(in srgb, var(--stn-elevation-surface-2) 88%, transparent);
+      border: 1px solid var(--stn-glass-border-outer);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--stn-shadow-1);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 780px;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--stn-text-secondary);
+      background: color-mix(in srgb, var(--stn-elevation-surface-1) 92%, transparent);
+      border-bottom: 1px solid var(--stn-divider-border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--stn-divider-border);
+      vertical-align: top;
+      color: var(--stn-text-secondary);
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+
+    tbody tr:hover td {
+      background: color-mix(in srgb, var(--stn-secondary) 5%, transparent);
+    }
+
+    .col-area {
+      font-weight: 800;
+      color: var(--stn-text-primary);
+      white-space: nowrap;
+      width: 170px;
+    }
+
+    .col-t10 {
+      width: 31%;
+      color: var(--stn-text-tertiary);
+    }
+
+    .col-t11 {
+      color: var(--stn-text-primary);
+    }
+
+    .col-t11 b {
+      color: var(--stn-text-primary);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: var(--stn-radius-6);
+      background: color-mix(in srgb, var(--stn-secondary) 11%, transparent);
+      color: var(--stn-text-primary);
+    }
+
+    /* Polish Cards */
+    .polish-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .polish-card {
+      padding: 15px 16px;
+      border-radius: var(--stn-radius-12);
+      background: color-mix(in srgb, var(--stn-elevation-surface-2) 86%, transparent);
+      border: 1px solid var(--stn-glass-border-outer);
+      box-shadow: var(--stn-shadow-1);
+    }
+
+    .polish-card h3 {
+      margin: 0 0 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--stn-text-primary);
+    }
+
+    .polish-card p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--stn-text-secondary);
+    }
+
+    /* Footer */
+    .foot {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--stn-divider-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--stn-text-tertiary);
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .req-grid { grid-template-columns: 1fr; }
+      .polish-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 16px 12px 44px; }
+      .hero { padding: 18px; }
+      .hero h1 { font-size: 19px; }
+    }
+
+    @media print {
+      body { background: #fff !important; }
+      .hero-actions, .sec-nav { display: none !important; }
+      .req-card, .tbl-box, .polish-card, .kpi { box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Top Executive Summary Banner -->
+    <header class="hero">
+      <div>
+        <div class="hero-eyebrow"><span class="dot"></span>PSS Live · Type 10 → Type 11 변경 리포트</div>
+        <h1>[20261218 ROADM] 회의 반영 내용 &amp; Type 10 대비 변경점</h1>
+        <p>Type 10(Executive Command Flow)을 기준으로 2026.12.18 ROADM 회의 8대 요구사항과 실화면 피드백을 반영한 Type 11 최종 정리서</p>
+      </div>
+      <div class="hero-actions">
+        <a class="hbtn primary" href="index.html">Type 11 열기 ↗</a>
+        <a class="hbtn" href="../type10/index.html">Type 10 비교 ↗</a>
+        <button type="button" class="hbtn" id="themeBtn" aria-pressed="false">다크 모드</button>
+      </div>
+    </header>
+
+    <!-- Summary KPIs -->
+    <section class="kpi-grid" aria-label="핵심 요약">
+      <div class="kpi">
+        <div class="kpi-lbl">회의 요구사항 반영</div>
+        <div class="kpi-val">8 / 8 완료</div>
+        <div class="kpi-sub">즐겨찾기 DB 저장만 추후 확정</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">관제 범위 확장</div>
+        <div class="kpi-val">23개 사업 · 4개 권역</div>
+        <div class="kpi-sub">전체 사업 ↔ 개별 사업 드릴다운</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">단일 장애 집계 통일</div>
+        <div class="kpi-val">172건 (24·23·32·93)</div>
+        <div class="kpi-sub">헤더·도넛·트리·카드·테이블 100% 일치</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">디자인 토큰 &amp; 곡률</div>
+        <div class="kpi-val">STN 100% · 12px</div>
+        <div class="kpi-sub">원시 색상 0건 · 오프라인 Lucide 아이콘</div>
+      </div>
+    </section>
+
+    <nav class="sec-nav" aria-label="문서 바로가기">
+      <a href="#sec-meeting">1. 회의록 8대 요구사항 반영 현황</a>
+      <a href="#sec-diff">2. Type 10 vs Type 11 상세 비교</a>
+      <a href="#sec-polish">3. 실화면 피드백 추가 고도화</a>
+    </nav>
+
+    <!-- Section 1: 20261218 ROADM Meeting Requirements -->
+    <section class="sec" id="sec-meeting">
+      <div class="sec-head">
+        <h2>1. [20261218 ROADM] 회의록 8대 요구사항 반영 현황</h2>
+        <span>기준 파일: <code>type11/index.html</code>, <code>js/projects-data.js</code>, <code>js/dashboard.js</code>, <code>js/app.js</code>, <code>css/type11.css</code></span>
+      </div>
+
+      <div class="req-grid">
+        <article class="req-card">
+          <div class="req-top">
+            <div class="req-num"><i>1</i>왼쪽 Health 위젯 → Alarm Overview로 채우기</div>
+            <span class="badge done">반영 완료</span>
+          </div>
+          <div class="req-orig">회의 내용: 왼쪽 위젯(health 위젯) 정상 대상 비율 부분은 빼고 alarm overview로 채우기</div>
+          <ul class="req-apply">
+            <li>기존 정상 비율(<code>97.8% Healthy</code> 등) 및 도넛 우측 요약 지표를 제거하고 <b>Alarm Overview 도넛 + 4등급 리스트(Critical / Major / Minor / Warning)</b>로 대체.</li>
+            <li><code>Monitored Objects</code> 총수는 위젯 제목 영역 하단에 통합 배치(사업 선택 시 해당 사업 수량으로 동기화).</li>
+            <li>4등급 리스트 간격을 조정해 하단 <code>By Resource Type</code> 4개 카드가 스크롤 없이 한눈에 노출되도록 최적화.</li>
+          </ul>
+        </article>
+
+        <article class="req-card">
+          <div class="req-top">
+            <div class="req-num"><i>2</i>좌측 메뉴 위치 확정 &amp; 즐겨찾기</div>
+            <span class="badge note">반영 (DB 추후 확인)</span>
+          </div>
+          <div class="req-orig">회의 내용: 메뉴 위치 왼쪽(확정), 즐겨찾기는 있으면 좋고(다만 DB적인 부분은 추후 확인)</div>
+          <ul class="req-apply">
+            <li>데스크톱 좌측 풀-하이트 세로 레일(<code>#t4Rail</code>) 확정: 상단 <b>DEP / OPS / ADM</b> 주 메뉴 + 중앙 즐겨찾기 슬롯(최대 7개) + 하단 테마·계정.</li>
+            <li>하위메뉴 레이어(<code>#mega</code>) 각 항목의 <b>★ 핀 버튼</b>으로 즐겨찾기 추가/해제 및 초기화 지원.</li>
+            <li>현재는 <code>localStorage</code> 임시 저장으로 동작하며, 백엔드 <b>DB 영구 저장 연동은 추후 확정</b> 예정.</li>
+          </ul>
+        </article>
+
+        <article class="req-card">
+          <div class="req-top">
+            <div class="req-num"><i>3</i>미니멀 플로우 시안 + 이그제큐티브 망도</div>
+            <span class="badge done">반영 완료</span>
+          </div>
+          <div class="req-orig">회의 내용: '미니멀 플로우' 시안에 망도는 '이그제큐티브' 시안으로</div>
+          <ul class="req-apply">
+            <li>Type 10의 개방형 단일 탑바 + 미니멀 플로우 셸 구조를 유지하면서, 개별 사업 진입 시 <b>Type 6/이그제큐티브 스타일 미니멀 광장비 아이콘 망도</b>를 적용.</li>
+            <li>종단 ROADM(<code>PSS-32</code>)·중앙 Working ILA(<code>PSS-16</code> 네이비+시안 강조)·Protect ILA 아이콘 노드와 Working(시안 실선) / Protection(점선) / 광파워 주의(주황) 선로 구성.</li>
+          </ul>
+        </article>
+
+        <article class="req-card">
+          <div class="req-top">
+            <div class="req-num"><i>4</i>Hardware Inventory 삭제</div>
+            <span class="badge done">반영 완료</span>
+          </div>
+          <div class="req-orig">회의 내용: hardware inventory 는 삭제</div>
+          <ul class="req-apply">
+            <li>좌측 네이비 위젯 및 하단 드로어에서 <code>Hardware Inventory</code> 영역을 완전 제거.</li>
+            <li>하단 드로어의 <code>Network &amp; Service</code> 전환 탭도 제거해 실시간 장애 목록 단독 집중 구조로 단순화.</li>
+          </ul>
+        </article>
+
+        <article class="req-card">
+          <div class="req-top">
+            <div class="req-num"><i>5</i>하단 실시간 장애 단독 표출 + 검색·버튼 필터</div>
+            <span class="badge done">반영 완료</span>
+          </div>
+          <div class="req-orig">회의 내용: 실시간 장애 현황 알람만 하단 표출 — 검색바 추가, Critical/Major 복수 선택 및 Condition: LOS 필터링</div>
+          <ul class="req-apply">
+            <li>하단 전체 폭을 <b>실시간 장애 테이블 단독</b>으로 구성(상단 그립 핸들 드래그로 높이 조절 가능).</li>
+            <li><b>등급 버튼 복수 선택(OR)</b>: <code>Critical</code>·<code>Major</code>·<code>Minor</code>·<code>Warning</code> 조합 가능(예: Critical+Major만 보기).</li>
+            <li><b><code>Condition: LOS</code> 토글(AND)</b> + <b>실시간 검색바(AND)</b> + 필터 적용 시 <code>X / Y건</code> 표기 및 <code>초기화</code> 버튼 제공.</li>
+          </ul>
+        </article>
+
+        <article class="req-card">
+          <div class="req-top">
+            <div class="req-num"><i>6</i>최초 전체 사업 아이콘 화면 → 개별 사업 연동</div>
+            <span class="badge done">반영 완료</span>
+          </div>
+          <div class="req-orig">회의 내용: 최초 화면은 전체 사업 아이콘 표출 → 개별 사업 클릭 시 화면 전체(요약·망도·실시간 장애)가 해당 사업 기준으로 전환</div>
+          <ul class="req-apply">
+            <li>최초 진입 시 연결선 없는 <b>23개 사업 아이콘 카드 그리드</b>(상태 필터 · 정렬 드롭다운 포함)를 표출.</li>
+            <li>사업 카드 또는 트리 항목 클릭 시 <b>광 토폴로지 · 좌측 Alarm Overview · Monitored Objects · By Resource Type · 하단 실시간 장애 표</b>가 모두 해당 사업 데이터로 즉시 전환.</li>
+          </ul>
+        </article>
+
+        <article class="req-card">
+          <div class="req-top">
+            <div class="req-num"><i>7</i>망도 좌측 사업 트리 추가 + Health 위젯 폭 축소</div>
+            <span class="badge done">반영 완료</span>
+          </div>
+          <div class="req-orig">회의 내용: 토폴로지 왼쪽에 트리 추가, 왼쪽 위젯 가로 너비 축소, 트리 클릭으로 해당 사업 토폴로지 확인</div>
+          <ul class="req-apply">
+            <li>좌측 네이비 Hero 위젯 폭을 <b><code>320px</code>로 슬림화</b>하고, 바로 오른쪽에 <b><code>220px</code> 사업 목록 트리</b>를 상시 노출(4개 권역 아코디언 + 사업명·코드 검색).</li>
+            <li>트리 상단 <b><code>전체 사업 (23개)</code></b> 항목으로 전체 화면 복귀, 개별 사업 클릭 시 해당 사업 토폴로지로 즉시 전환.</li>
+          </ul>
+        </article>
+
+        <article class="req-card">
+          <div class="req-top">
+            <div class="req-num"><i>8</i>헤더 최상단 알람 = 전체 사업 글로벌 알람 고정</div>
+            <span class="badge done">반영 완료</span>
+          </div>
+          <div class="req-orig">회의 내용: 헤더 최상단 알람은 전체 사업의 글로벌 알람</div>
+          <ul class="req-apply">
+            <li>최상단 앱 헤더 우측 <code>#bLive</code> 알람 버튼은 개별 사업을 선택해도 항상 <b>전체 23개 사업 글로벌 합계(<code>24 / 23 / 32 / 93</code> = 총 172건)</b>를 유지.</li>
+            <li><code>#bLive</code> 클릭 시 전체 장애 목록(<code>Fault Management</code> 탭)으로 이동하며, 닫기(<code>×</code>) 시 직전 화면으로 복귀.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Detailed Comparison Table -->
+    <section class="sec" id="sec-diff">
+      <div class="sec-head">
+        <h2>2. Type 10 vs Type 11 영역별 상세 비교</h2>
+        <span>기준 비교 대상: <code>type10/</code> → <code>type11/</code></span>
+      </div>
+
+      <div class="tbl-box">
+        <table>
+          <thead>
+            <tr>
+              <th>영역</th>
+              <th>Type 10 (기존 기준안)</th>
+              <th>Type 11 (회의 반영 최종안)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-area">최상단 앱 헤더</td>
+              <td class="col-t10">
+                단일 망 기준 <code>#bLive</code> 알람.<br>
+                좁은 PC 폭에서 상단 탭명이 찌그러짐.<br>
+                모바일에서 로고·시계 순서 불일치.
+              </td>
+              <td class="col-t11">
+                통합검색 우측에 <b>갱신시각(<code>#t11TopClock</code>) → 글로벌 장애 <code>#bLive</code>(전사업 172건 고정, <code>Alarms</code> 빈 여백 제거) → 새로고침(<code>#t11TopRefresh</code>)</b> 배치.<br>
+                전 폭 <b>상단 탭 가로 스크롤 + 휠 스크롤</b> 지원, 모바일 <b>로고 최좌측 고정</b>(폰에서는 시계·새로고침 숨김).
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">좌측 레일 &amp; 하위메뉴</td>
+              <td class="col-t10">
+                좌측 레일 투명 처리(배경·테두리 없음).<br>
+                하위메뉴(<code>#mega</code>) 불투명 카드 느낌, 고정 핀 바 별도 배경.
+              </td>
+              <td class="col-t11">
+                좌측 레일(<code>#t4Rail</code>) 및 하위메뉴(<code>#mega</code>)에 <b>3레이어 반투명 블러 + 상단 1px 빛 테두리 + 이동하는 호버 필</b> 적용.<br>
+                라이트 <code>#mega .mi</code> 경량 반투명(26~36%), 다크 보조 글씨·별 대비 강화, <code>.mega-pin-bar</code> 배경 제거(구분선만 유지), 아이콘 중심좌표 고정.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">좌측 Executive Hero</td>
+              <td class="col-t10">
+                넓은 Hero 폭 + 정상 대상 비율(<code>97.8% Healthy</code>) 강조.<br>
+                상단 스트립(<code>.t4-topstrip</code>) 별도 존재.<br>
+                <code>Hardware Inventory</code> 포함.
+              </td>
+              <td class="col-t11">
+                폭 <b><code>320px</code> 축소</b> + 상단 스트립 제거로 3열 상단 높이(<code>top: 0</code>) 일치.<br>
+                제목 하단 <b><code>Monitored Objects</code> 통합</b> + <b><code>Alarm Overview</code> 도넛(92px)·4등급 리스트</b> + <code>By Resource Type</code> 4행(스크롤 없음). <code>Hardware Inventory</code> 삭제.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">사업 목록 트리 &amp; 범위 전환</td>
+              <td class="col-t10">
+                단일 망(5노드) 고정 구조.<br>
+                사업 전환 트리 없음.
+              </td>
+              <td class="col-t11">
+                망도 좌측 <b><code>220px</code> 사업 목록 트리 상시 노출</b>(4개 권역 · 23개 사업 · 검색 · Grid 아코디언 접힘 · 이동 호버 필).<br>
+                최초 <b>전체 사업 23개 아이콘 그리드</b>(상태 필터·정렬) ↔ 개별 사업 클릭 시 전 위젯·망도·하단 장애 동기화.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">광 토폴로지 &amp; 노드 인터랙션</td>
+              <td class="col-t10">
+                대형 카드형 노드 5개 고정 배치.<br>
+                선로 클릭 시 Routing Display 모달 오픈.<br>
+                노드 상세 확장 없음.
+              </td>
+              <td class="col-t11">
+                <b>Type 6 미니멀 광장비 아이콘 망도</b>(4노드/5노드 지원) + 경로 드롭다운·광파워 주의 토글(AND)·<code>전체 확장/접기</code>·<code>Routing Display ↗</code>(개별 망도 전용).<br>
+                <b>노드 클릭 시 박스 자체가 늘어나며 주변 노드·선로가 탄성 이동</b>해 상세 카드 표출, Critical 점 LED 점멸+리플, 선로 클릭 시 포커스 박스 없이 3회 깜빡임(520ms).
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">하단 실시간 장애 드로어</td>
+              <td class="col-t10">
+                장애 목록 + <code>Network &amp; Service</code> / <code>Hardware Inventory</code> 복합 구성.<br>
+                접기/펼치기 화살표 버튼 고정.
+              </td>
+              <td class="col-t11">
+                <b>실시간 장애 목록 단독 구성</b> + 등급 복수 선택(OR) + <code>Condition: LOS</code> 토글(AND) + 실시간 검색(AND).<br>
+                상단 <b>드래그 그립 핸들</b>로 높이 자유 조절: <b><code>≤240px</code> 상단 위젯 리플로우</b> / <b><code>&gt;240px</code> 상단 위젯 오버레이</b>(1px 튐 없음, 더블클릭 기본·최소 전환).
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">서브 탭 &amp; 테이블 화면</td>
+              <td class="col-t10">
+                대시보드 외 탭(<code>Fault Management</code>, <code>Nodes</code>, <code>Services</code> 등)에 외곽 카드 박스 + 상단 카드 헤더 노출, 바깥 영역 스크롤.
+              </td>
+              <td class="col-t11">
+                모든 서브 탭도 <b>오픈 캔버스</b>(외곽 박스·카드 헤더 제거)로 통일.<br>
+                테이블(<code>.cntw</code>)이 브라우저 높이에 맞게 유동 확장되며 <b>테이블 내부 스크롤 + 불투명 고정 헤더(<code>sticky</code>)</b> 적용. <code>전체 ↗</code> 등으로 연 탭 닫기 시 원래 탭으로 복귀.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">전체보기(Overview) &amp; 모바일</td>
+              <td class="col-t10">
+                바둑판/중심 확산 모드 전환.<br>
+                좁은 폰(295~430px)에서 <code>#mbar</code> 버튼 잘림·토폴로지 좌측 쏠림 발생.
+              </td>
+              <td class="col-t11">
+                <b>바둑판(Win+Tab) 고정</b> + 대시보드 실제 비율 축소 미리보기(<code>inert</code> 격리, <code>97.8% Healthy</code> 배지 제거).<br>
+                폰(<code>≤640px</code>) <b><code>#mbar</code> 5열 단일 행 그리드</b>(<code>295/320/390/430px</code> 실측 0 overflow 검증), 토폴로지 중앙정렬 보정.
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">비주얼 통일 &amp; 모션</td>
+              <td class="col-t10">
+                컴포넌트별 <code>12px / 16px / 20px</code> 곡률 혼재.<br>
+                초기 진입 모션 없음.
+              </td>
+              <td class="col-t11">
+                위젯·레일·하위메뉴·확장 노드·모바일 도크 <b><code>12px</code>(<code>--stn-radius-12</code>) 통일</b>.<br>
+                최초 진입 1회 <b>위젯·도넛·막대 그래프 순차 등장 모션</b> 및 전 구간 <code>prefers-reduced-motion</code> 대응.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Extra UX Polish Highlights -->
+    <section class="sec" id="sec-polish">
+      <div class="sec-head">
+        <h2>3. 실화면 피드백 기반 추가 UX 고도화 요약</h2>
+        <span>회의 항목 외 사용성·시각 완성도 개선 내역</span>
+      </div>
+
+      <div class="polish-grid">
+        <div class="polish-card">
+          <h3>단일 장애 집계 원칙 통일</h3>
+          <p><code>recentAlarms</code> 단일 원천(1행 = 1건)으로 헤더(172건)·Hero 도넛·사업 트리·23개 카드·노드 팝오버·하단 표·Fault Management 탭 수치를 100% 일치시켰습니다.</p>
+        </div>
+        <div class="polish-card">
+          <h3>노드 탄성 모핑 &amp; 전체 확장</h3>
+          <p>노드 클릭 시 아이콘 박스가 상세 카드로 늘어나며 이웃 노드·광선로가 탄성 리플로우되고, <code>전체 확장</code> 버튼으로 4·5노드 전체를 무겹침으로 동시 비교할 수 있습니다.</p>
+        </div>
+        <div class="polish-card">
+          <h3>240px 경계 가변 하단 드로어</h3>
+          <p>상단 그립 드래그로 <code>52~240px</code>는 상단 위젯이 공간을 채우고, <code>240px</code> 초과 시에는 위젯 위로 자연스럽게 덮는 하이브리드 드로어를 적용했습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>PSS Live Type 11 · STN Design System 100% Semantic Tokens</span>
+      <span>문서 위치: <code>type11/type10-vs-type11-summary.html</code> · 기준 문서: <code>type11/UX-HANDOFF.md</code></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('themeBtn');
+      if (!btn) return;
+      function sync() {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        btn.textContent = dark ? '라이트 모드' : '다크 모드';
+        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      }
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+</html>

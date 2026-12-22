@@ -60,6 +60,21 @@
     GROUP_LABEL[g.id] = g.label;
   });
 
+  function countAlarmsBySeverity(alarms) {
+    const counts = { Critical: 0, Major: 0, Minor: 0, Warning: 0 };
+    (alarms || []).forEach((a) => {
+      if (a && counts[a.sev] != null) counts[a.sev] += 1;
+    });
+    const total = counts.Critical + counts.Major + counts.Minor + counts.Warning;
+    return {
+      Critical: counts.Critical,
+      Major: counts.Major,
+      Minor: counts.Minor,
+      Warning: counts.Warning,
+      total
+    };
+  }
+
   function buildTopology(bp) {
     const [, , , , , carrier, , nodeA, nodeB, ilaA, ilaB, ilaC, cr, mj, mn, wr] = bp;
     const has5 = !!ilaC;
@@ -70,16 +85,18 @@
     const hasWarnB = mn > 0 || (has5 ? Math.ceil(wr / 2) > 0 : wr > 0);
     const hasWarnC = has5 && Math.floor(wr / 2) > 0;
 
+    const carrierTag = carrier.split(' ').pop();
     const nodes = [
       {
         id: nodeA,
         model: 'PSS-32',
-        role: 'Terminal · ' + carrier.split(' ').pop(),
+        role: carrierTag,
         tone: 'terminal',
+        hub: false,
         badge: hasCritA ? 'CR ' + crA : '정상',
         badgeCls: hasCritA ? 'is-crit' : 'is-ok',
-        x: 36,
-        y: 112,
+        x: 130,
+        y: 205,
         pathRole: 'both',
         modules: [
           { name: 'OPS85 · 1/10', meta: carrier, state: 'ok' },
@@ -98,12 +115,13 @@
       {
         id: ilaA,
         model: 'PSS-16',
-        role: 'Working Amp',
+        role: 'Working',
         tone: 'working',
+        hub: true,
         badge: mj > 0 ? 'MJ ' + mj : '정상',
         badgeCls: mj > 0 ? 'is-warn' : 'is-ok',
-        x: 426,
-        y: 26,
+        x: 530,
+        y: 205,
         pathRole: 'W',
         modules: [
           { name: 'AHPHG · 1/3', meta: 'LINE -17.1 dBm', state: mj > 0 ? 'warn' : 'ok' },
@@ -117,12 +135,13 @@
         {
           id: ilaB,
           model: 'PSS-16',
-          role: 'Protection Amp',
+          role: 'Protect',
           tone: 'prot',
+          hub: false,
           badge: hasWarnB ? '광파워 주의' : '정상',
           badgeCls: hasWarnB ? 'is-warn' : 'is-ok',
-          x: 318,
-          y: 234,
+          x: 330,
+          y: 72,
           pathRole: 'P',
           modules: [
             { name: 'AHPHG · 1/3', meta: 'LINE -14.2 dBm', state: hasWarnB ? 'warn' : 'ok' },
@@ -132,12 +151,13 @@
         {
           id: ilaC,
           model: 'PSS-16',
-          role: 'Protection Amp',
+          role: 'Protect',
           tone: 'prot',
+          hub: false,
           badge: hasWarnC ? '광파워 주의' : '정상',
           badgeCls: hasWarnC ? 'is-warn' : 'is-ok',
-          x: 562,
-          y: 234,
+          x: 730,
+          y: 322,
           pathRole: 'P',
           modules: [
             { name: 'AHPHG · 1/3', meta: 'LINE -12.3 dBm', state: hasWarnC ? 'warn' : 'ok' },
@@ -149,12 +169,13 @@
       nodes.push({
         id: ilaB,
         model: 'PSS-16',
-        role: 'Protection Amp',
+        role: 'Protect',
         tone: 'prot',
+        hub: false,
         badge: hasWarnB ? '광파워 주의' : '정상',
         badgeCls: hasWarnB ? 'is-warn' : 'is-ok',
-        x: 426,
-        y: 234,
+        x: 530,
+        y: 72,
         pathRole: 'P',
         modules: [
           { name: 'AHPHG · 1/3', meta: 'LINE -13.6 dBm', state: hasWarnB ? 'warn' : 'ok' },
@@ -166,12 +187,13 @@
     nodes.push({
       id: nodeB,
       model: 'PSS-32',
-      role: 'Terminal · ' + carrier.split(' ').pop(),
+      role: carrierTag,
       tone: 'terminal',
+      hub: false,
       badge: hasCritB ? 'CR ' + crB : '정상',
       badgeCls: hasCritB ? 'is-crit' : 'is-ok',
-      x: 816,
-      y: 112,
+      x: 930,
+      y: 205,
       pathRole: 'both',
       modules: [
         { name: 'OPS85 · 1/10', meta: carrier, state: 'ok' },
@@ -187,17 +209,18 @@
     const hasWarn = mj + mn + wr > 0;
     const spans = has5
       ? [
-          { id: 'w1', from: nodeA, to: ilaA, leg: 'W', d: 'M 244 172 H 340 V 96 H 426', p1: [244, 172], p2: [426, 96], label: '30 km · 13.0/15.2 dB', lx: 334, ly: 82 },
-          { id: 'w2', from: ilaA, to: nodeB, leg: 'W', d: 'M 634 96 H 720 V 172 H 816', p1: [634, 96], p2: [816, 172], label: '30 km · 12.9/15.7 dB', lx: 726, ly: 82 },
-          { id: 'p1', from: nodeA, to: ilaB, leg: 'P', d: 'M 244 218 H 282 V 298 H 318', p1: [244, 218], p2: [318, 298], label: '20 km · 11.9/13.2 dB', lx: 252, ly: 356, alert: hasWarn },
-          { id: 'p2', from: ilaB, to: ilaC, leg: 'P', d: 'M 526 298 H 562', p1: [526, 298], p2: [562, 298], label: '20 km · 11.8/12.2 dB', lx: 544, ly: 392, alert: hasWarn },
-          { id: 'p3', from: ilaC, to: nodeB, leg: 'P', d: 'M 770 298 H 794 V 218 H 816', p1: [770, 298], p2: [816, 218], label: '20 km · 12.1/11.5 dB', lx: 804, ly: 356, alert: hasWarn }
+          { id: 'w1', from: nodeA, to: ilaA, leg: 'W', d: 'M 130 205 L 530 205', p1: [130, 205], p2: [530, 205], label: '30 km · 13.0/15.2 dB', lx: 330, ly: 233, alert: false },
+          { id: 'w2', from: ilaA, to: nodeB, leg: 'W', d: 'M 530 205 L 930 205', p1: [530, 205], p2: [930, 205], label: '30 km · 12.9/15.7 dB', lx: 730, ly: 177, alert: false },
+          { id: 'p1', from: nodeA, to: ilaB, leg: 'P', d: 'M 130 205 L 330 72', p1: [130, 205], p2: [330, 72], label: '20 km · 11.9/13.2 dB', lx: 154, ly: 114, alert: hasWarn },
+          { id: 'p2', from: ilaB, to: ilaA, leg: 'P', kind: 'internal', d: 'M 330 72 L 530 205', p1: [330, 72], p2: [530, 205], label: 'Internal / OTS', lx: 486, ly: 114, alert: false },
+          { id: 'p3', from: ilaA, to: ilaC, leg: 'P', d: 'M 530 205 L 730 322', p1: [530, 205], p2: [730, 322], label: '20 km · 11.8/12.2 dB', lx: 564, ly: 304, alert: hasWarn },
+          { id: 'p4', from: ilaC, to: nodeB, leg: 'P', d: 'M 730 322 L 930 205', p1: [730, 322], p2: [930, 205], label: '20 km · 12.1/11.5 dB', lx: 904, ly: 304, alert: hasWarn }
         ]
       : [
-          { id: 'w1', from: nodeA, to: ilaA, leg: 'W', d: 'M 244 172 H 340 V 96 H 426', p1: [244, 172], p2: [426, 96], label: '28 km · 12.1/14.4 dB', lx: 334, ly: 82 },
-          { id: 'w2', from: ilaA, to: nodeB, leg: 'W', d: 'M 634 96 H 720 V 172 H 816', p1: [634, 96], p2: [816, 172], label: '26 km · 11.8/14.0 dB', lx: 726, ly: 82 },
-          { id: 'p1', from: nodeA, to: ilaB, leg: 'P', d: 'M 244 218 H 340 V 298 H 426', p1: [244, 218], p2: [426, 298], label: '24 km · 11.2/12.6 dB', lx: 320, ly: 358, alert: hasWarn },
-          { id: 'p2', from: ilaB, to: nodeB, leg: 'P', d: 'M 634 298 H 720 V 218 H 816', p1: [634, 298], p2: [816, 218], label: '25 km · 11.5/12.4 dB', lx: 736, ly: 358, alert: hasWarn }
+          { id: 'w1', from: nodeA, to: ilaA, leg: 'W', d: 'M 130 205 L 530 205', p1: [130, 205], p2: [530, 205], label: '28 km · 12.1/14.4 dB', lx: 330, ly: 233, alert: false },
+          { id: 'w2', from: ilaA, to: nodeB, leg: 'W', d: 'M 530 205 L 930 205', p1: [530, 205], p2: [930, 205], label: '26 km · 11.8/14.0 dB', lx: 730, ly: 233, alert: false },
+          { id: 'p1', from: nodeA, to: ilaB, leg: 'P', d: 'M 130 205 L 530 72', p1: [130, 205], p2: [530, 72], label: '24 km · 11.2/12.6 dB', lx: 286, ly: 110, alert: hasWarn },
+          { id: 'p2', from: ilaB, to: nodeB, leg: 'P', d: 'M 530 72 L 930 205', p1: [530, 72], p2: [930, 205], label: '25 km · 11.5/12.4 dB', lx: 774, ly: 110, alert: hasWarn }
         ];
 
     return { nodes, spans, spanCount: has5 ? 6 : 4, nodeCount: has5 ? 5 : 4 };
@@ -207,13 +230,6 @@
     const [id, code, name, region, icon, carrier, , nodeA, nodeB, ilaA, ilaB, ilaC, cr, mj, mn, wr, unk, ports, hwTot, osnrW, osnrP] = bp;
     const topo = buildTopology(bp);
     const affected = cr + mj + mn + wr;
-
-    // Raw alarm counts (always >= affected objects to illustrate dedup)
-    const almCr = cr > 0 ? cr * 3 + (idx === 0 ? 1 : 0) : 0;
-    const almMj = mj > 0 ? mj * 2 + (idx === 0 ? 1 : 0) : 0;
-    const almMn = mn > 0 ? mn + 1 : 0;
-    const almWr = wr > 0 ? wr * 3 + (idx === 0 ? 6 : 0) : 0;
-    const almTotal = almCr + almMj + almMn + almWr;
 
     const pconTot = topo.spanCount;
     const connTot = topo.spanCount + topo.nodeCount;
@@ -285,26 +301,30 @@
     const baseMin = 58 - (idx % 12);
     const fmtT = (sec) => '11:' + String(baseMin).padStart(2, '0') + ':' + String(((sec % 60) + 60) % 60).padStart(2, '0');
     const crPorts = ['1/16/C6', '1/34/C6', '1/10/C2', '1/18/C4', '1/22/C1'];
+    const crConds = ['REPLUNITMISSMOD', 'LOS', '', 'MOD-FAIL', 'LOS'];
     const crDescs = [
       'Pluggable Module missing (' + carrier + ')',
       'Loss of Signal — Client Port Down',
       'Client Optical Input Fail (LOS)',
       'Transponder Line Module Fault',
-      'Protection Client Link Down'
+      'Loss of Signal — Protection Client Link Down'
     ];
     const mjPorts = ['1/3/LINE', '1/2/LINE', '1/4/LINEIN'];
+    const mjConds = ['OPRH-TIDE', 'GAIN-TILT', 'SPAN-ATTN'];
     const mjDescs = [
       'Indicates a OPRH tidemark Threshold Crossed',
       'Optical Amplifier Gain Tilt Exceeded',
       'Working Span Attenuation High'
     ];
     const mnPorts = ['1/2/LINE', '1/3/LINE', '1/1/LINEOUT'];
+    const mnConds = ['PREFEC-SD', 'OPRL-LOW', 'OSNR-DEG'];
     const mnDescs = [
       'Pre-FEC Signal Degrade Threshold Near',
       'Optical Input Power Low Warning',
       'OSNR Margin Degrade Notice'
     ];
     const wrPorts = ['1/2/LINE', '1/3/LINE', '1/2/LINEIN', '1/4/LINEOUT'];
+    const wrConds = ['PWRADJREQ', 'SYNC-INFO', 'TILT-OPT', 'MARGIN-LO'];
     const wrDescs = [
       'Power Adjustment Required (Span Loss +2.4dB)',
       'SNMP Trap Poll Latency Notice',
@@ -315,25 +335,34 @@
     const crA = Math.ceil(cr / 2);
     const crB = Math.floor(cr / 2);
     for (let i = 0; i < crA; i++) {
-      recentAlarms.push({ sev: 'Critical', node: nodeA, port: crPorts[i % crPorts.length], desc: crDescs[i % crDescs.length], time: fmtT(52 - i * 4), project: name, projectId: id });
+      const ci = i % crDescs.length;
+      recentAlarms.push({ sev: 'Critical', node: nodeA, port: crPorts[i % crPorts.length], cond: crConds[ci], desc: crDescs[ci], time: fmtT(52 - i * 4), project: name, projectId: id });
     }
     for (let i = 0; i < crB; i++) {
-      recentAlarms.push({ sev: 'Critical', node: nodeB, port: crPorts[(i + 1) % crPorts.length], desc: crDescs[(i + 1) % crDescs.length], time: fmtT(48 - i * 4), project: name, projectId: id });
+      const ci = (i + 1) % crDescs.length;
+      recentAlarms.push({ sev: 'Critical', node: nodeB, port: crPorts[(i + 1) % crPorts.length], cond: crConds[ci], desc: crDescs[ci], time: fmtT(48 - i * 4), project: name, projectId: id });
     }
     for (let i = 0; i < mj; i++) {
-      recentAlarms.push({ sev: 'Major', node: ilaA, port: mjPorts[i % mjPorts.length], desc: mjDescs[i % mjDescs.length], time: fmtT(41 - i * 3), project: name, projectId: id });
+      const mi = i % mjDescs.length;
+      recentAlarms.push({ sev: 'Major', node: ilaA, port: mjPorts[i % mjPorts.length], cond: mjConds[mi], desc: mjDescs[mi], time: fmtT(41 - i * 3), project: name, projectId: id });
     }
     for (let i = 0; i < mn; i++) {
-      recentAlarms.push({ sev: 'Minor', node: ilaB, port: mnPorts[i % mnPorts.length], desc: mnDescs[i % mnDescs.length], time: fmtT(33 - i * 2), project: name, projectId: id });
+      const ni = i % mnDescs.length;
+      recentAlarms.push({ sev: 'Minor', node: ilaB, port: mnPorts[i % mnPorts.length], cond: mnConds[ni], desc: mnDescs[ni], time: fmtT(33 - i * 2), project: name, projectId: id });
     }
     const wrB = ilaC ? Math.ceil(wr / 2) : wr;
     const wrC = ilaC ? Math.floor(wr / 2) : 0;
     for (let i = 0; i < wrB; i++) {
-      recentAlarms.push({ sev: 'Warning', node: ilaB, port: wrPorts[i % wrPorts.length], desc: wrDescs[i % wrDescs.length], time: fmtT(24 - i * 2), project: name, projectId: id });
+      const wi = i % wrDescs.length;
+      recentAlarms.push({ sev: 'Warning', node: ilaB, port: wrPorts[i % wrPorts.length], cond: wrConds[wi], desc: wrDescs[wi], time: fmtT(24 - i * 2), project: name, projectId: id });
     }
     for (let i = 0; i < wrC; i++) {
-      recentAlarms.push({ sev: 'Warning', node: ilaC, port: wrPorts[(i + 1) % wrPorts.length], desc: wrDescs[(i + 1) % wrDescs.length], time: fmtT(20 - i * 2), project: name, projectId: id });
+      const wi = (i + 1) % wrDescs.length;
+      recentAlarms.push({ sev: 'Warning', node: ilaC, port: wrPorts[(i + 1) % wrPorts.length], cond: wrConds[wi], desc: wrDescs[wi], time: fmtT(20 - i * 2), project: name, projectId: id });
     }
+
+    // Dynamically compute all severity counts & total directly from recentAlarms (1 row = 1 alarm)
+    const almCounts = countAlarmsBySeverity(recentAlarms);
 
     // Hardware distribution
     const hwRows = [
@@ -346,7 +375,16 @@
       ['Other', Math.max(2, hwTot - Math.round(hwTot * 0.8))]
     ];
 
-    const highestSev = cr > 0 ? 'critical' : mj > 0 ? 'major' : mn > 0 ? 'minor' : wr > 0 ? 'warning' : 'healthy';
+    const highestSev =
+      almCounts.Critical > 0
+        ? 'critical'
+        : almCounts.Major > 0
+        ? 'major'
+        : almCounts.Minor > 0
+        ? 'minor'
+        : almCounts.Warning > 0
+        ? 'warning'
+        : 'healthy';
     const healthyPct = ((healthy / totalMonitored) * 100).toFixed(2);
 
     const taxonomy = [
@@ -405,7 +443,7 @@
       osnrP,
       topoNodes: topo.nodes,
       topoSpans: topo.spans,
-      headerAlarms: { cr: almCr, mj: almMj, mn: almMn, wr: almWr },
+      headerAlarms: { cr: almCounts.Critical, mj: almCounts.Major, mn: almCounts.Minor, wr: almCounts.Warning },
       dashboard: {
         src: code + ' · ' + name,
         summary: { nodes: topo.nodeCount, spans: topo.spanCount, infra: infTot, svc: svcTot },
@@ -415,10 +453,10 @@
         networkHealth: {
           totalMonitored,
           healthy,
-          sev: { critical: cr, major: mj, minor: mn, warning: wr },
+          sev: { critical: almCounts.Critical, major: almCounts.Major, minor: almCounts.Minor, warning: almCounts.Warning },
           unknown: unk,
           excluded: { maintenance: maint, unused },
-          dedupNote: '알람 발생 대상 ' + affected + '개 (최고 등급 기준 · 복수 알람 중복 제거)',
+          dedupNote: '',
           resources,
           taxonomy,
           devChecklist
@@ -427,14 +465,14 @@
           alm: {
             title: 'Alarms',
             go: 'fm',
-            total: almTotal,
+            total: almCounts.total,
             of: null,
             unit: '',
             rows: [
-              ['Critical', almCr],
-              ['Major', almMj],
-              ['Minor', almMn],
-              ['Warning', almWr]
+              ['Critical', almCounts.Critical],
+              ['Major', almCounts.Major],
+              ['Minor', almCounts.Minor],
+              ['Warning', almCounts.Warning]
             ]
           },
           phys: {
@@ -550,13 +588,13 @@
       D.recentAlarms.forEach((a) => recentAlarms.push(a));
     });
 
-    // Sort alarms by severity priority
+    // Sort alarms by severity priority (Critical -> Major -> Minor -> Warning)
     const sevOrder = { Critical: 0, Major: 1, Minor: 2, Warning: 3 };
     recentAlarms.sort((a, b) => (sevOrder[a.sev] ?? 9) - (sevOrder[b.sev] ?? 9));
 
+    // Dynamically compute global totals directly from combined recentAlarms (1 row = 1 alarm)
+    const almCounts = countAlarmsBySeverity(recentAlarms);
     const resources = ['ne', 'ports', 'pcon', 'conn', 'inf', 'svc'].map((k) => resAcc[k]);
-    const almTotal = almSums.Critical + almSums.Major + almSums.Minor + almSums.Warning;
-    const affected = sev.critical + sev.major + sev.minor + sev.warning;
     const hwRows = Object.keys(hwMap).map((k) => [k, hwMap[k]]);
 
     const mergeRows = (cardKey) => {
@@ -580,7 +618,7 @@
       topoSpans: [],
       osnrW: 30.6,
       osnrP: 30.4,
-      headerAlarms: { cr: almSums.Critical, mj: almSums.Major, mn: almSums.Minor, wr: almSums.Warning },
+      headerAlarms: { cr: almCounts.Critical, mj: almCounts.Major, mn: almCounts.Minor, wr: almCounts.Warning },
       dashboard: {
         src: '전체 ' + PROJECTS.length + '개 사업 통합 관제',
         summary,
@@ -590,10 +628,10 @@
         networkHealth: {
           totalMonitored,
           healthy,
-          sev,
+          sev: { critical: almCounts.Critical, major: almCounts.Major, minor: almCounts.Minor, warning: almCounts.Warning },
           unknown,
           excluded: { maintenance: maint, unused },
-          dedupNote: '전체 ' + PROJECTS.length + '개 사업 합산 · 영향 대상 ' + affected + '개 (중복제거)',
+          dedupNote: '',
           resources,
           taxonomy: PROJECTS[0].dashboard.networkHealth.taxonomy,
           devChecklist: PROJECTS[0].dashboard.networkHealth.devChecklist
@@ -602,14 +640,14 @@
           alm: {
             title: 'Alarms',
             go: 'fm',
-            total: almTotal,
+            total: almCounts.total,
             of: null,
             unit: '',
             rows: [
-              ['Critical', almSums.Critical],
-              ['Major', almSums.Major],
-              ['Minor', almSums.Minor],
-              ['Warning', almSums.Warning]
+              ['Critical', almCounts.Critical],
+              ['Major', almCounts.Major],
+              ['Minor', almCounts.Minor],
+              ['Warning', almCounts.Warning]
             ]
           },
           phys: {
@@ -663,6 +701,10 @@
     groups: GROUPS,
     list: PROJECTS,
     byId: BY_ID,
+    countAlarmsBySeverity,
+    getGlobalAggregate() {
+      return ALL_AGGREGATE;
+    },
     getScopeData(projectId) {
       if (!projectId || !BY_ID[projectId]) return ALL_AGGREGATE;
       const p = BY_ID[projectId];
