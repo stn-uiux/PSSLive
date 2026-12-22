@@ -98,14 +98,14 @@
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) return parsed.filter((k) => typeof k === 'string').slice(0, MAX_PINNED);
       }
-    } catch (_) {}
+    } catch (_) { }
     return DEFAULT_PINNED.slice();
   }
 
   function savePinnedViews(list) {
     try {
       if (window.localStorage) window.localStorage.setItem(PIN_STORAGE_KEY, JSON.stringify(list));
-    } catch (_) {}
+    } catch (_) { }
   }
 
   function getViewIconName(key) {
@@ -413,8 +413,8 @@
     if (!pane || !hl) return;
     const pr = pane.getBoundingClientRect();
     const ir = mi.getBoundingClientRect();
-    const left = Math.round(ir.left - pr.left + pane.scrollLeft);
-    const top = Math.round(ir.top - pr.top + pane.scrollTop);
+    const left = Math.round(ir.left - pr.left - pane.clientLeft + pane.scrollLeft);
+    const top = Math.round(ir.top - pr.top - pane.clientTop + pane.scrollTop);
     hl.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0)';
     hl.style.width = Math.round(ir.width) + 'px';
     hl.style.height = Math.round(ir.height) + 'px';
@@ -758,7 +758,9 @@
       if (!btn || !hl) return;
       const rr = rail.getBoundingClientRect();
       const br = btn.getBoundingClientRect();
-      hl.style.transform = 'translate3d(' + Math.round(br.left - rr.left) + 'px,' + Math.round(br.top - rr.top) + 'px,0)';
+      const x = Math.round(br.left - rr.left - rail.clientLeft);
+      const y = Math.round(br.top - rr.top - rail.clientTop);
+      hl.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
       hl.style.width = Math.round(br.width) + 'px';
       hl.style.height = Math.round(br.height) + 'px';
       hl.style.borderRadius = btn.classList.contains('is-menu') ? 'var(--stn-radius-12)' : 'var(--stn-radius-circle)';
@@ -1121,9 +1123,9 @@
       if (state.split.left === key || state.split.right === key) {
         state.split = null;
         if (state.currentView && state.currentView !== key) {
-      state.returnTo[key] = state.currentView;
-    }
-    state.currentView = key;
+          state.returnTo[key] = state.currentView;
+        }
+        state.currentView = key;
         renderView();
         toast('분할 뷰를 해제했습니다.');
         return;
@@ -1141,9 +1143,9 @@
       toast('분할 뷰: ' + (VIEW_META[state.split.left]?.title || state.split.left) + ' | ' + (VIEW_META[key]?.title || key));
     } else {
       if (state.currentView && state.currentView !== key) {
-      state.returnTo[key] = state.currentView;
-    }
-    state.currentView = key;
+        state.returnTo[key] = state.currentView;
+      }
+      state.currentView = key;
       state.split = { left: key, right: null };
       state.splitRatio = 0.5;
       renderView();
@@ -1364,18 +1366,18 @@
       '</div>' +
       (openCandidates.length
         ? '<div class="sp-group-lbl">열려 있는 탭</div><div class="sp-list">' +
-          openCandidates
-            .map((k) => {
-              const rec = RECOMMENDED_SCREENS.find((r) => r.key === k);
-              return renderOption(k, rec ? rec.desc : VIEW_META[k]?.bc);
-            })
-            .join('') +
-          '</div>'
+        openCandidates
+          .map((k) => {
+            const rec = RECOMMENDED_SCREENS.find((r) => r.key === k);
+            return renderOption(k, rec ? rec.desc : VIEW_META[k]?.bc);
+          })
+          .join('') +
+        '</div>'
         : '') +
       (otherCandidates.length
         ? '<div class="sp-group-lbl">추천 화면 새로 열기</div><div class="sp-list">' +
-          otherCandidates.map((s) => renderOption(s.key, s.desc)).join('') +
-          '</div>'
+        otherCandidates.map((s) => renderOption(s.key, s.desc)).join('') +
+        '</div>'
         : '') +
       '</div>';
 
@@ -1431,7 +1433,7 @@
       resizer.classList.remove('is-dragging');
       try {
         resizer.releasePointerCapture(e.pointerId);
-      } catch (_) {}
+      } catch (_) { }
       dragging = null;
     };
     resizer.addEventListener('pointerup', endDrag);
@@ -1668,10 +1670,10 @@
         const rawHtml =
           k === 'dash' && window.PSSDashboard && window.PSSDashboard.viewDash
             ? window.PSSDashboard.viewDash(window.PSS_MOCK && window.PSS_MOCK.dashboard && window.PSS_MOCK.dashboard.updatedAt, {
-                preview: true,
-                stageW,
-                stageH
-              })
+              preview: true,
+              stageW,
+              stageH
+            })
             : renderViewContent(k);
         const safeHtml = sanitizePreviewHtml(rawHtml, 'ov-' + k + '-' + idx);
 
@@ -1783,536 +1785,536 @@
   }
 
   function closeTab(key) {
-      const idx = state.openTabs.indexOf(key);
-      state.openTabs = state.openTabs.filter((k) => k !== key);
-      if (state.split) {
-        if (state.split.left === key) {
-          const remaining = state.split.right;
-          state.split = null;
-          if (remaining && state.openTabs.includes(remaining)) state.currentView = remaining;
-        } else if (state.split.right === key) {
-          state.split = null;
-        }
-      }
-      if (state.openTabs.length === 0) {
-        state.currentView = null;
+    const idx = state.openTabs.indexOf(key);
+    state.openTabs = state.openTabs.filter((k) => k !== key);
+    if (state.split) {
+      if (state.split.left === key) {
+        const remaining = state.split.right;
         state.split = null;
-        if (state.overviewOpen) setOverview(false);
-        renderView();
-        return;
+        if (remaining && state.openTabs.includes(remaining)) state.currentView = remaining;
+      } else if (state.split.right === key) {
+        state.split = null;
       }
-      const returnTarget = state.returnTo[key];
-      delete state.returnTo[key];
-      if (state.currentView === key) {
-        state.currentView =
-          returnTarget && state.openTabs.includes(returnTarget)
-            ? returnTarget
-            : state.openTabs[Math.max(0, idx - 1)];
-      }
+    }
+    if (state.openTabs.length === 0) {
+      state.currentView = null;
+      state.split = null;
+      if (state.overviewOpen) setOverview(false);
       renderView();
+      return;
+    }
+    const returnTarget = state.returnTo[key];
+    delete state.returnTo[key];
+    if (state.currentView === key) {
+      state.currentView =
+        returnTarget && state.openTabs.includes(returnTarget)
+          ? returnTarget
+          : state.openTabs[Math.max(0, idx - 1)];
+    }
+    renderView();
+  }
+
+  function syncHeaderHeight() {
+    const hdr = document.querySelector('header.top');
+    if (hdr) {
+      document.documentElement.style.setProperty('--hdrH', Math.round(hdr.getBoundingClientRect().height) + 'px');
+    }
+    if (state.overviewOpen && state.overviewMode === 'radial') {
+      renderOverview();
+    }
+  }
+
+  function initTooltips() {
+    const tip = $('tipbox');
+    if (!tip) return;
+    let activeEl = null;
+
+    function positionTip(e) {
+      const pad = 12;
+      const r = tip.getBoundingClientRect();
+      let x = e.clientX + pad;
+      let y = e.clientY + pad;
+      if (x + r.width > window.innerWidth - 8) x = Math.max(8, e.clientX - r.width - pad);
+      if (y + r.height > window.innerHeight - 8) y = Math.max(8, e.clientY - r.height - pad);
+      tip.style.left = x + 'px';
+      tip.style.top = y + 'px';
     }
 
-    function syncHeaderHeight() {
-      const hdr = document.querySelector('header.top');
-      if (hdr) {
-        document.documentElement.style.setProperty('--hdrH', Math.round(hdr.getBoundingClientRect().height) + 'px');
+    document.addEventListener('mouseover', (e) => {
+      const el = e.target.closest('[data-tip]');
+      if (!el) return;
+      activeEl = el;
+      tip.textContent = el.getAttribute('data-tip');
+      tip.style.display = 'block';
+      positionTip(e);
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (activeEl && tip.style.display === 'block') positionTip(e);
+    });
+
+    document.addEventListener('mouseout', (e) => {
+      if (!activeEl) return;
+      if (!e.relatedTarget || !activeEl.contains(e.relatedTarget)) {
+        activeEl = null;
+        tip.style.display = 'none';
       }
-      if (state.overviewOpen && state.overviewMode === 'radial') {
-        renderOverview();
-      }
+    });
+  }
+
+  function init() {
+    syncHeaderHeight();
+    ensureHeaderThemeToggle();
+    enhanceMegaPins();
+    ensureLeftRail();
+    window.addEventListener('resize', syncHeaderHeight);
+    initTooltips();
+
+    const mbar = $('mbar');
+    if (mbar) {
+      mbar.addEventListener('click', (e) => {
+        if (e.target.closest('#mbarThemeBtn')) {
+          e.stopPropagation();
+          const tBtn = $('bThemeToggle');
+          if (tBtn) tBtn.click();
+          return;
+        }
+        if (e.target.closest('#mbarUserBtn')) {
+          e.stopPropagation();
+          const uBtn = $('usrChip');
+          if (uBtn) uBtn.click();
+          return;
+        }
+        const ovBtn = e.target.closest('#bOverview');
+        if (ovBtn) {
+          e.stopPropagation();
+          setOverview(!state.overviewOpen);
+          return;
+        }
+        const btn = e.target.closest('button[data-mb]');
+        if (!btn) return;
+        e.stopPropagation();
+        openMega(btn.dataset.mb, btn);
+      });
     }
 
-    function initTooltips() {
-      const tip = $('tipbox');
-      if (!tip) return;
-      let activeEl = null;
-
-      function positionTip(e) {
-        const pad = 12;
-        const r = tip.getBoundingClientRect();
-        let x = e.clientX + pad;
-        let y = e.clientY + pad;
-        if (x + r.width > window.innerWidth - 8) x = Math.max(8, e.clientX - r.width - pad);
-        if (y + r.height > window.innerHeight - 8) y = Math.max(8, e.clientY - r.height - pad);
-        tip.style.left = x + 'px';
-        tip.style.top = y + 'px';
-      }
-
-      document.addEventListener('mouseover', (e) => {
-        const el = e.target.closest('[data-tip]');
-        if (!el) return;
-        activeEl = el;
-        tip.textContent = el.getAttribute('data-tip');
-        tip.style.display = 'block';
-        positionTip(e);
+    const mega = $('mega');
+    if (mega) {
+      mega.addEventListener('click', (e) => {
+        const pinBtn = e.target.closest('.mi-pin[data-pin-view]');
+        if (pinBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          togglePinnedView(pinBtn.dataset.pinView);
+          return;
+        }
+        if (e.target.closest('[data-pin-reset]')) {
+          e.preventDefault();
+          e.stopPropagation();
+          resetPinnedViews();
+          return;
+        }
+        const mi = e.target.closest('.mi[data-goto]');
+        if (mi) {
+          openView(mi.dataset.goto);
+          return;
+        }
+        const anyBtn = e.target.closest('.mi');
+        if (anyBtn) {
+          closeMega();
+          toast('Type 4 공간형 관제 데모 환경입니다.');
+        }
       });
-
-      document.addEventListener('mousemove', (e) => {
-        if (activeEl && tip.style.display === 'block') positionTip(e);
+      mega.addEventListener('mouseover', (e) => {
+        const mi = e.target.closest('.mi');
+        if (mi) moveMegaPill(mi);
       });
-
-      document.addEventListener('mouseout', (e) => {
-        if (!activeEl) return;
-        if (!e.relatedTarget || !activeEl.contains(e.relatedTarget)) {
-          activeEl = null;
-          tip.style.display = 'none';
+      mega.addEventListener('focusin', (e) => {
+        const mi = e.target.closest('.mi');
+        if (mi) moveMegaPill(mi);
+      });
+      mega.addEventListener('mouseleave', hideMegaPills);
+      mega.addEventListener('focusout', (e) => {
+        if (!e.relatedTarget || !mega.contains(e.relatedTarget)) hideMegaPills();
+      });
+      mega.addEventListener('keydown', (e) => {
+        const pinBtn = e.target.closest('.mi-pin[data-pin-view]');
+        if (pinBtn && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          e.stopPropagation();
+          togglePinnedView(pinBtn.dataset.pinView);
         }
       });
     }
 
-    function init() {
-      syncHeaderHeight();
-      ensureHeaderThemeToggle();
-      enhanceMegaPins();
-      ensureLeftRail();
-      window.addEventListener('resize', syncHeaderHeight);
-      initTooltips();
+    const usrChip = $('usrChip');
+    if (usrChip) {
+      usrChip.addEventListener('click', () => toast('계정: admin (Type 3 카드 덱 모드)'));
+    }
+    const bLive = $('bLive');
+    (function initGlobalSearch() {
+      const wrap = $('t10SearchWrap');
+      const inp = $('t10TopSearch');
+      const pop = $('t10SearchPop');
+      if (!wrap || !inp || !pop) return;
 
-      const mbar = $('mbar');
-      if (mbar) {
-        mbar.addEventListener('click', (e) => {
-          if (e.target.closest('#mbarThemeBtn')) {
-            e.stopPropagation();
-            const tBtn = $('bThemeToggle');
-            if (tBtn) tBtn.click();
-            return;
-          }
-          if (e.target.closest('#mbarUserBtn')) {
-            e.stopPropagation();
-            const uBtn = $('usrChip');
-            if (uBtn) uBtn.click();
-            return;
-          }
-          const ovBtn = e.target.closest('#bOverview');
-          if (ovBtn) {
-            e.stopPropagation();
-            setOverview(!state.overviewOpen);
-            return;
-          }
-          const btn = e.target.closest('button[data-mb]');
-          if (!btn) return;
-          e.stopPropagation();
-          openMega(btn.dataset.mb, btn);
-        });
-      }
+      const NODE_CATALOG = [
+        { id: 'TEST-A', ip: '192.168.2.101', model: 'PSS-32 · Terminal 400GbE', cards: 'OPSB5 S6AD600E IR9', alm: 'CR 6 · MJ 2' },
+        { id: 'TEST-B', ip: '192.168.2.102', model: 'PSS-32 · Terminal 400GbE', cards: 'OPSB5 S6AD600E IR9', alm: 'CR 6 · MJ 2' },
+        { id: 'ILA-A', ip: '192.168.2.103', model: 'PSS-16 · Working Amp', cards: 'AHPHG 1/3 1/2', alm: 'MJ 1' },
+        { id: 'ILA-B', ip: '192.168.2.104', model: 'PSS-16 · Protection Amp', cards: 'AHPHG 1/3 1/2', alm: '광파워 주의' },
+        { id: 'ILA-C', ip: '192.168.2.105', model: 'PSS-16 · Protection Amp', cards: 'AHPHG 1/3 1/2', alm: '광파워 주의' }
+      ];
 
-      const mega = $('mega');
-      if (mega) {
-        mega.addEventListener('click', (e) => {
-          const pinBtn = e.target.closest('.mi-pin[data-pin-view]');
-          if (pinBtn) {
-            e.preventDefault();
-            e.stopPropagation();
-            togglePinnedView(pinBtn.dataset.pinView);
-            return;
-          }
-          if (e.target.closest('[data-pin-reset]')) {
-            e.preventDefault();
-            e.stopPropagation();
-            resetPinnedViews();
-            return;
-          }
-          const mi = e.target.closest('.mi[data-goto]');
-          if (mi) {
-            openView(mi.dataset.goto);
-            return;
-          }
-          const anyBtn = e.target.closest('.mi');
-          if (anyBtn) {
-            closeMega();
-            toast('Type 4 공간형 관제 데모 환경입니다.');
-          }
-        });
-        mega.addEventListener('mouseover', (e) => {
-          const mi = e.target.closest('.mi');
-          if (mi) moveMegaPill(mi);
-        });
-        mega.addEventListener('focusin', (e) => {
-          const mi = e.target.closest('.mi');
-          if (mi) moveMegaPill(mi);
-        });
-        mega.addEventListener('mouseleave', hideMegaPills);
-        mega.addEventListener('focusout', (e) => {
-          if (!e.relatedTarget || !mega.contains(e.relatedTarget)) hideMegaPills();
-        });
-        mega.addEventListener('keydown', (e) => {
-          const pinBtn = e.target.closest('.mi-pin[data-pin-view]');
-          if (pinBtn && (e.key === 'Enter' || e.key === ' ')) {
-            e.preventDefault();
-            e.stopPropagation();
-            togglePinnedView(pinBtn.dataset.pinView);
-          }
-        });
-      }
+      function collectIndex() {
+        const items = [];
+        const mock = window.PSS_MOCK || {};
+        const ico = (name) => (window.STNIcon ? window.STNIcon.html(name, { size: 14, strokeWidth: 1.95 }) : '');
 
-      const usrChip = $('usrChip');
-      if (usrChip) {
-        usrChip.addEventListener('click', () => toast('계정: admin (Type 3 카드 덱 모드)'));
-      }
-      const bLive = $('bLive');
-      (function initGlobalSearch() {
-        const wrap = $('t10SearchWrap');
-        const inp = $('t10TopSearch');
-        const pop = $('t10SearchPop');
-        if (!wrap || !inp || !pop) return;
-
-        const NODE_CATALOG = [
-          { id: 'TEST-A', ip: '192.168.2.101', model: 'PSS-32 · Terminal 400GbE', cards: 'OPSB5 S6AD600E IR9', alm: 'CR 6 · MJ 2' },
-          { id: 'TEST-B', ip: '192.168.2.102', model: 'PSS-32 · Terminal 400GbE', cards: 'OPSB5 S6AD600E IR9', alm: 'CR 6 · MJ 2' },
-          { id: 'ILA-A', ip: '192.168.2.103', model: 'PSS-16 · Working Amp', cards: 'AHPHG 1/3 1/2', alm: 'MJ 1' },
-          { id: 'ILA-B', ip: '192.168.2.104', model: 'PSS-16 · Protection Amp', cards: 'AHPHG 1/3 1/2', alm: '광파워 주의' },
-          { id: 'ILA-C', ip: '192.168.2.105', model: 'PSS-16 · Protection Amp', cards: 'AHPHG 1/3 1/2', alm: '광파워 주의' }
-        ];
-
-        function collectIndex() {
-          const items = [];
-          const mock = window.PSS_MOCK || {};
-          const ico = (name) => (window.STNIcon ? window.STNIcon.html(name, { size: 14, strokeWidth: 1.95 }) : '');
-
-          // 1. Nodes & Hardware
-          NODE_CATALOG.forEach((nd) => {
-            items.push({
-              cat: '노드 · 장비',
-              title: nd.id,
-              sub: nd.ip + ' · ' + nd.model,
-              tag: nd.alm,
-              tagCls: nd.alm.startsWith('CR') ? 'is-crit' : 'is-maj',
-              icon: ico('lucide:server'),
-              hay: (nd.id + ' ' + nd.ip + ' ' + nd.model + ' ' + nd.cards).toLowerCase(),
-              quick: nd.id === 'TEST-A' || nd.id === 'ILA-A',
-              run: () => {
-                openView('dash');
-                if (window.PSSDashboard && window.PSSDashboard.focusNode) {
-                  window.PSSDashboard.focusNode(nd.id);
-                }
-                toast('토폴로지에서 ' + nd.id + ' 노드를 포커스했습니다.');
+        // 1. Nodes & Hardware
+        NODE_CATALOG.forEach((nd) => {
+          items.push({
+            cat: '노드 · 장비',
+            title: nd.id,
+            sub: nd.ip + ' · ' + nd.model,
+            tag: nd.alm,
+            tagCls: nd.alm.startsWith('CR') ? 'is-crit' : 'is-maj',
+            icon: ico('lucide:server'),
+            hay: (nd.id + ' ' + nd.ip + ' ' + nd.model + ' ' + nd.cards).toLowerCase(),
+            quick: nd.id === 'TEST-A' || nd.id === 'ILA-A',
+            run: () => {
+              openView('dash');
+              if (window.PSSDashboard && window.PSSDashboard.focusNode) {
+                window.PSSDashboard.focusNode(nd.id);
               }
-            });
+              toast('토폴로지에서 ' + nd.id + ' 노드를 포커스했습니다.');
+            }
           });
+        });
 
-          // 2. Services & Routing Display
+        // 2. Services & Routing Display
+        items.push({
+          cat: '서비스 · 광경로',
+          title: 'Routing Display (End-to-End)',
+          sub: 'Working / Protection 광경로 · Span Loss · 주파수',
+          tag: '광경로 ↗',
+          tagCls: 'is-cyan',
+          icon: ico('lucide:route'),
+          hay: 'routing display 광경로 working protection span loss 9550 ghz osnr'.toLowerCase(),
+          quick: true,
+          run: () => {
+            const firstSvc = mock.services && mock.services.rows && mock.services.rows[0];
+            if (firstSvc && window.PSSRoutingDisplay && window.PSSRoutingDisplay.showRoute) {
+              window.PSSRoutingDisplay.showRoute(firstSvc);
+            } else {
+              openView('scon');
+            }
+          }
+        });
+        const svcRows = (mock.services && mock.services.rows) || [];
+        svcRows.forEach((s) => {
+          const title = s.name || s.id || '400GbE Client Service';
+          const sub = (s.a || 'TEST-A') + ' ↔ ' + (s.z || 'TEST-B') + ' · ' + (s.rate || '400GbE');
           items.push({
             cat: '서비스 · 광경로',
-            title: 'Routing Display (End-to-End)',
-            sub: 'Working / Protection 광경로 · Span Loss · 주파수',
-            tag: '광경로 ↗',
+            title,
+            sub,
+            tag: 'Service',
             tagCls: 'is-cyan',
-            icon: ico('lucide:route'),
-            hay: 'routing display 광경로 working protection span loss 9550 ghz osnr'.toLowerCase(),
-            quick: true,
+            icon: ico('lucide:box'),
+            hay: (title + ' ' + sub + ' service client').toLowerCase(),
+            quick: false,
+            run: () => openView('scon')
+          });
+        });
+
+        // 3. Live Alarms
+        const alarms = (mock.dashboard && mock.dashboard.recentAlarms) || [];
+        alarms.forEach((a) => {
+          const sevCls =
+            a.sev === 'Critical' ? 'is-crit' : a.sev === 'Major' ? 'is-maj' : a.sev === 'Minor' ? 'is-min' : 'is-wrn';
+          items.push({
+            cat: '실시간 알람',
+            title: a.node + ' · ' + a.port,
+            sub: a.desc + ' (' + a.cond + ')',
+            tag: a.sev,
+            tagCls: sevCls,
+            icon: ico('lucide:alert-triangle'),
+            hay: (a.sev + ' ' + a.node + ' ' + a.port + ' ' + a.cond + ' ' + a.desc).toLowerCase(),
+            quick: false,
             run: () => {
-              const firstSvc = mock.services && mock.services.rows && mock.services.rows[0];
-              if (firstSvc && window.PSSRoutingDisplay && window.PSSRoutingDisplay.showRoute) {
-                window.PSSRoutingDisplay.showRoute(firstSvc);
-              } else {
-                openView('scon');
-              }
+              openView('fm');
+              toast(a.node + ' ' + a.port + ' (' + a.sev + ') 알람으로 이동했습니다.');
             }
           });
-          const svcRows = (mock.services && mock.services.rows) || [];
-          svcRows.forEach((s) => {
-            const title = s.name || s.id || '400GbE Client Service';
-            const sub = (s.a || 'TEST-A') + ' ↔ ' + (s.z || 'TEST-B') + ' · ' + (s.rate || '400GbE');
-            items.push({
-              cat: '서비스 · 광경로',
-              title,
-              sub,
-              tag: 'Service',
-              tagCls: 'is-cyan',
-              icon: ico('lucide:box'),
-              hay: (title + ' ' + sub + ' service client').toLowerCase(),
-              quick: false,
-              run: () => openView('scon')
-            });
+        });
+
+        // 4. All Menus from #mega
+        document.querySelectorAll('#mega .mi[data-goto]').forEach((btn) => {
+          const k = btn.dataset.goto;
+          if (!k) return;
+          const title = getViewLabel(k);
+          const sm = btn.querySelector('small');
+          const sub = sm ? sm.textContent.trim() : '';
+          items.push({
+            cat: '메뉴 빠른 이동',
+            title,
+            sub,
+            tag: '메뉴',
+            tagCls: 'is-menu',
+            icon: ico(getViewIconName(k)),
+            hay: (title + ' ' + sub + ' ' + k).toLowerCase(),
+            quick: k === 'fm' || k === 'trend' || k === 'report',
+            run: () => openView(k)
           });
+        });
 
-          // 3. Live Alarms
-          const alarms = (mock.dashboard && mock.dashboard.recentAlarms) || [];
-          alarms.forEach((a) => {
-            const sevCls =
-              a.sev === 'Critical' ? 'is-crit' : a.sev === 'Major' ? 'is-maj' : a.sev === 'Minor' ? 'is-min' : 'is-wrn';
-            items.push({
-              cat: '실시간 알람',
-              title: a.node + ' · ' + a.port,
-              sub: a.desc + ' (' + a.cond + ')',
-              tag: a.sev,
-              tagCls: sevCls,
-              icon: ico('lucide:alert-triangle'),
-              hay: (a.sev + ' ' + a.node + ' ' + a.port + ' ' + a.cond + ' ' + a.desc).toLowerCase(),
-              quick: false,
-              run: () => {
-                openView('fm');
-                toast(a.node + ' ' + a.port + ' (' + a.sev + ') 알람으로 이동했습니다.');
-              }
+        return items;
+      }
+
+      let flatMatches = [];
+      let activeIdx = 0;
+
+      function closePop() {
+        pop.hidden = true;
+        inp.setAttribute('aria-expanded', 'false');
+      }
+
+      function renderPop() {
+        const q = inp.value.trim().toLowerCase();
+        const all = collectIndex();
+        const matched = q ? all.filter((it) => it.hay.includes(q)) : all.filter((it) => it.quick);
+
+        const grouped = new Map();
+        const maxPerCat = q ? 4 : 6;
+        matched.forEach((it) => {
+          const key = q ? it.cat : '빠른 이동 · 추천 검색';
+          if (!grouped.has(key)) grouped.set(key, []);
+          if (grouped.get(key).length < maxPerCat) grouped.get(key).push(it);
+        });
+
+        flatMatches = [];
+        let html = '';
+        if (!grouped.size) {
+          html = '<div class="t10-sp-empty">"' + esc(inp.value.trim()) + '"에 해당하는 노드·서비스·알람·메뉴가 없습니다.</div>';
+        } else {
+          grouped.forEach((list, catLabel) => {
+            html += '<div class="t10-sp-group"><div class="t10-sp-cat">' + esc(catLabel) + '</div>';
+            list.forEach((it) => {
+              const idx = flatMatches.length;
+              flatMatches.push(it);
+              html +=
+                '<button type="button" class="t10-sp-item' + (idx === activeIdx ? ' is-hi' : '') +
+                '" role="option" data-sp-idx="' + idx + '">' +
+                '<span class="t10-sp-ico ' + it.tagCls + '">' + it.icon + '</span>' +
+                '<span class="t10-sp-copy"><b>' + esc(it.title) + '</b>' +
+                (it.sub ? '<em>' + esc(it.sub) + '</em>' : '') +
+                '</span>' +
+                '<span class="t10-sp-tag ' + it.tagCls + '">' + esc(it.tag) + '</span>' +
+                '</button>';
             });
-          });
-
-          // 4. All Menus from #mega
-          document.querySelectorAll('#mega .mi[data-goto]').forEach((btn) => {
-            const k = btn.dataset.goto;
-            if (!k) return;
-            const title = getViewLabel(k);
-            const sm = btn.querySelector('small');
-            const sub = sm ? sm.textContent.trim() : '';
-            items.push({
-              cat: '메뉴 빠른 이동',
-              title,
-              sub,
-              tag: '메뉴',
-              tagCls: 'is-menu',
-              icon: ico(getViewIconName(k)),
-              hay: (title + ' ' + sub + ' ' + k).toLowerCase(),
-              quick: k === 'fm' || k === 'trend' || k === 'report',
-              run: () => openView(k)
-            });
-          });
-
-          return items;
-        }
-
-        let flatMatches = [];
-        let activeIdx = 0;
-
-        function closePop() {
-          pop.hidden = true;
-          inp.setAttribute('aria-expanded', 'false');
-        }
-
-        function renderPop() {
-          const q = inp.value.trim().toLowerCase();
-          const all = collectIndex();
-          const matched = q ? all.filter((it) => it.hay.includes(q)) : all.filter((it) => it.quick);
-
-          const grouped = new Map();
-          const maxPerCat = q ? 4 : 6;
-          matched.forEach((it) => {
-            const key = q ? it.cat : '빠른 이동 · 추천 검색';
-            if (!grouped.has(key)) grouped.set(key, []);
-            if (grouped.get(key).length < maxPerCat) grouped.get(key).push(it);
-          });
-
-          flatMatches = [];
-          let html = '';
-          if (!grouped.size) {
-            html = '<div class="t10-sp-empty">"' + esc(inp.value.trim()) + '"에 해당하는 노드·서비스·알람·메뉴가 없습니다.</div>';
-          } else {
-            grouped.forEach((list, catLabel) => {
-              html += '<div class="t10-sp-group"><div class="t10-sp-cat">' + esc(catLabel) + '</div>';
-              list.forEach((it) => {
-                const idx = flatMatches.length;
-                flatMatches.push(it);
-                html +=
-                  '<button type="button" class="t10-sp-item' + (idx === activeIdx ? ' is-hi' : '') +
-                  '" role="option" data-sp-idx="' + idx + '">' +
-                  '<span class="t10-sp-ico ' + it.tagCls + '">' + it.icon + '</span>' +
-                  '<span class="t10-sp-copy"><b>' + esc(it.title) + '</b>' +
-                  (it.sub ? '<em>' + esc(it.sub) + '</em>' : '') +
-                  '</span>' +
-                  '<span class="t10-sp-tag ' + it.tagCls + '">' + esc(it.tag) + '</span>' +
-                  '</button>';
-              });
-              html += '</div>';
-            });
-          }
-          html += '<div class="t10-sp-foot"><span>↑↓ 이동</span><span>Enter 열기</span><span>Esc 닫기</span></div>';
-          pop.innerHTML = html;
-          if (activeIdx >= flatMatches.length) activeIdx = 0;
-          pop.hidden = false;
-          inp.setAttribute('aria-expanded', 'true');
-        }
-
-        function syncHi() {
-          pop.querySelectorAll('.t10-sp-item').forEach((el) => {
-            const isHi = Number(el.dataset.spIdx) === activeIdx;
-            el.classList.toggle('is-hi', isHi);
-            if (isHi) el.scrollIntoView({ block: 'nearest' });
+            html += '</div>';
           });
         }
+        html += '<div class="t10-sp-foot"><span>↑↓ 이동</span><span>Enter 열기</span><span>Esc 닫기</span></div>';
+        pop.innerHTML = html;
+        if (activeIdx >= flatMatches.length) activeIdx = 0;
+        pop.hidden = false;
+        inp.setAttribute('aria-expanded', 'true');
+      }
 
-        function runAt(idx) {
-          const it = flatMatches[idx];
-          if (!it) return;
+      function syncHi() {
+        pop.querySelectorAll('.t10-sp-item').forEach((el) => {
+          const isHi = Number(el.dataset.spIdx) === activeIdx;
+          el.classList.toggle('is-hi', isHi);
+          if (isHi) el.scrollIntoView({ block: 'nearest' });
+        });
+      }
+
+      function runAt(idx) {
+        const it = flatMatches[idx];
+        if (!it) return;
+        closePop();
+        inp.value = '';
+        inp.blur();
+        it.run();
+      }
+
+      inp.addEventListener('focus', () => {
+        activeIdx = 0;
+        renderPop();
+      });
+      inp.addEventListener('input', () => {
+        activeIdx = 0;
+        renderPop();
+      });
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
           closePop();
-          inp.value = '';
           inp.blur();
-          it.run();
+          return;
         }
-
-        inp.addEventListener('focus', () => {
-          activeIdx = 0;
-          renderPop();
-        });
-        inp.addEventListener('input', () => {
-          activeIdx = 0;
-          renderPop();
-        });
-        inp.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape') {
-            closePop();
-            inp.blur();
-            return;
-          }
-          if (pop.hidden) return;
-          if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            if (flatMatches.length) {
-              activeIdx = (activeIdx + 1) % flatMatches.length;
-              syncHi();
-            }
-          } else if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            if (flatMatches.length) {
-              activeIdx = (activeIdx - 1 + flatMatches.length) % flatMatches.length;
-              syncHi();
-            }
-          } else if (e.key === 'Enter') {
-            e.preventDefault();
-            runAt(activeIdx);
-          }
-        });
-
-        pop.addEventListener('mousedown', (e) => {
-          const item = e.target.closest('[data-sp-idx]');
-          if (!item) return;
+        if (pop.hidden) return;
+        if (e.key === 'ArrowDown') {
           e.preventDefault();
-          runAt(Number(item.dataset.spIdx));
-        });
-
-        document.addEventListener('click', (e) => {
-          if (!e.target.closest('#t10SearchWrap')) closePop();
-        });
-
-        document.addEventListener('keydown', (e) => {
-          if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-            e.preventDefault();
-            inp.focus();
-            inp.select();
-            activeIdx = 0;
-            renderPop();
+          if (flatMatches.length) {
+            activeIdx = (activeIdx + 1) % flatMatches.length;
+            syncHi();
           }
-        });
-      })();
-
-      if (bLive) {
-        bLive.addEventListener('click', () => openView('fm'));
-      }
-
-      const vtabs = $('vtabs');
-      if (vtabs) {
-        vtabs.addEventListener('click', (e) => {
-          if (e.target.closest('[data-exit-split]')) {
-            exitSplit();
-            return;
-          }
-          if (e.target.closest('[data-restore-deck]')) {
-            restoreDefaultDeck();
-            return;
-          }
-          if (e.target.closest('[data-deck-overview]')) {
-            setOverview(!state.overviewOpen);
-            return;
-          }
-          const stepBtn = e.target.closest('[data-deck-step]');
-          if (stepBtn) {
-            stepCard(Number(stepBtn.dataset.deckStep));
-            return;
-          }
-          const closeBtn = e.target.closest('[data-close]');
-          if (closeBtn) {
-            e.stopPropagation();
-            closeTab(closeBtn.dataset.close);
-            return;
-          }
-          const tabBtn = e.target.closest('[data-v]');
-          if (tabBtn) {
-            openView(tabBtn.dataset.v);
-          }
-        });
-
-        vtabs.addEventListener('contextmenu', (e) => {
-          const tabBtn = e.target.closest('[role="tab"][data-v]');
-          if (!tabBtn) return;
+        } else if (e.key === 'ArrowUp') {
           e.preventDefault();
-          openTabContextMenu(tabBtn.dataset.v, e.clientX, e.clientY);
-        });
-
-        vtabs.addEventListener('wheel', (e) => {
-          const pillsEl = e.target.closest('.deck-pills');
-          if (!pillsEl || pillsEl.scrollWidth <= pillsEl.clientWidth + 2) return;
-          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-            e.preventDefault();
-            pillsEl.scrollLeft += e.deltaY;
+          if (flatMatches.length) {
+            activeIdx = (activeIdx - 1 + flatMatches.length) % flatMatches.length;
+            syncHi();
           }
-        }, { passive: false });
-      }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          runAt(activeIdx);
+        }
+      });
+
+      pop.addEventListener('mousedown', (e) => {
+        const item = e.target.closest('[data-sp-idx]');
+        if (!item) return;
+        e.preventDefault();
+        runAt(Number(item.dataset.spIdx));
+      });
 
       document.addEventListener('click', (e) => {
-        if (!e.target.closest('#mega') && !e.target.closest('#mbar') && !e.target.closest('#t4Rail')) closeMega();
-        if (!e.target.closest('#tabCtxMenu')) closeTabMenu();
+        if (!e.target.closest('#t10SearchWrap')) closePop();
       });
-
-      document.addEventListener('contextmenu', (e) => {
-        if (!e.target.closest('#vtabs') && !e.target.closest('#tabCtxMenu')) closeTabMenu();
-      });
-
-      const modalEl = $('modal');
-      if (modalEl) {
-        modalEl.addEventListener('click', (e) => {
-          if (e.target === modalEl) closeModal();
-        });
-      }
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeMega();
-          closeTabMenu();
-          if (state.overviewOpen) {
-            setOverview(false);
-            return;
-          }
-          if (modalEl && modalEl.classList.contains('show')) closeModal();
-        } else if (e.altKey && e.key === 'ArrowRight') {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
-          stepCard(1);
-        } else if (e.altKey && e.key === 'ArrowLeft') {
-          e.preventDefault();
-          stepCard(-1);
+          inp.focus();
+          inp.select();
+          activeIdx = 0;
+          renderPop();
+        }
+      });
+    })();
+
+    if (bLive) {
+      bLive.addEventListener('click', () => openView('fm'));
+    }
+
+    const vtabs = $('vtabs');
+    if (vtabs) {
+      vtabs.addEventListener('click', (e) => {
+        if (e.target.closest('[data-exit-split]')) {
+          exitSplit();
+          return;
+        }
+        if (e.target.closest('[data-restore-deck]')) {
+          restoreDefaultDeck();
+          return;
+        }
+        if (e.target.closest('[data-deck-overview]')) {
+          setOverview(!state.overviewOpen);
+          return;
+        }
+        const stepBtn = e.target.closest('[data-deck-step]');
+        if (stepBtn) {
+          stepCard(Number(stepBtn.dataset.deckStep));
+          return;
+        }
+        const closeBtn = e.target.closest('[data-close]');
+        if (closeBtn) {
+          e.stopPropagation();
+          closeTab(closeBtn.dataset.close);
+          return;
+        }
+        const tabBtn = e.target.closest('[data-v]');
+        if (tabBtn) {
+          openView(tabBtn.dataset.v);
         }
       });
 
-      const params = new URLSearchParams(window.location.search);
-      const initMode = params.get('view') || document.body.dataset.initialView || 'dashboard';
+      vtabs.addEventListener('contextmenu', (e) => {
+        const tabBtn = e.target.closest('[role="tab"][data-v]');
+        if (!tabBtn) return;
+        e.preventDefault();
+        openTabContextMenu(tabBtn.dataset.v, e.clientX, e.clientY);
+      });
 
-      if (initMode === 'routing') {
-        state.openTabs = ['dash', 'scon', 'fm', 'nodes'];
-        state.currentView = 'scon';
-        renderView();
-        window.PSSRoutingDisplay.showRoute(window.PSS_MOCK.services.rows[0]);
-      } else if (initMode === 'services' || initMode === 'scon') {
-        state.openTabs = ['dash', 'scon', 'fm', 'nodes'];
-        state.currentView = 'scon';
-        renderView();
-      } else if (initMode === 'overview') {
-        state.openTabs = ['dash', 'scon', 'fm', 'nodes'];
-        state.currentView = 'dash';
-        renderView();
-        setOverview(true);
-      } else {
-        state.openTabs = ['dash', 'scon', 'fm', 'nodes'];
-        state.currentView = 'dash';
-        renderView();
-      }
+      vtabs.addEventListener('wheel', (e) => {
+        const pillsEl = e.target.closest('.deck-pills');
+        if (!pillsEl || pillsEl.scrollWidth <= pillsEl.clientWidth + 2) return;
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          pillsEl.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
     }
 
-    window.PSSApp = {
-      openView,
-      closeTab,
-      stepCard,
-      setOverview,
-      modal,
-      closeModal,
-      toast
-    };
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#mega') && !e.target.closest('#mbar') && !e.target.closest('#t4Rail')) closeMega();
+      if (!e.target.closest('#tabCtxMenu')) closeTabMenu();
+    });
 
-    document.addEventListener('DOMContentLoaded', init);
-  }) ();
+    document.addEventListener('contextmenu', (e) => {
+      if (!e.target.closest('#vtabs') && !e.target.closest('#tabCtxMenu')) closeTabMenu();
+    });
+
+    const modalEl = $('modal');
+    if (modalEl) {
+      modalEl.addEventListener('click', (e) => {
+        if (e.target === modalEl) closeModal();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeMega();
+        closeTabMenu();
+        if (state.overviewOpen) {
+          setOverview(false);
+          return;
+        }
+        if (modalEl && modalEl.classList.contains('show')) closeModal();
+      } else if (e.altKey && e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepCard(1);
+      } else if (e.altKey && e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepCard(-1);
+      }
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initMode = params.get('view') || document.body.dataset.initialView || 'dashboard';
+
+    if (initMode === 'routing') {
+      state.openTabs = ['dash', 'scon', 'fm', 'nodes'];
+      state.currentView = 'scon';
+      renderView();
+      window.PSSRoutingDisplay.showRoute(window.PSS_MOCK.services.rows[0]);
+    } else if (initMode === 'services' || initMode === 'scon') {
+      state.openTabs = ['dash', 'scon', 'fm', 'nodes'];
+      state.currentView = 'scon';
+      renderView();
+    } else if (initMode === 'overview') {
+      state.openTabs = ['dash', 'scon', 'fm', 'nodes'];
+      state.currentView = 'dash';
+      renderView();
+      setOverview(true);
+    } else {
+      state.openTabs = ['dash', 'scon', 'fm', 'nodes'];
+      state.currentView = 'dash';
+      renderView();
+    }
+  }
+
+  window.PSSApp = {
+    openView,
+    closeTab,
+    stepCard,
+    setOverview,
+    modal,
+    closeModal,
+    toast
+  };
+
+  document.addEventListener('DOMContentLoaded', init);
+})();

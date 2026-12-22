@@ -13,6 +13,14 @@
 
 /* ---- 1. Desktop Coordinate Alignment (Hero 320px + Tree 220px + Topology) ---- */
 @media (min-width: 1200px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell main.grid {
+    padding-top: 8px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell #t4Rail.t4-rail {
+    top: 62px !important;
+  }
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-float-health.t9-exec-hero {
     top: 0 !important;
     width: 320px !important;
@@ -80,6 +88,10 @@
 }
 
 /* ---- 1-B. Open-Canvas Sub-Pages: Dissolve Outer .deck-card Frame & Header (Match Dashboard) ---- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .empty-workspace {
+  border-radius: var(--stn-radius-12) !important;
+}
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash']) {
   background: transparent !important;
   background-image: none !important;
@@ -91,11 +103,11 @@
   overflow: visible !important;
 }
 
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-stage:not(.is-split) .deck-card:not([data-card-key='dash']) > .deck-card-head {
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-stage:not(.is-split) .deck-card:not([data-card-key='dash'])>.deck-card-head {
   display: none !important;
 }
 
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash']) > .deck-card-body {
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash'])>.deck-card-body {
   padding: 0 !important;
   overflow-y: auto !important;
   display: flex !important;
@@ -103,11 +115,11 @@
   min-height: 0 !important;
 }
 
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash']) > .deck-card-body:has(> .cn) {
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash'])>.deck-card-body:has(> .cn) {
   overflow: hidden !important;
 }
 
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash']) > .deck-card-body > .cn {
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash'])>.deck-card-body>.cn {
   display: flex !important;
   flex-direction: column !important;
   flex: 1 1 0 !important;
@@ -116,15 +128,15 @@
   overflow: hidden !important;
 }
 
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash']) > .deck-card-body > .cn > .dashh,
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash']) > .deck-card-body > .cn > .ndsv,
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash']) > .deck-card-body > .cn > .ndtabs,
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash']) > .deck-card-body > .cn > .cntb,
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash']) > .deck-card-body > .cn > .cnft {
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash'])>.deck-card-body>.cn>.dashh,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash'])>.deck-card-body>.cn>.ndsv,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash'])>.deck-card-body>.cn>.ndtabs,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash'])>.deck-card-body>.cn>.cntb,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash'])>.deck-card-body>.cn>.cnft {
   flex: 0 0 auto !important;
 }
 
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash']) > .deck-card-body > .cn > .cntw {
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash'])>.deck-card-body>.cn>.cntw {
   flex: 1 1 0 !important;
   min-height: 0 !important;
   overflow: auto !important;
@@ -158,7 +170,7 @@
 }
 
 @media (max-width: 1199px) {
-  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash']) > .deck-card-body > .cn > .cntw {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .deck-card:not([data-card-key='dash'])>.deck-card-body>.cn>.cntw {
     max-height: calc(100vh - 240px);
   }
 }
@@ -239,13 +251,33 @@ body.t11-shell .t11-dd-dot {
   flex: none;
 }
 
-body.t11-shell .t11-dd-dot.is-crit { background: var(--stn-critical); }
-body.t11-shell .t11-dd-dot.is-maj  { background: var(--stn-major); }
-body.t11-shell .t11-dd-dot.is-min  { background: var(--stn-minor); }
-body.t11-shell .t11-dd-dot.is-wrn  { background: var(--stn-warning); }
-body.t11-shell .t11-dd-dot.is-ok   { background: var(--stn-grade-normal); }
-body.t11-shell .t11-dd-dot.is-w    { background: var(--stn-routing-working-stroke); }
-body.t11-shell .t11-dd-dot.is-p    { background: var(--stn-routing-protection-stroke); }
+body.t11-shell .t11-dd-dot.is-crit {
+  background: var(--stn-critical);
+}
+
+body.t11-shell .t11-dd-dot.is-maj {
+  background: var(--stn-major);
+}
+
+body.t11-shell .t11-dd-dot.is-min {
+  background: var(--stn-minor);
+}
+
+body.t11-shell .t11-dd-dot.is-wrn {
+  background: var(--stn-warning);
+}
+
+body.t11-shell .t11-dd-dot.is-ok {
+  background: var(--stn-grade-normal);
+}
+
+body.t11-shell .t11-dd-dot.is-w {
+  background: var(--stn-routing-working-stroke);
+}
+
+body.t11-shell .t11-dd-dot.is-p {
+  background: var(--stn-routing-protection-stroke);
+}
 
 body.t11-shell .t11-dd-menu {
   position: absolute;
@@ -1193,10 +1225,21 @@ body.t11-shell .t11-hao-center strong {
   font-variant-numeric: tabular-nums;
 }
 
-body.t11-shell .t11-hao-center strong.is-crit { color: var(--stn-critical); }
-body.t11-shell .t11-hao-center strong.is-maj  { color: var(--stn-major); }
-body.t11-shell .t11-hao-center strong.is-min  { color: var(--stn-minor); }
-body.t11-shell .t11-hao-center strong.is-wrn  { color: var(--stn-warning); }
+body.t11-shell .t11-hao-center strong.is-crit {
+  color: var(--stn-critical);
+}
+
+body.t11-shell .t11-hao-center strong.is-maj {
+  color: var(--stn-major);
+}
+
+body.t11-shell .t11-hao-center strong.is-min {
+  color: var(--stn-minor);
+}
+
+body.t11-shell .t11-hao-center strong.is-wrn {
+  color: var(--stn-warning);
+}
 
 body.t11-shell .t11-hao-center span {
   font-size: 9.5px;
@@ -1306,19 +1349,39 @@ body.t11-shell .t11-or-bar {
 }
 
 body.t11-shell .t11-or-seg.s-1,
-body.t11-shell .t11-or-dot.s-1 { background: var(--stn-chart-series-1); }
+body.t11-shell .t11-or-dot.s-1 {
+  background: var(--stn-chart-series-1);
+}
+
 body.t11-shell .t11-or-seg.s-2,
-body.t11-shell .t11-or-dot.s-2 { background: var(--stn-chart-series-2); }
+body.t11-shell .t11-or-dot.s-2 {
+  background: var(--stn-chart-series-2);
+}
+
 body.t11-shell .t11-or-seg.s-3,
-body.t11-shell .t11-or-dot.s-3 { background: var(--stn-chart-series-3); }
+body.t11-shell .t11-or-dot.s-3 {
+  background: var(--stn-chart-series-3);
+}
+
 body.t11-shell .t11-or-seg.s-4,
-body.t11-shell .t11-or-dot.s-4 { background: var(--stn-chart-series-4); }
+body.t11-shell .t11-or-dot.s-4 {
+  background: var(--stn-chart-series-4);
+}
+
 body.t11-shell .t11-or-seg.s-5,
-body.t11-shell .t11-or-dot.s-5 { background: var(--stn-chart-series-5); }
+body.t11-shell .t11-or-dot.s-5 {
+  background: var(--stn-chart-series-5);
+}
+
 body.t11-shell .t11-or-seg.s-6,
-body.t11-shell .t11-or-dot.s-6 { background: var(--stn-major); }
+body.t11-shell .t11-or-dot.s-6 {
+  background: var(--stn-major);
+}
+
 body.t11-shell .t11-or-seg.s-7,
-body.t11-shell .t11-or-dot.s-7 { background: var(--stn-critical); }
+body.t11-shell .t11-or-dot.s-7 {
+  background: var(--stn-critical);
+}
 
 body.t11-shell .t11-or-legs {
   display: flex;
@@ -1608,10 +1671,21 @@ body.t11-shell .t11-fs-btn i {
   flex: none;
 }
 
-body.t11-shell .t11-fs-btn.is-crit i { background: var(--stn-critical); }
-body.t11-shell .t11-fs-btn.is-maj i  { background: var(--stn-major); }
-body.t11-shell .t11-fs-btn.is-min i  { background: var(--stn-minor); }
-body.t11-shell .t11-fs-btn.is-wrn i  { background: var(--stn-warning); }
+body.t11-shell .t11-fs-btn.is-crit i {
+  background: var(--stn-critical);
+}
+
+body.t11-shell .t11-fs-btn.is-maj i {
+  background: var(--stn-major);
+}
+
+body.t11-shell .t11-fs-btn.is-min i {
+  background: var(--stn-minor);
+}
+
+body.t11-shell .t11-fs-btn.is-wrn i {
+  background: var(--stn-warning);
+}
 
 body.t11-shell .t11-fs-btn em {
   font-style: normal;
@@ -1772,9 +1846,11 @@ body.t11-shell .t11-ft-proj {
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-st-crit {
   border-color: color-mix(in srgb, var(--stn-critical) 48%, var(--stn-glass-border)) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-st-crit::before {
   background: radial-gradient(ellipse at center, color-mix(in srgb, var(--stn-critical) 26%, transparent) 0%, transparent 72%) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node-corner.is-st-crit {
   background: var(--stn-critical) !important;
   color: var(--stn-static-white) !important;
@@ -1784,9 +1860,11 @@ body.t11-shell .t11-ft-proj {
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-st-warn {
   border-color: color-mix(in srgb, var(--stn-major) 48%, var(--stn-glass-border)) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-st-warn::before {
   background: radial-gradient(ellipse at center, color-mix(in srgb, var(--stn-major) 26%, transparent) 0%, transparent 72%) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node-corner.is-st-warn {
   background: var(--stn-major) !important;
   color: var(--stn-static-white) !important;
@@ -1796,9 +1874,11 @@ body.t11-shell .t11-ft-proj {
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-terminal.is-st-ok {
   border-color: color-mix(in srgb, var(--stn-grade-normal) 46%, var(--stn-glass-border)) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-terminal.is-st-ok::before {
   background: radial-gradient(ellipse at center, color-mix(in srgb, var(--stn-grade-normal) 24%, transparent) 0%, transparent 72%) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node-corner.is-terminal.is-st-ok {
   background: var(--stn-grade-normal) !important;
   color: var(--stn-static-white) !important;
@@ -1808,9 +1888,11 @@ body.t11-shell .t11-ft-proj {
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-working.is-st-ok {
   border-color: color-mix(in srgb, var(--stn-routing-working-stroke) 50%, var(--stn-glass-border)) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-working.is-st-ok::before {
   background: radial-gradient(ellipse at center, color-mix(in srgb, var(--stn-routing-working-stroke) 26%, transparent) 0%, transparent 72%) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node-corner.is-working.is-st-ok {
   background: var(--stn-routing-working-stroke) !important;
   color: var(--stn-static-white) !important;
@@ -1820,9 +1902,11 @@ body.t11-shell .t11-ft-proj {
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-prot.is-st-ok {
   border-color: color-mix(in srgb, var(--stn-routing-protection-stroke) 50%, var(--stn-glass-border)) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node.is-prot.is-st-ok::before {
   background: radial-gradient(ellipse at center, color-mix(in srgb, var(--stn-routing-protection-stroke) 26%, transparent) 0%, transparent 72%) !important;
 }
+
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t4-node-corner.is-prot.is-st-ok {
   background: var(--stn-routing-protection-stroke) !important;
   color: var(--stn-static-white) !important;
@@ -1863,11 +1947,14 @@ body.t11-shell .t11-t6-node-g:focus {
 }
 
 @keyframes t11SpanBlink {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
     stroke-width: 2.6;
     filter: none;
   }
+
   50% {
     opacity: 0.22;
     stroke-width: 4.4;
@@ -2045,10 +2132,13 @@ body.t11-shell .t11-t6-node-g.is-hub .t11-t6-dot {
 }
 
 @keyframes t11CritBeacon {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
     filter: drop-shadow(0 0 6px var(--stn-critical));
   }
+
   50% {
     opacity: 0.34;
     filter: drop-shadow(0 0 1px var(--stn-critical));
@@ -2060,7 +2150,9 @@ body.t11-shell .t11-t6-node-g.is-hub .t11-t6-dot {
     opacity: 0.72;
     transform: scale(1);
   }
-  75%, 100% {
+
+  75%,
+  100% {
     opacity: 0;
     transform: scale(2.7);
   }
@@ -2287,11 +2379,9 @@ body.t11-shell .t11-t6-node-g.is-expanded-host {
   box-sizing: border-box;
   border-radius: var(--stn-radius-12);
   background:
-    linear-gradient(
-      160deg,
+    linear-gradient(160deg,
       color-mix(in srgb, var(--stn-static-white) 92%, transparent) 0%,
-      color-mix(in srgb, var(--stn-static-white) 78%, transparent) 100%
-    );
+      color-mix(in srgb, var(--stn-static-white) 78%, transparent) 100%);
   -webkit-backdrop-filter: blur(26px) saturate(185%);
   backdrop-filter: blur(26px) saturate(185%);
   border: 1.5px solid color-mix(in srgb, var(--stn-secondary) 56%, var(--stn-glass-border));
@@ -2354,11 +2444,9 @@ body.t11-shell .t11-node-card.is-compact-card .t11-np-alm {
 
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t11-shell .t11-node-card {
   background:
-    linear-gradient(
-      160deg,
+    linear-gradient(160deg,
       color-mix(in srgb, var(--stn-obsidian-800) 90%, transparent) 0%,
-      color-mix(in srgb, var(--stn-obsidian-950) 92%, transparent) 100%
-    );
+      color-mix(in srgb, var(--stn-obsidian-950) 92%, transparent) 100%);
   border-color: color-mix(in srgb, var(--stn-cyan-400) 56%, var(--stn-ice-rim));
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 24%, transparent),
@@ -2728,6 +2816,7 @@ body.t11-shell .t11-nc-close:hover {
 }
 
 @media (max-width: 640px) {
+
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell header.top .t11-hdr-clock,
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell header.top .t11-hdr-refresh {
     display: none !important;
@@ -2752,9 +2841,9 @@ body.t11-shell .t11-nc-close:hover {
     gap: 8px !important;
   }
 
-  body.t11-shell .t11-ft-head > span:nth-child(2),
-  body.t11-shell .t11-ft-head > span:nth-child(4),
-  body.t11-shell .t11-ft-head > span:nth-child(5),
+  body.t11-shell .t11-ft-head>span:nth-child(2),
+  body.t11-shell .t11-ft-head>span:nth-child(4),
+  body.t11-shell .t11-ft-head>span:nth-child(5),
   body.t11-shell .t11-ft-row .t11-ft-proj,
   body.t11-shell .t11-ft-row .m,
   body.t11-shell .t11-ft-row .t11-ft-cond,
@@ -2781,11 +2870,25 @@ body.t11-shell {
 }
 
 @keyframes t11IconPop {
-  0%   { transform: scale(1); }
-  40%  { transform: scale(1.26); }
-  70%  { transform: scale(0.92); }
-  88%  { transform: scale(1.06); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.26);
+  }
+
+  70% {
+    transform: scale(0.92);
+  }
+
+  88% {
+    transform: scale(1.06);
+  }
+
+  100% {
+    transform: scale(1);
+  }
 }
 
 @keyframes t11MegaIn {
@@ -2794,6 +2897,7 @@ body.t11-shell {
     translate: -10px 0;
     scale: 0.985;
   }
+
   100% {
     opacity: 1;
     translate: 0 0;
@@ -2806,6 +2910,7 @@ body.t11-shell {
     opacity: 0;
     transform: translateY(-6px) scale(0.96);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -2822,6 +2927,7 @@ body.t11-shell .t11-pop {
     opacity: 0;
     transform: translateY(18px) scale(0.985);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -2833,6 +2939,7 @@ body.t11-shell .t11-pop {
     opacity: 0;
     transform: translateY(14px) scale(0.95);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -2844,6 +2951,7 @@ body.t11-shell .t11-pop {
     opacity: 0;
     transform: scale(0.72) rotate(-85deg);
   }
+
   100% {
     opacity: 1;
     transform: scale(1) rotate(0deg);
@@ -2855,6 +2963,7 @@ body.t11-shell .t11-pop {
     opacity: 0;
     transform: scale(0.72);
   }
+
   100% {
     opacity: 1;
     transform: scale(1);
@@ -2866,6 +2975,7 @@ body.t11-shell .t11-pop {
     opacity: 0.25;
     transform: scaleX(0);
   }
+
   100% {
     opacity: 1;
     transform: scaleX(1);
@@ -2877,6 +2987,7 @@ body.t11-shell .t11-pop {
     opacity: 0;
     transform: translateX(-10px);
   }
+
   100% {
     opacity: 1;
     transform: translateX(0);
@@ -2933,12 +3044,10 @@ body.t11-shell .t11-dash.t11-intro .t11-ft-row:nth-child(-n + 6) {
 @media (min-width: 1200px) {
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell #t4Rail.t4-rail {
     background:
-      linear-gradient(
-        165deg,
+      linear-gradient(165deg,
         color-mix(in srgb, var(--stn-static-white) 76%, transparent) 0%,
         color-mix(in srgb, var(--stn-static-white) 54%, transparent) 48%,
-        color-mix(in srgb, var(--stn-static-white) 68%, transparent) 100%
-      ) !important;
+        color-mix(in srgb, var(--stn-static-white) 68%, transparent) 100%) !important;
     -webkit-backdrop-filter: blur(26px) saturate(160%) !important;
     backdrop-filter: blur(26px) saturate(160%) !important;
     border: 1px solid color-mix(in srgb, var(--stn-static-white) 80%, var(--stn-glass-border)) !important;
@@ -2947,18 +3056,16 @@ body.t11-shell .t11-dash.t11-intro .t11-ft-row:nth-child(-n + 6) {
       inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 95%, transparent),
       inset 0 0 0 1px color-mix(in srgb, var(--stn-static-white) 42%, transparent) !important;
     border-radius: var(--stn-radius-12) !important;
-    padding: 8px 6px !important;
+    padding: 6px !important;
     overflow: visible !important;
   }
 
   :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t11-shell #t4Rail.t4-rail {
     background:
-      linear-gradient(
-        165deg,
+      linear-gradient(165deg,
         color-mix(in srgb, var(--stn-obsidian-800) 68%, transparent) 0%,
         color-mix(in srgb, var(--stn-obsidian-900) 60%, transparent) 48%,
-        color-mix(in srgb, var(--stn-obsidian-950) 74%, transparent) 100%
-      ) !important;
+        color-mix(in srgb, var(--stn-obsidian-950) 74%, transparent) 100%) !important;
     border-color: color-mix(in srgb, var(--stn-ice-rim) 24%, transparent) !important;
     box-shadow:
       0 18px 44px var(--stn-opacity-black-45),
@@ -2978,8 +3085,8 @@ body.t11-shell .t11-dash.t11-intro .t11-ft-row:nth-child(-n + 6) {
     z-index: 0;
   }
 
-  body.t11-shell #t4Rail.t4-rail > .t4-rail-group,
-  body.t11-shell #t4Rail.t4-rail > .t4-rail-sep {
+  body.t11-shell #t4Rail.t4-rail>.t4-rail-group,
+  body.t11-shell #t4Rail.t4-rail>.t4-rail-sep {
     position: relative;
     z-index: 1;
   }
@@ -2990,10 +3097,18 @@ body.t11-shell .t11-dash.t11-intro .t11-ft-row:nth-child(-n + 6) {
     left: 0;
     width: 38px;
     height: 38px;
+    box-sizing: border-box;
     border-radius: var(--stn-radius-12);
-    background: color-mix(in srgb, var(--stn-secondary) 14%, transparent);
+    background:
+      radial-gradient(125% 95% at 50% 0%,
+        color-mix(in srgb, var(--stn-static-white) 58%, transparent) 0%,
+        transparent 68%),
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--stn-secondary) 16%, transparent) 0%,
+        color-mix(in srgb, var(--stn-secondary) 9%, transparent) 100%);
+    border: 1px solid color-mix(in srgb, var(--stn-secondary) 26%, transparent);
     box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 70%, transparent),
+      inset 0 4px 8px 0px color-mix(in srgb, var(--stn-static-white) 70%, transparent),
       inset 0 0 0 1px color-mix(in srgb, var(--stn-secondary) 26%, transparent);
     opacity: 0;
     pointer-events: none;
@@ -3007,9 +3122,16 @@ body.t11-shell .t11-dash.t11-intro .t11-ft-row:nth-child(-n + 6) {
   }
 
   :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t11-shell #t4Rail .t11-rail-hl {
-    background: color-mix(in srgb, var(--stn-static-white) 12%, transparent);
+    background:
+      radial-gradient(125% 95% at 50% 0%,
+        color-mix(in srgb, var(--stn-static-white) 18%, transparent) 0%,
+        transparent 68%),
+      linear-gradient(180deg,
+        color-mix(in srgb, var(--stn-static-white) 13%, transparent) 0%,
+        color-mix(in srgb, var(--stn-static-white) 6%, transparent) 100%);
+    border-color: color-mix(in srgb, var(--stn-static-white) 18%, transparent);
     box-shadow:
-      inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 30%, transparent),
+      inset 0 4px 8px 0px color-mix(in srgb, var(--stn-static-white) 30%, transparent),
       inset 0 0 0 1px color-mix(in srgb, var(--stn-static-white) 14%, transparent);
   }
 
@@ -3031,12 +3153,10 @@ body.t11-shell .t11-dash.t11-intro .t11-ft-row:nth-child(-n + 6) {
 /* ---- 7-A. Submenu Mega Layer (#mega.mega) — 3-Layer Liquid Glass & Spring Cards ---- */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell #mega.mega {
   background:
-    linear-gradient(
-      160deg,
+    linear-gradient(160deg,
       color-mix(in srgb, var(--stn-static-white) 76%, transparent) 0%,
       color-mix(in srgb, var(--stn-static-white) 56%, transparent) 44%,
-      color-mix(in srgb, var(--stn-static-white) 68%, transparent) 100%
-    ) !important;
+      color-mix(in srgb, var(--stn-static-white) 68%, transparent) 100%) !important;
   -webkit-backdrop-filter: blur(28px) saturate(155%) !important;
   backdrop-filter: blur(28px) saturate(155%) !important;
   border: 1px solid color-mix(in srgb, var(--stn-static-white) 78%, var(--stn-glass-border)) !important;
@@ -3051,12 +3171,10 @@ body.t11-shell .t11-dash.t11-intro .t11-ft-row:nth-child(-n + 6) {
 
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t11-shell #mega.mega {
   background:
-    linear-gradient(
-      160deg,
+    linear-gradient(160deg,
       color-mix(in srgb, var(--stn-obsidian-800) 68%, transparent) 0%,
       color-mix(in srgb, var(--stn-obsidian-900) 62%, transparent) 46%,
-      color-mix(in srgb, var(--stn-obsidian-950) 74%, transparent) 100%
-    ) !important;
+      color-mix(in srgb, var(--stn-obsidian-950) 74%, transparent) 100%) !important;
   border-color: color-mix(in srgb, var(--stn-ice-rim) 26%, transparent) !important;
   box-shadow:
     0 28px 68px var(--stn-opacity-black-45),
@@ -3082,7 +3200,7 @@ body.t11-shell .t11-dash.t11-intro .t11-ft-row:nth-child(-n + 6) {
   z-index: 0 !important;
 }
 
-:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell #mega.mega > * {
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell #mega.mega>* {
   position: relative;
   z-index: 1;
 }
@@ -3106,11 +3224,9 @@ body.t11-shell #mega .t11-mega-hl {
   box-sizing: border-box;
   border-radius: var(--stn-radius-12);
   background:
-    linear-gradient(
-      160deg,
+    linear-gradient(160deg,
       color-mix(in srgb, var(--stn-static-white) 72%, transparent) 0%,
-      color-mix(in srgb, var(--stn-static-white) 46%, transparent) 100%
-    );
+      color-mix(in srgb, var(--stn-static-white) 46%, transparent) 100%);
   border: 1px solid color-mix(in srgb, var(--stn-secondary) 46%, color-mix(in srgb, var(--stn-static-white) 84%, transparent));
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 98%, transparent),
@@ -3127,11 +3243,9 @@ body.t11-shell #mega .t11-mega-hl {
 
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t11-shell #mega .t11-mega-hl {
   background:
-    linear-gradient(
-      160deg,
+    linear-gradient(160deg,
       color-mix(in srgb, var(--stn-static-white) 16%, transparent) 0%,
-      color-mix(in srgb, var(--stn-static-white) 8%, transparent) 100%
-    );
+      color-mix(in srgb, var(--stn-static-white) 8%, transparent) 100%);
   border-color: color-mix(in srgb, var(--stn-ice-rim) 36%, transparent);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 44%, transparent),
@@ -3142,11 +3256,9 @@ body.t11-shell #mega .t11-mega-hl {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
   background:
-    linear-gradient(
-      160deg,
+    linear-gradient(160deg,
       color-mix(in srgb, var(--stn-static-white) 36%, transparent) 0%,
-      color-mix(in srgb, var(--stn-static-white) 26%, transparent) 100%
-    ) !important;
+      color-mix(in srgb, var(--stn-static-white) 26%, transparent) 100%) !important;
   border: 1px solid color-mix(in srgb, var(--stn-static-white) 42%, var(--stn-glass-border)) !important;
   box-shadow: none !important;
   color: var(--stn-text-primary);
@@ -3159,11 +3271,9 @@ body.t11-shell #mega .t11-mega-hl {
 
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t11-shell #mega .mi {
   background:
-    linear-gradient(
-      160deg,
+    linear-gradient(160deg,
       color-mix(in srgb, var(--stn-static-white) 7%, transparent) 0%,
-      color-mix(in srgb, var(--stn-static-white) 3%, transparent) 100%
-    ) !important;
+      color-mix(in srgb, var(--stn-static-white) 3%, transparent) 100%) !important;
   border-color: color-mix(in srgb, var(--stn-static-white) 11%, transparent) !important;
   box-shadow: none !important;
 }
@@ -3240,12 +3350,10 @@ body.t11-shell #mega .t11-mega-hl {
 /* ---- 7-B. Left Project Tree — 3-Layer Glass + Sliding Hover Pill + Smooth Grid Accordion ---- */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-tree-pane {
   background:
-    linear-gradient(
-      160deg,
+    linear-gradient(160deg,
       color-mix(in srgb, var(--stn-static-white) 78%, transparent) 0%,
       color-mix(in srgb, var(--stn-static-white) 58%, transparent) 46%,
-      color-mix(in srgb, var(--stn-static-white) 70%, transparent) 100%
-    );
+      color-mix(in srgb, var(--stn-static-white) 70%, transparent) 100%);
   -webkit-backdrop-filter: blur(26px) saturate(155%);
   backdrop-filter: blur(26px) saturate(155%);
   box-shadow:
@@ -3257,12 +3365,10 @@ body.t11-shell #mega .t11-mega-hl {
 
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t11-shell .t11-tree-pane {
   background:
-    linear-gradient(
-      160deg,
+    linear-gradient(160deg,
       color-mix(in srgb, var(--stn-obsidian-800) 64%, transparent) 0%,
       color-mix(in srgb, var(--stn-obsidian-900) 58%, transparent) 46%,
-      color-mix(in srgb, var(--stn-obsidian-950) 72%, transparent) 100%
-    );
+      color-mix(in srgb, var(--stn-obsidian-950) 72%, transparent) 100%);
   box-shadow:
     0 18px 44px var(--stn-opacity-black-45),
     inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 28%, transparent),
@@ -3281,7 +3387,7 @@ body.t11-shell .t11-tree-pane::after {
   z-index: 0;
 }
 
-body.t11-shell .t11-tree-pane > * {
+body.t11-shell .t11-tree-pane>* {
   position: relative;
   z-index: 1;
 }
@@ -3370,12 +3476,10 @@ body.t11-shell .t11-tr-item:hover .t11-tr-name {
 /* ---- 7-C. 23-Project Cards, Custom Dropdowns, Drawer & Popover Liquid Glass ---- */
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-proj-tile {
   background:
-    linear-gradient(
-      160deg,
+    linear-gradient(160deg,
       color-mix(in srgb, var(--stn-static-white) 84%, transparent) 0%,
       color-mix(in srgb, var(--stn-static-white) 62%, transparent) 48%,
-      color-mix(in srgb, var(--stn-static-white) 74%, transparent) 100%
-    );
+      color-mix(in srgb, var(--stn-static-white) 74%, transparent) 100%);
   -webkit-backdrop-filter: blur(22px) saturate(150%);
   backdrop-filter: blur(22px) saturate(150%);
   box-shadow:
@@ -3391,12 +3495,10 @@ body.t11-shell .t11-tr-item:hover .t11-tr-name {
 
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t11-shell .t11-proj-tile {
   background:
-    linear-gradient(
-      160deg,
+    linear-gradient(160deg,
       color-mix(in srgb, var(--stn-obsidian-800) 64%, transparent) 0%,
       color-mix(in srgb, var(--stn-obsidian-900) 56%, transparent) 48%,
-      color-mix(in srgb, var(--stn-obsidian-950) 70%, transparent) 100%
-    );
+      color-mix(in srgb, var(--stn-obsidian-950) 70%, transparent) 100%);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 24%, transparent),
     inset 0 0 0 1px color-mix(in srgb, var(--stn-static-white) 10%, transparent),
@@ -3412,11 +3514,9 @@ body.t11-shell .t11-tr-item:hover .t11-tr-name {
 
 body.t11-shell .t11-dd-menu {
   background:
-    linear-gradient(
-      160deg,
+    linear-gradient(160deg,
       color-mix(in srgb, var(--stn-static-white) 86%, transparent) 0%,
-      color-mix(in srgb, var(--stn-static-white) 68%, transparent) 100%
-    );
+      color-mix(in srgb, var(--stn-static-white) 68%, transparent) 100%);
   -webkit-backdrop-filter: blur(26px) saturate(155%);
   backdrop-filter: blur(26px) saturate(155%);
   box-shadow:
@@ -3428,11 +3528,9 @@ body.t11-shell .t11-dd-menu {
 
 :is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t11-shell .t11-dd-menu {
   background:
-    linear-gradient(
-      160deg,
+    linear-gradient(160deg,
       color-mix(in srgb, var(--stn-obsidian-800) 76%, transparent) 0%,
-      color-mix(in srgb, var(--stn-obsidian-950) 82%, transparent) 100%
-    );
+      color-mix(in srgb, var(--stn-obsidian-950) 82%, transparent) 100%);
   box-shadow:
     0 20px 48px var(--stn-opacity-black-45),
     inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 28%, transparent),
@@ -3470,6 +3568,7 @@ body.t11-shell header.top .t11-hdr-refresh:hover {
 
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
+
   body.t11-shell *,
   body.t11-shell *::before,
   body.t11-shell *::after {

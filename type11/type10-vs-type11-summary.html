@@ -420,6 +420,156 @@
       color: var(--stn-text-secondary);
     }
 
+    /* Visual Comparison Gallery & Lightbox */
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cmp-card {
+      border-radius: var(--stn-radius-12);
+      background: color-mix(in srgb, var(--stn-elevation-surface-2) 88%, transparent);
+      border: 1px solid var(--stn-glass-border-outer);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--stn-shadow-1);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .cmp-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--stn-secondary);
+      box-shadow: var(--stn-shadow-2);
+    }
+
+    .cmp-head {
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--stn-divider-border);
+    }
+
+    .cmp-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--stn-text-primary);
+    }
+
+    .cmp-tag {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: var(--stn-radius-circle);
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .cmp-tag.before {
+      background: color-mix(in srgb, var(--stn-text-tertiary) 14%, transparent);
+      color: var(--stn-text-secondary);
+    }
+
+    .cmp-tag.after {
+      background: color-mix(in srgb, var(--stn-secondary) 15%, transparent);
+      color: var(--stn-secondary);
+    }
+
+    .cmp-shot-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: var(--stn-elevation-surface-1);
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .cmp-shot-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 240ms ease;
+    }
+
+    .cmp-card:hover .cmp-shot-btn img {
+      transform: scale(1.02);
+    }
+
+    .cmp-cap {
+      padding: 10px 14px 12px;
+      font-size: 11.5px;
+      color: var(--stn-text-secondary);
+      margin: 0;
+    }
+
+    .lb-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: color-mix(in srgb, var(--stn-obsidian-950) 82%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lb-backdrop[hidden] {
+      display: none;
+    }
+
+    .lb-box {
+      max-width: min(1360px, 95vw);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--stn-static-white);
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .lb-close {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--stn-radius-circle);
+      border: 1px solid color-mix(in srgb, var(--stn-static-white) 28%, transparent);
+      background: color-mix(in srgb, var(--stn-static-white) 12%, transparent);
+      color: var(--stn-static-white);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lb-box img {
+      max-width: 100%;
+      max-height: calc(92vh - 44px);
+      border-radius: var(--stn-radius-12);
+      box-shadow: var(--stn-shadow-3);
+      object-fit: contain;
+      background: var(--stn-elevation-surface-0);
+    }
+
     /* Footer */
     .foot {
       margin-top: 28px;
@@ -437,6 +587,7 @@
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .req-grid { grid-template-columns: 1fr; }
       .polish-grid { grid-template-columns: 1fr; }
+      .cmp-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
@@ -468,35 +619,54 @@
       </div>
     </header>
 
-    <!-- Summary KPIs -->
-    <section class="kpi-grid" aria-label="핵심 요약">
-      <div class="kpi">
-        <div class="kpi-lbl">회의 요구사항 반영</div>
-        <div class="kpi-val">8 / 8 완료</div>
-        <div class="kpi-sub">즐겨찾기 DB 저장만 추후 확정</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-lbl">관제 범위 확장</div>
-        <div class="kpi-val">23개 사업 · 4개 권역</div>
-        <div class="kpi-sub">전체 사업 ↔ 개별 사업 드릴다운</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-lbl">단일 장애 집계 통일</div>
-        <div class="kpi-val">172건 (24·23·32·93)</div>
-        <div class="kpi-sub">헤더·도넛·트리·카드·테이블 100% 일치</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-lbl">디자인 토큰 &amp; 곡률</div>
-        <div class="kpi-val">STN 100% · 12px</div>
-        <div class="kpi-sub">원시 색상 0건 · 오프라인 Lucide 아이콘</div>
-      </div>
-    </section>
-
     <nav class="sec-nav" aria-label="문서 바로가기">
+      <a href="#sec-visual">0. 화면 비교 (Type 10 vs Type 11)</a>
       <a href="#sec-meeting">1. 회의록 8대 요구사항 반영 현황</a>
       <a href="#sec-diff">2. Type 10 vs Type 11 상세 비교</a>
       <a href="#sec-polish">3. 실화면 피드백 추가 고도화</a>
     </nav>
+
+    <!-- Section 0: Visual Before / After Comparison -->
+    <section class="sec" id="sec-visual">
+      <div class="sec-head">
+        <h2>0. 대시보드 화면 비교 (Type 10 → Type 11)</h2>
+        <span>실화면 전체 캡처 · 이미지 클릭 시 원본 크기로 확대</span>
+      </div>
+      <div class="cmp-grid">
+        <article class="cmp-card">
+          <div class="cmp-head">
+            <span class="cmp-title">Type 10 · 기존 기준안</span>
+            <span class="cmp-tag before">Before</span>
+          </div>
+          <button type="button" class="cmp-shot-btn" data-lb-src="assets/capture-type10.jpg" data-lb-title="Type 10 · 기존 기준안 (단일 망 · 정상 비율 Hero · 하단 3열)">
+            <img src="assets/capture-type10.jpg" alt="Type 10 대시보드 화면 캡처" loading="lazy">
+          </button>
+          <p class="cmp-cap">단일 망 5노드 카드 토폴로지, 좌측 정상 비율(97.81%) Hero, 상단 KPI 스트립, 하단 3열(Alarm Overview · 실시간 장애 · Hardware Inventory).</p>
+        </article>
+
+        <article class="cmp-card">
+          <div class="cmp-head">
+            <span class="cmp-title">Type 11 · 최초 화면 (전체 23개 사업)</span>
+            <span class="cmp-tag after">After · Overview</span>
+          </div>
+          <button type="button" class="cmp-shot-btn" data-lb-src="assets/capture-type11-all.jpg" data-lb-title="Type 11 · 최초 화면 (전체 23개 사업 통합 관제)">
+            <img src="assets/capture-type11-all.jpg" alt="Type 11 전체 사업 대시보드 화면 캡처" loading="lazy">
+          </button>
+          <p class="cmp-cap">320px 슬림 Hero(Alarm Overview 통합) + 220px 사업 트리 + 23개 사업 아이콘 카드 + 하단 실시간 장애 단독(복합 필터 · 드래그 리사이즈).</p>
+        </article>
+
+        <article class="cmp-card">
+          <div class="cmp-head">
+            <span class="cmp-title">Type 11 · 개별 사업 광 토폴로지</span>
+            <span class="cmp-tag after">After · Drill-down</span>
+          </div>
+          <button type="button" class="cmp-shot-btn" data-lb-src="assets/capture-type11-topo.jpg" data-lb-title="Type 11 · 개별 사업 드릴다운 (PRJ-01 서울-판교 코어링 광 토폴로지)">
+            <img src="assets/capture-type11-topo.jpg" alt="Type 11 개별 사업 토폴로지 화면 캡처" loading="lazy">
+          </button>
+          <p class="cmp-cap">사업 선택 시 Type 6 미니멀 광장비 망도·좌측 요약·하단 장애(26건)가 해당 사업으로 동기화되며, 최상단 헤더만 글로벌 172건 유지.</p>
+        </article>
+      </div>
+    </section>
 
     <!-- Section 1: 20261218 ROADM Meeting Requirements -->
     <section class="sec" id="sec-meeting">
@@ -759,21 +929,53 @@
     </footer>
   </div>
 
+  <div class="lb-backdrop" id="lbBackdrop" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lb-box">
+      <div class="lb-bar">
+        <span id="lbTitle"></span>
+        <button type="button" class="lb-close" id="lbClose">닫기 (ESC)</button>
+      </div>
+      <img id="lbImg" src="" alt="">
+    </div>
+  </div>
+
   <script>
     (function () {
       const btn = document.getElementById('themeBtn');
-      if (!btn) return;
-      function sync() {
-        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-        btn.textContent = dark ? '라이트 모드' : '다크 모드';
-        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-      }
-      btn.addEventListener('click', () => {
-        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
+      if (btn) {
+        function sync() {
+          const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+          btn.textContent = dark ? '라이트 모드' : '다크 모드';
+          btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        }
+        btn.addEventListener('click', () => {
+          const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          sync();
+        });
         sync();
+      }
+
+      const lb = document.getElementById('lbBackdrop');
+      const lbImg = document.getElementById('lbImg');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbClose = document.getElementById('lbClose');
+      function closeLb() {
+        if (!lb) return;
+        lb.hidden = true;
+        lbImg.src = '';
+      }
+      document.querySelectorAll('[data-lb-src]').forEach((el) => {
+        el.addEventListener('click', () => {
+          lbImg.src = el.getAttribute('data-lb-src');
+          lbImg.alt = el.getAttribute('data-lb-title') || '';
+          lbTitle.textContent = el.getAttribute('data-lb-title') || '';
+          lb.hidden = false;
+        });
       });
-      sync();
+      if (lbClose) lbClose.addEventListener('click', closeLb);
+      if (lb) lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb && !lb.hidden) closeLb(); });
     })();
   </script>
 </body>
