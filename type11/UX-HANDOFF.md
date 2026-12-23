@@ -1,6 +1,6 @@
 # PSS Live Type 11 — UX/UI Handoff & QA 기준서
 
-> **대상 경로**: `type11/` (`index.html`, `js/projects-data.js`, `js/dashboard.js`, `js/app.js`, `css/type11.css`, `css/stn-tokens.css`)  
+> **대상 경로**: `type11/` (`index.html`, `login.html`, `js/projects-data.js`, `js/dashboard.js`, `js/app.js`, `css/type11.css`, `css/stn-tokens.css`)  
 > **기준 비교 원본**: 루트 `index.html` (Original PSS Live Dashboard)  
 > **디자인 시스템**: STN Design System (`var(--stn-*)` 100%, 원시 색상 리터럴 0건, 오프라인 Lucide 아이콘)
 
@@ -87,6 +87,10 @@
 - **아이콘 팝 & 텍스트 살짝 이동**: `#mega .mi`, `#t4Rail .t4-rail-btn`, `#mbar .dock-ico-btn`, `.t11-proj-tile` hover 시 1회성 `.t11-pop` 스프링 팝 실행, 사업 트리 항목명(`.t11-tr-name` +4px)·하위메뉴 설명(`#mega .mi small` +3px)·드롭다운 옵션(`+3px`)·레일 라벨(`+1.5px`) 미세 우측 이동.
 - **사업트리 접힘 & Reduced Motion**: 권역 그룹(`.t11-tr-group.is-collapsed`)은 CSS Grid `1fr ↔ 0fr` 전환 + `aria-expanded`·`inert`·`visibility` 동기화로 접힌 항목 포커스를 차단. `@media (prefers-reduced-motion: reduce)`에서 전환·애니메이션·hover transform을 비활성화하고 JS `t11-pop` 트리거도 중단.
 - **모바일 하단 도크(`#mbar`, `<=640px`)**: `1fr 1.1fr 1.4fr 44px 44px` 5열 단일 행 그리드(`DEPLOY·OPERATE·ADMINISTER` `::before` 아이콘 상단+텍스트 하단 중앙정렬, `.cv`·`.dock-sep` 숨김, 테마·계정 버튼 2개 상시 노출)로 `295~430px` 폭에서 글자 잘림·가로 스크롤 없이 표시.
+
+### 3-6. 로그인 & 비밀번호 변경 화면 (`type11/login.html`)
+- **실서버(`https://192.168.2.71:8765/`, `v0.116`) 원본 DOM 계약 유지**: `#loginOv`, `.lbox`, `#lUser`, `#lPw`, `#lGo`, `#lErr`, 비밀번호 재설정(`.ucd`, `#lOld`, `#lNew`, `#lNew2`, `#lReq`, `.pwreq`, `#lOut`) ID·클래스 및 8가지 `PW_RULES` 실시간 검증 로직을 그대로 계승.
+- **Type 11 디자인 컨셉 통일**: L0 공간 그라디언트 + 은은한 광 토폴로지 배경 위에 좌측 Executive Navy 브랜드 패널(`--stn-obsidian`) + 우측 3레이어 리퀴드 글래스 인증 폼(`12px` 곡률 통일, STN 시맨틱 토큰 100%, 원시 색상 0건, 오프라인 Lucide 아이콘, 비밀번호 표시 토글, 라이트/다크 전환, `prefers-reduced-motion`, 모바일 1열 반응형)으로 재구성.
 
 ---
 

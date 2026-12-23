@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ko" data-skin="console" data-theme="light" data-tone="slate">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PSS Live — Login (Type 11)</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="">
+  <link
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    rel="stylesheet">
+  <!-- STN Design System Tokens (100% Semantic Tokens, 0 Raw Color Literals) -->
+  <link rel="stylesheet" href="css/stn-tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --t11-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --t11-grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/></svg>");
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--stn-text-primary);
+      background-color: var(--stn-elevation-surface-0);
+      background-image: var(--stn-gradient-l0-background);
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html[data-theme='dark'],
+    html[data-theme='dark'] body {
+      background-color: var(--stn-obsidian-950);
+      background-image:
+        radial-gradient(ellipse 46% 42% at 88% 86%, color-mix(in srgb, var(--stn-blue-500) 28%, transparent) 0%, transparent 72%),
+        var(--stn-gradient-l0-background);
+    }
+
+    /* Fullscreen Login Overlay (#loginOv — preserves live server ID contract) */
+    #loginOv {
+      position: relative;
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow: hidden;
+    }
+
+    /* Subtle Ambient Optical Topology Backdrop */
+    .t11-lg-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .t11-lg-bg svg {
+      width: 100%;
+      height: 100%;
+      opacity: 0.45;
+    }
+
+    html[data-theme='dark'] .t11-lg-bg svg {
+      opacity: 0.34;
+    }
+
+    .t11-lg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(64px);
+      pointer-events: none;
+    }
+
+    .t11-lg-orb.a {
+      width: 380px;
+      height: 380px;
+      top: -90px;
+      left: -80px;
+      background: color-mix(in srgb, var(--stn-cyan-400) 20%, transparent);
+    }
+
+    .t11-lg-orb.b {
+      width: 420px;
+      height: 420px;
+      right: -100px;
+      bottom: -110px;
+      background: color-mix(in srgb, var(--stn-routing-protection-stroke) 18%, transparent);
+    }
+
+    html[data-theme='dark'] .t11-lg-orb.a {
+      background: color-mix(in srgb, var(--stn-blue-500) 14%, transparent);
+    }
+
+    html[data-theme='dark'] .t11-lg-orb.b {
+      background: color-mix(in srgb, var(--stn-cyan-400) 10%, transparent);
+    }
+
+    /* Top-Right Floating Controls (Theme + Mode Preview Switcher) */
+    .t11-lg-topbar {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .t11-lg-pill {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: var(--stn-radius-circle);
+      border: 1px solid var(--stn-glass-border-outer);
+      background: var(--stn-glass-pill-bg);
+      backdrop-filter: blur(18px) saturate(165%);
+      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      color: var(--stn-text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: var(--stn-glass-rim), var(--stn-shadow-1);
+      transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+    }
+
+    .t11-lg-pill:hover,
+    .t11-lg-pill.is-active {
+      border-color: var(--stn-secondary);
+      color: var(--stn-text-primary);
+    }
+
+    .t11-lg-pill.is-icon {
+      width: 32px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    /* Main 3-Layer Liquid Glass Card (.lbox — unified 12px radius) */
+    @keyframes t11LgEnter {
+      0% { opacity: 0; transform: translateY(16px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    #loginOv .lbox {
+      position: relative;
+      z-index: 2;
+      width: 820px;
+      max-width: 100%;
+      border-radius: var(--stn-radius-12);
+      display: grid;
+      grid-template-columns: 332px minmax(0, 1fr);
+      overflow: hidden;
+      background:
+        linear-gradient(
+          160deg,
+          color-mix(in srgb, var(--stn-static-white) 82%, transparent) 0%,
+          color-mix(in srgb, var(--stn-static-white) 64%, transparent) 50%,
+          color-mix(in srgb, var(--stn-static-white) 76%, transparent) 100%
+        );
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      backdrop-filter: blur(28px) saturate(165%);
+      border: 1px solid color-mix(in srgb, var(--stn-static-white) 84%, var(--stn-glass-border));
+      box-shadow: 0 24px 64px color-mix(in srgb, var(--stn-obsidian-950) 16%, transparent);
+      animation: t11LgEnter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    #loginOv .lbox.is-reset {
+      width: 920px;
+    }
+
+    html[data-theme='dark'] #loginOv .lbox {
+      background:
+        linear-gradient(
+          160deg,
+          color-mix(in srgb, var(--stn-obsidian-800) 76%, transparent) 0%,
+          color-mix(in srgb, var(--stn-obsidian-900) 70%, transparent) 50%,
+          color-mix(in srgb, var(--stn-obsidian-950) 82%, transparent) 100%
+        );
+      border-color: color-mix(in srgb, var(--stn-ice-rim) 24%, transparent);
+      box-shadow: 0 28px 72px var(--stn-opacity-black-45);
+    }
+
+    #loginOv .lbox::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 3;
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 68%, transparent),
+        inset 0 0 0 1px color-mix(in srgb, var(--stn-static-white) 24%, transparent);
+    }
+
+    html[data-theme='dark'] #loginOv .lbox::before {
+      box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 22%, transparent),
+        inset 0 0 0 1px color-mix(in srgb, var(--stn-static-white) 8%, transparent);
+    }
+
+    #loginOv .lbox::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-image: var(--t11-grain);
+      opacity: 0.09;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #loginOv .lbox > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Left Executive Navy Hero Panel (Matches Type 11 Left Hero Widget in Light & Dark) */
+    .t11-lg-hero {
+      position: relative;
+      padding: 30px 26px 24px;
+      background:
+        radial-gradient(ellipse 90% 60% at 85% 12%, color-mix(in srgb, var(--stn-cyan-400) 18%, transparent), transparent 68%),
+        radial-gradient(ellipse 75% 55% at 15% 92%, color-mix(in srgb, var(--stn-blue-500) 26%, transparent), transparent 70%),
+        var(--stn-obsidian-900);
+      color: var(--stn-static-white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      overflow: hidden;
+    }
+
+    html[data-theme='dark'] .t11-lg-hero {
+      background:
+        radial-gradient(ellipse 85% 55% at 85% 12%, color-mix(in srgb, var(--stn-blue-500) 20%, transparent), transparent 70%),
+        radial-gradient(ellipse 75% 55% at 15% 92%, color-mix(in srgb, var(--stn-cyan-400) 12%, transparent), transparent 70%),
+        var(--stn-obsidian-950);
+    }
+
+    html[data-theme='dark'] .t11-lg-hero::after {
+      content: '';
+      position: absolute;
+      top: 16px;
+      bottom: 16px;
+      right: 0;
+      width: 1px;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        color-mix(in srgb, var(--stn-ice-rim) 18%, transparent) 22%,
+        color-mix(in srgb, var(--stn-ice-rim) 18%, transparent) 78%,
+        transparent
+      );
+      pointer-events: none;
+    }
+
+    .t11-lg-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .t11-lg-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--stn-radius-10);
+      background: color-mix(in srgb, var(--stn-static-white) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--stn-cyan-400) 46%, transparent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--stn-cyan-300);
+      flex: none;
+    }
+
+    .t11-lg-brand-txt strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .t11-lg-brand-txt span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--stn-cyan-300);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .t11-lg-copy h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.32;
+    }
+
+    .t11-lg-copy p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: color-mix(in srgb, var(--stn-static-white) 76%, transparent);
+    }
+
+    .t11-lg-feats {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .t11-lg-feat {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: var(--stn-radius-8);
+      background: color-mix(in srgb, var(--stn-static-white) 8%, transparent);
+      border: 1px solid color-mix(in srgb, var(--stn-static-white) 12%, transparent);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: color-mix(in srgb, var(--stn-static-white) 90%, transparent);
+    }
+
+    .t11-lg-feat stn-icon {
+      color: var(--stn-cyan-300);
+      flex: none;
+    }
+
+    .t11-lg-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid color-mix(in srgb, var(--stn-static-white) 12%, transparent);
+      font-size: 11px;
+      font-weight: 600;
+      color: color-mix(in srgb, var(--stn-static-white) 70%, transparent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .t11-lg-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: color-mix(in srgb, var(--stn-static-white) 90%, transparent);
+    }
+
+    .t11-lg-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--stn-grade-normal);
+      box-shadow: 0 0 8px var(--stn-grade-normal);
+    }
+
+    /* Right Auth Form Panel */
+    .t11-lg-form {
+      padding: 34px 36px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    #loginOv h1 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--stn-text-primary);
+    }
+
+    #loginOv .lsub {
+      color: var(--stn-text-secondary);
+      font-size: 12.5px;
+      margin-bottom: 22px;
+    }
+
+    #loginOv label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--stn-text-secondary);
+      margin: 13px 0 5px;
+    }
+
+    .t11-lg-inpwrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .t11-lg-inpico {
+      position: absolute;
+      left: 12px;
+      display: inline-flex;
+      color: var(--stn-text-tertiary);
+      pointer-events: none;
+    }
+
+    #loginOv input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px 0 36px;
+      border-radius: var(--stn-radius-8);
+      border: 1px solid var(--stn-glass-border-outer);
+      background: color-mix(in srgb, var(--stn-elevation-surface-0) 76%, transparent);
+      color: var(--stn-text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+    }
+
+    #loginOv input.has-eye {
+      padding-right: 40px;
+    }
+
+    html[data-theme='dark'] #loginOv label {
+      color: color-mix(in srgb, var(--stn-text-primary) 82%, transparent);
+    }
+
+    html[data-theme='dark'] #loginOv .lsub,
+    html[data-theme='dark'] .t11-lg-inpico {
+      color: color-mix(in srgb, var(--stn-text-primary) 64%, transparent);
+    }
+
+    html[data-theme='dark'] #loginOv input {
+      background: color-mix(in srgb, var(--stn-obsidian-950) 72%, transparent);
+      border-color: color-mix(in srgb, var(--stn-ice-rim) 24%, transparent);
+    }
+
+    html[data-theme='dark'] #loginOv input::placeholder {
+      color: color-mix(in srgb, var(--stn-text-primary) 42%, transparent);
+    }
+
+    html[data-theme='dark'] #loginOv input:focus {
+      border-color: var(--stn-blue-400);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--stn-blue-400) 22%, transparent);
+    }
+
+    #loginOv input:focus {
+      outline: none;
+      border-color: var(--stn-secondary);
+      background: var(--stn-elevation-surface-2);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--stn-secondary) 20%, transparent);
+    }
+
+    .t11-lg-eye {
+      position: absolute;
+      right: 6px;
+      width: 30px;
+      height: 30px;
+      border: 0;
+      border-radius: var(--stn-radius-8);
+      background: transparent;
+      color: var(--stn-text-tertiary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 140ms ease, background 140ms ease;
+    }
+
+    .t11-lg-eye:hover {
+      background: color-mix(in srgb, var(--stn-secondary) 12%, transparent);
+      color: var(--stn-text-primary);
+    }
+
+    #loginOv .lbtn {
+      width: 100%;
+      height: 44px;
+      margin-top: 22px;
+      border: 0;
+      border-radius: var(--stn-radius-8);
+      background: var(--stn-obsidian-900);
+      color: var(--stn-static-white);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px color-mix(in srgb, var(--stn-obsidian-950) 22%, transparent);
+      transition: transform 160ms var(--t11-spring), background 160ms ease, box-shadow 160ms ease;
+    }
+
+    html[data-theme='dark'] #loginOv .lbtn {
+      background: var(--stn-blue-600);
+      color: var(--stn-static-white);
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--stn-obsidian-950) 45%, transparent);
+    }
+
+    #loginOv .lbtn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: color-mix(in srgb, var(--stn-obsidian-900) 84%, var(--stn-blue-500));
+    }
+
+    html[data-theme='dark'] #loginOv .lbtn:hover:not(:disabled) {
+      background: var(--stn-blue-500);
+    }
+
+    html[data-theme='dark'] #loginOv .lfoot a {
+      color: var(--stn-cyan-300);
+    }
+
+    #loginOv .lbtn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    #loginOv .lerr {
+      min-height: 20px;
+      margin-top: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--stn-critical);
+    }
+
+    #loginOv .lfoot {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--stn-divider-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--stn-text-tertiary);
+    }
+
+    #loginOv .lfoot a {
+      color: var(--stn-secondary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    #loginOv .lfoot a:hover {
+      text-decoration: underline;
+    }
+
+    /* Password Reset Mode (.ucd + .pwreq — preserves live server classes) */
+    .ucd {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 236px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .pwreq {
+      padding: 12px 13px;
+      border-radius: var(--stn-radius-8);
+      border: 1px solid var(--stn-divider-border);
+      background: color-mix(in srgb, var(--stn-elevation-surface-0) 68%, transparent);
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--stn-text-secondary);
+    }
+
+    .pwreq .pwrh {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--stn-text-primary);
+      margin-bottom: 7px;
+    }
+
+    .pwreq div {
+      margin-bottom: 3px;
+    }
+
+    .pwreq .ok {
+      color: var(--stn-grade-normal);
+      font-weight: 600;
+    }
+
+    .pwreq .bad {
+      color: var(--stn-critical);
+      font-weight: 600;
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 780px) {
+      #loginOv .lbox,
+      #loginOv .lbox.is-reset {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+      }
+
+      .t11-lg-hero {
+        padding: 20px 20px 18px;
+        gap: 14px;
+      }
+
+      html[data-theme='dark'] .t11-lg-hero::after {
+        display: none;
+      }
+
+      .t11-lg-feats {
+        display: none;
+      }
+
+      .t11-lg-form {
+        padding: 24px 20px 22px;
+      }
+
+      .ucd {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Ambient Optical Topology Backdrop -->
+  <div class="t11-lg-bg" aria-hidden="true">
+    <div class="t11-lg-orb a"></div>
+    <div class="t11-lg-orb b"></div>
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path d="M-40 520 L340 420 L720 460 L1100 380 L1480 480" stroke="var(--stn-routing-working-stroke)" stroke-opacity="0.22" stroke-width="2" />
+      <path d="M340 420 L540 240 L720 460 L920 640 L1100 380" stroke="var(--stn-routing-protection-stroke)" stroke-opacity="0.2" stroke-width="1.6" stroke-dasharray="6 6" />
+      <circle cx="340" cy="420" r="6" fill="var(--stn-routing-working-stroke)" fill-opacity="0.35" />
+      <circle cx="540" cy="240" r="5" fill="var(--stn-routing-protection-stroke)" fill-opacity="0.35" />
+      <circle cx="720" cy="460" r="8" fill="var(--stn-routing-working-stroke)" fill-opacity="0.4" />
+      <circle cx="920" cy="640" r="5" fill="var(--stn-routing-protection-stroke)" fill-opacity="0.35" />
+      <circle cx="1100" cy="380" r="6" fill="var(--stn-routing-working-stroke)" fill-opacity="0.35" />
+    </svg>
+  </div>
+
+  <!-- Floating Topbar Controls (Preview Mode Switch + Theme Toggle) -->
+  <div class="t11-lg-topbar">
+    <button type="button" class="t11-lg-pill is-active" id="modeLoginBtn">로그인 화면</button>
+    <button type="button" class="t11-lg-pill" id="modeResetBtn">비밀번호 변경</button>
+    <a class="t11-lg-pill" href="index.html">대시보드 ↗</a>
+    <button type="button" class="t11-lg-pill is-icon" id="lgThemeBtn" aria-pressed="false" title="다크 모드로 전환" aria-label="테마 전환">
+      <stn-icon name="lucide:moon" size="15"></stn-icon>
+    </button>
+  </div>
+
+  <!-- Live Server #loginOv Container -->
+  <main id="loginOv" aria-label="PSS Live 로그인">
+    <div class="lbox" id="lBox">
+      <!-- Left Executive Navy Brand Panel -->
+      <aside class="t11-lg-hero" aria-label="시스템 개요">
+        <div>
+          <div class="t11-lg-brand">
+            <span class="t11-lg-logo" aria-hidden="true">
+              <stn-icon name="lucide:network" size="19" stroke-width="2"></stn-icon>
+            </span>
+            <div class="t11-lg-brand-txt">
+              <strong>PSS Live</strong>
+              <span>v0.116 · ROADM / DWDM</span>
+            </div>
+          </div>
+
+          <div class="t11-lg-copy" style="margin-top: 24px;">
+            <h2>광 전송망 실시간<br>통합 관제 콘솔</h2>
+            <p>전체 23개 사업의 광 선로·노드·서비스 상태를 공간 토폴로지와 실시간 경보로 통합 모니터링합니다.</p>
+          </div>
+        </div>
+
+        <div class="t11-lg-feats">
+          <div class="t11-lg-feat">
+            <stn-icon name="lucide:layout-grid" size="14"></stn-icon>
+            <span>23개 사업 · 4개 권역 통합 드릴다운</span>
+          </div>
+          <div class="t11-lg-feat">
+            <stn-icon name="lucide:activity" size="14"></stn-icon>
+            <span>실시간 경보 · 광파워(OSNR) 감시</span>
+          </div>
+          <div class="t11-lg-feat">
+            <stn-icon name="lucide:shield-check" size="14"></stn-icon>
+            <span>역할 기반 접근 제어 · 세션 감사</span>
+          </div>
+        </div>
+
+        <div class="t11-lg-status">
+          <span class="t11-lg-live"><i class="t11-lg-dot" aria-hidden="true"></i>HTTPS 보안 접속</span>
+          <span>192.168.2.71:8765</span>
+        </div>
+      </aside>
+
+      <!-- Right Frosted Glass Auth Form -->
+      <section class="t11-lg-form" id="lgFormSlot"></section>
+    </div>
+  </main>
+
+  <!-- Offline Lucide Icon Package -->
+  <script src="components/stn-icons/lucide-registry.js"></script>
+  <script src="components/stn-icons/stn-icon.js"></script>
+  <script>
+    (function () {
+      const VERSION = (window.PSS_LIVE && window.PSS_LIVE.version) || '0.116';
+      const PW_SP = "`~!@#$%^&*()_+-={}|[]:;'?,./<>§";
+      const PW_RULES = [
+        'Must contain at least one of the following characters: `~!@#$%^&*()_+-={}|[]:;\'?,./<>§',
+        'Must contain at least one uppercase character.',
+        'Must contain at least one lowercase character.',
+        'Must contain at least one digit.',
+        'Must contain at least four letters.',
+        'Must not contain more than two consecutive equal characters.',
+        'Must be at least 8 characters long.',
+        "Must not match or contain the user's name."
+      ];
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function ico(name, size) {
+        return window.STNIcon ? window.STNIcon.html(name, { size: size || 15, strokeWidth: 2 }) : '';
+      }
+
+      function pwErrs(pw, name) {
+        const e = [];
+        if (![...pw].some((c) => PW_SP.includes(c))) e.push(0);
+        if (!/[A-Z]/.test(pw)) e.push(1);
+        if (!/[a-z]/.test(pw)) e.push(2);
+        if (!/\d/.test(pw)) e.push(3);
+        if ((pw.match(/[A-Za-z]/g) || []).length < 4) e.push(4);
+        if (/(.)\1\1/.test(pw)) e.push(5);
+        if (pw.length < 8) e.push(6);
+        if (name && pw.toLowerCase().includes(String(name).toLowerCase())) e.push(7);
+        return e;
+      }
+
+      function pwRulesHtml(pw, name) {
+        const e = new Set(pwErrs(pw || '', name));
+        return (
+          '<div class="pwreq"><div class="pwrh">Password Requirements</div>' +
+          PW_RULES.map(
+            (r, i) =>
+              '<div class="' + (pw ? (e.has(i) ? 'bad' : 'ok') : '') + '">' +
+              (pw ? (e.has(i) ? '✕ ' : '✓ ') : '') +
+              esc(r) +
+              '</div>'
+          ).join('') +
+          '</div>'
+        );
+      }
+
+      const lBox = document.getElementById('lBox');
+      const slot = document.getElementById('lgFormSlot');
+      const modeLoginBtn = document.getElementById('modeLoginBtn');
+      const modeResetBtn = document.getElementById('modeResetBtn');
+
+      function bindEyeButtons() {
+        slot.querySelectorAll('[data-eye-for]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const inp = document.getElementById(btn.dataset.eyeFor);
+            if (!inp) return;
+            const show = inp.type === 'password';
+            inp.type = show ? 'text' : 'password';
+            btn.innerHTML = ico(show ? 'lucide:eye-off' : 'lucide:eye', 15);
+            btn.setAttribute('aria-label', show ? '비밀번호 숨기기' : '비밀번호 보기');
+          });
+        });
+      }
+
+      function renderLogin() {
+        lBox.classList.remove('is-reset');
+        modeLoginBtn.classList.add('is-active');
+        modeResetBtn.classList.remove('is-active');
+
+        slot.innerHTML =
+          '<h1>PSS Live</h1>' +
+          '<div class="lsub">v' + esc(VERSION) + ' · Login</div>' +
+          '<label for="lUser">User Name</label>' +
+          '<div class="t11-lg-inpwrap">' +
+          '<span class="t11-lg-inpico" aria-hidden="true">' + ico('lucide:user', 15) + '</span>' +
+          '<input id="lUser" autocomplete="username" placeholder="계정 아이디 입력 (예: admin)" value="admin">' +
+          '</div>' +
+          '<label for="lPw">Password</label>' +
+          '<div class="t11-lg-inpwrap">' +
+          '<span class="t11-lg-inpico" aria-hidden="true">' + ico('lucide:lock', 15) + '</span>' +
+          '<input type="password" id="lPw" class="has-eye" autocomplete="current-password" placeholder="비밀번호 입력">' +
+          '<button type="button" class="t11-lg-eye" data-eye-for="lPw" title="비밀번호 보기" aria-label="비밀번호 보기">' + ico('lucide:eye', 15) + '</button>' +
+          '</div>' +
+          '<button type="button" class="lbtn" id="lGo"><span>Login</span>' + ico('lucide:arrow-right', 15) + '</button>' +
+          '<div class="lerr" id="lErr" role="alert"></div>' +
+          '<div class="lfoot"><span>허가된 운용자 전용 시스템</span><a href="index.html">Type 11 데모 바로가기 ↗</a></div>';
+
+        bindEyeButtons();
+
+        const userInp = document.getElementById('lUser');
+        const pwInp = document.getElementById('lPw');
+        const goBtn = document.getElementById('lGo');
+        const errEl = document.getElementById('lErr');
+
+        function submitLogin() {
+          const u = userInp.value.trim();
+          const p = pwInp.value;
+          errEl.textContent = '';
+          if (!u) {
+            errEl.textContent = 'User Name을 입력하세요.';
+            userInp.focus();
+            return;
+          }
+          if (!p) {
+            errEl.textContent = 'Password를 입력하세요.';
+            pwInp.focus();
+            return;
+          }
+          goBtn.disabled = true;
+          goBtn.innerHTML = '<span>로그인 중...</span>';
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 260);
+        }
+
+        goBtn.addEventListener('click', submitLogin);
+        [userInp, pwInp].forEach((inp) =>
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submitLogin();
+          })
+        );
+        setTimeout(() => pwInp.focus(), 40);
+      }
+
+      function renderReset(userName) {
+        const name = userName || 'admin';
+        lBox.classList.add('is-reset');
+        modeLoginBtn.classList.remove('is-active');
+        modeResetBtn.classList.add('is-active');
+
+        slot.innerHTML =
+          '<h1>비밀번호 변경</h1>' +
+          '<div class="lsub"><b>' + esc(name) + '</b> — 관리자가 비밀번호 재설정을 요청했습니다(Password Reset). 새 비밀번호를 정하세요.</div>' +
+          '<div class="ucd">' +
+          '<div>' +
+          '<label for="lOld">현재 비밀번호</label>' +
+          '<div class="t11-lg-inpwrap"><span class="t11-lg-inpico" aria-hidden="true">' + ico('lucide:key-round', 15) + '</span><input type="password" id="lOld" class="has-eye" autocomplete="current-password"><button type="button" class="t11-lg-eye" data-eye-for="lOld" aria-label="비밀번호 보기">' + ico('lucide:eye', 15) + '</button></div>' +
+          '<label for="lNew">새 비밀번호</label>' +
+          '<div class="t11-lg-inpwrap"><span class="t11-lg-inpico" aria-hidden="true">' + ico('lucide:lock', 15) + '</span><input type="password" id="lNew" class="has-eye" autocomplete="new-password"><button type="button" class="t11-lg-eye" data-eye-for="lNew" aria-label="비밀번호 보기">' + ico('lucide:eye', 15) + '</button></div>' +
+          '<label for="lNew2">새 비밀번호 확인</label>' +
+          '<div class="t11-lg-inpwrap"><span class="t11-lg-inpico" aria-hidden="true">' + ico('lucide:shield-check', 15) + '</span><input type="password" id="lNew2" class="has-eye" autocomplete="new-password"><button type="button" class="t11-lg-eye" data-eye-for="lNew2" aria-label="비밀번호 보기">' + ico('lucide:eye', 15) + '</button></div>' +
+          '<button type="button" class="lbtn" id="lGo">변경하고 시작</button>' +
+          '<div class="lerr" id="lErr" role="alert"></div>' +
+          '<div class="lfoot"><span>비밀번호 정책 준수 필수</span><a href="#" id="lOut">로그아웃</a></div>' +
+          '</div>' +
+          '<div id="lReq">' + pwRulesHtml('', name) + '</div>' +
+          '</div>';
+
+        bindEyeButtons();
+
+        const oldInp = document.getElementById('lOld');
+        const newInp = document.getElementById('lNew');
+        const new2Inp = document.getElementById('lNew2');
+        const reqEl = document.getElementById('lReq');
+        const errEl = document.getElementById('lErr');
+        const goBtn = document.getElementById('lGo');
+        const outLink = document.getElementById('lOut');
+
+        newInp.addEventListener('input', () => {
+          reqEl.innerHTML = pwRulesHtml(newInp.value, name);
+        });
+        outLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          renderLogin();
+        });
+
+        function submitReset() {
+          const a = newInp.value;
+          errEl.textContent = '';
+          if (a !== new2Inp.value) {
+            errEl.textContent = '새 비밀번호가 서로 다릅니다';
+            return;
+          }
+          if (pwErrs(a, name).length) {
+            errEl.textContent = '비밀번호 조건을 확인하세요';
+            return;
+          }
+          window.location.href = 'index.html';
+        }
+
+        goBtn.addEventListener('click', submitReset);
+        [oldInp, newInp, new2Inp].forEach((inp) =>
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submitReset();
+          })
+        );
+        setTimeout(() => oldInp.focus(), 40);
+      }
+
+      modeLoginBtn.addEventListener('click', renderLogin);
+      modeResetBtn.addEventListener('click', () => renderReset('admin'));
+
+      const themeBtn = document.getElementById('lgThemeBtn');
+      function syncTheme() {
+        const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        themeBtn.innerHTML = ico(dark ? 'lucide:sun' : 'lucide:moon', 15);
+        themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        themeBtn.title = dark ? '라이트 모드로 전환' : '다크 모드로 전환';
+      }
+      themeBtn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        syncTheme();
+      });
+
+      syncTheme();
+      renderLogin();
+    })();
+  </script>
+</body>
+
+</html>

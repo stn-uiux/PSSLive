@@ -2406,13 +2406,13 @@ body.t11-shell .t11-node-card.is-morphing {
 }
 
 body.t11-shell .t11-node-card.is-compact-card {
-  padding: 9px 10px;
+  padding: 8px 9px;
   border-radius: var(--stn-radius-12);
 }
 
 body.t11-shell .t11-node-card.is-compact-card .t11-nc-inner,
 body.t11-shell .t11-node-card.is-compact-card .t11-nc-body {
-  gap: 5px;
+  gap: 4px;
 }
 
 body.t11-shell .t11-node-card.is-compact-card .t11-nc-ico {

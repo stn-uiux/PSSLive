@@ -222,31 +222,33 @@
     const cards = [];
 
     if (expandAll && nodes.length) {
-      const w = 202;
-      const h = 154;
       const isFour = nodes.length <= 4;
+      const w = isFour ? 224 : 204;
+      const h = isFour ? 196 : 188;
       nodes.forEach((n) => {
         const isHub = !!n.hub || n.tone === 'working';
         const startBox = isHub ? 64 : 54;
-        let cx = n.x;
-        let cy = n.y;
+        let x = Math.round(n.x - w / 2);
+        let y = Math.round(n.y - h / 2);
         if (isFour) {
-          if (n.x < 300) { cx = 124; cy = 228; }
-          else if (n.x > 760) { cx = 936; cy = 228; }
-          else if (n.y < 140) { cx = 530; cy = 92; }
-          else { cx = 530; cy = 302; }
+          if (n.x < 300) { x = 0; y = 112; }
+          else if (n.x > 760) { x = 836; y = 112; }
+          else if (n.y < 140) { x = 418; y = -36; }
+          else { x = 418; y = 236; }
         } else {
-          if (n.x < 220) { cx = 107; cy = 205; }
-          else if (n.x < 430) { cx = 324; cy = 92; }
-          else if (n.x < 630) { cx = 530; cy = 205; }
-          else if (n.x < 830) { cx = 736; cy = 318; }
-          else { cx = 953; cy = 205; }
+          if (n.x < 220) { x = -12; y = 104; }
+          else if (n.x < 430) { x = 208; y = -28; }
+          else if (n.x < 630) { x = 428; y = 104; }
+          else if (n.x < 830) { x = 648; y = 228; }
+          else { x = 868; y = 104; }
         }
+        const cx = Math.round(x + w / 2);
+        const cy = Math.round(y + h / 2);
         pos[n.id] = { x: cx, y: cy, dx: cx - n.x, dy: cy - n.y };
         cards.push({
           id: n.id,
-          x: Math.round(cx - w / 2),
-          y: Math.round(cy - h / 2),
+          x,
+          y,
           w,
           h,
           cx,
