@@ -1,0 +1,1680 @@
+/* ==========================================================================
+   PSS Live — Type 9: Executive Flow Board (Type 4 × Type 6 Fusion)
+   - Fuses Type 4's #1-voted Minimal Flow Board (open spatial canvas, left
+     favorites rail, interactive architectural node-graph topology + minimap)
+     with Type 6's #2-voted Deep-Navy Executive Hero Health Card & floating
+     capsule pill tab navigation.
+   - 100% STN Semantic Tokens (0 raw hex/rgb/hsl literals)
+   ========================================================================== */
+
+/* ---- 1. Single Integrated Top Header Bar (Logo + Inline Capsule Tabs + Tools) ---- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .nav,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #vtabs.tabs,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-bar {
+  overflow: visible !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 54px;
+  padding: 8px 16px 4px 16px !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .brand {
+  flex: 0 0 auto;
+  padding-left: 0 !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .navr {
+  flex: 0 0 auto;
+  margin-left: 0 !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #vtabs.tabs.t9-inline-tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills {
+  flex: 0 1 auto !important;
+  min-width: 0;
+  max-width: 100%;
+  overflow: visible !important;
+  scrollbar-width: none;
+  padding: 2px 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  gap: 4px !important;
+}
+body.t10-shell .deck-pills::-webkit-scrollbar {
+  display: none;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt[aria-selected='true'] {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+/* Unified 32px Control Height Across All Top Header Elements */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .deck-step,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .deck-count,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .t10-top-search,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .toplive .btn.topalm,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .usrchip,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .hdr-theme-btn {
+  height: 32px !important;
+  min-height: 32px !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .deck-step:not(.t10-deck-ov) {
+  width: 32px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  justify-content: center !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .toplive .btn.topalm {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill {
+  height: 32px !important;
+  min-height: 32px !important;
+  max-width: none !important;
+  padding: 0 10px 0 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--stn-text-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill .dp-label,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill span {
+  max-width: none !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill:hover {
+  background: color-mix(in srgb, var(--stn-secondary) 12%, transparent) !important;
+  color: var(--stn-text-primary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill.is-active,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill[aria-selected='true'],
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt[aria-selected='true'] {
+  background: var(--stn-obsidian) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  color: var(--stn-obsidian-fg) !important;
+  font-weight: 700;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--stn-obsidian-800) 28%, transparent) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt[aria-selected='true'] .vidx {
+  background: color-mix(in srgb, var(--stn-obsidian-fg) 16%, transparent) !important;
+  color: var(--stn-obsidian-fg) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill.is-active .dp-ico,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill.is-active svg,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill[aria-selected='true'] .dp-ico,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill[aria-selected='true'] svg,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt[aria-selected='true'] .vidx svg {
+  color: var(--stn-obsidian-fg) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill.is-active .x,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill[aria-selected='true'] .x,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt[aria-selected='true'] .x {
+  color: color-mix(in srgb, var(--stn-obsidian-fg) 72%, transparent) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill.is-active .x:hover,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pill[aria-selected='true'] .x:hover,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt[aria-selected='true'] .x:hover {
+  color: var(--stn-obsidian-fg) !important;
+  background: color-mix(in srgb, var(--stn-obsidian-fg) 18%, transparent) !important;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .deck-pill.is-active,
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .deck-pill[aria-selected='true'] {
+  background: linear-gradient(135deg, var(--stn-blue-500), var(--stn-cyan-500)) !important;
+  color: var(--stn-static-white) !important;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--stn-cyan-400) 32%, transparent) !important;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .deck-pill.is-active .dp-ico,
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .deck-pill.is-active svg,
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .deck-pill[aria-selected='true'] .dp-ico,
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .deck-pill[aria-selected='true'] svg {
+  color: var(--stn-static-white) !important;
+}
+
+/* Topbar Global Unified Search Pill (Ctrl+K Command Palette) & Deck Overview Button */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-top-search {
+  position: relative;
+  height: 32px !important;
+  padding: 0 8px 0 11px !important;
+  border-radius: 999px !important;
+  background: var(--stn-glass-pill-bg) !important;
+  border: 1px solid var(--stn-glass-border-outer) !important;
+  box-shadow: var(--stn-shadow-1) !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-top-search:focus-within {
+  border-color: var(--stn-secondary) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--stn-cyan-400) 18%, transparent), var(--stn-shadow-1) !important;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-top-search .t4-search-inp {
+  width: 174px !important;
+  font-size: 12px;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-kbd {
+  font-family: var(--stn-font-body);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: var(--stn-badge-subtle-bg);
+  border: 1px solid var(--stn-border-subtle);
+  color: var(--stn-text-tertiary);
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+/* Global Search Command Dropdown */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-search-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(440px, calc(100vw - 32px));
+  max-height: min(480px, calc(100vh - 96px));
+  overflow-y: auto;
+  z-index: 1250;
+  padding: 8px;
+  border-radius: var(--stn-radius-12) !important;
+  background: var(--stn-pop-surface);
+  background-image: var(--stn-glass-sheen);
+  border: 1px solid var(--stn-glass-border) !important;
+  box-shadow: var(--stn-glass-rim), var(--stn-pop-shadow) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+  backdrop-filter: blur(26px) saturate(185%);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-group + .t10-sp-group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--stn-divider-border);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-cat {
+  padding: 2px 8px 5px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--stn-text-tertiary);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-item:hover,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-item.is-hi {
+  background: var(--stn-table-row-hover);
+  border-color: color-mix(in srgb, var(--stn-secondary) 36%, transparent);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--stn-badge-subtle-bg);
+  color: var(--stn-accent-blue);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-ico.is-crit {
+  background: var(--stn-severity-critical-bg);
+  color: var(--stn-critical);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-ico.is-maj {
+  background: var(--stn-severity-major-bg);
+  color: var(--stn-major);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-ico.is-cyan {
+  background: color-mix(in srgb, var(--stn-cyan-400) 16%, transparent);
+  color: var(--stn-accent-blue);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-copy b {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--stn-text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-copy em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--stn-text-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-tag {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  background: var(--stn-chip-bg);
+  color: var(--stn-text-secondary);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-tag.is-crit {
+  background: var(--stn-severity-critical-bg);
+  color: var(--stn-critical);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-tag.is-maj {
+  background: var(--stn-severity-major-bg);
+  color: var(--stn-major);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-tag.is-min {
+  background: var(--stn-severity-minor-bg);
+  color: var(--stn-minor);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-tag.is-wrn {
+  background: var(--stn-severity-warning-bg);
+  color: var(--stn-warning);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-tag.is-cyan {
+  background: color-mix(in srgb, var(--stn-cyan-400) 16%, transparent);
+  color: var(--stn-accent-blue);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-empty {
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--stn-text-tertiary);
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-sp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 6px 8px 2px;
+  border-top: 1px solid var(--stn-divider-border);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--stn-text-tertiary);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-deck-ov {
+  width: auto !important;
+  min-width: 44px;
+  padding: 0 9px !important;
+  gap: 5px;
+  margin-left: 2px;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-deck-ov .t10-ov-cnt {
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-deck-ov.is-active {
+  background: var(--stn-obsidian) !important;
+  color: var(--stn-obsidian-fg) !important;
+  border-color: transparent !important;
+}
+
+/* Theme Toggle + Admin User live in Left Rail (desktop) & Bottom Dock #mbar (mobile) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top #bThemeToggle,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top #usrChip {
+  display: none !important;
+}
+
+@media (min-width: 1200px) {
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-rail {
+    top: 72px !important;
+    bottom: 26px !important;
+    left: 16px !important;
+    transform: none !important;
+    padding: 4px 6px !important;
+    justify-content: flex-start !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    overflow: visible !important;
+    z-index: 30 !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-rail-group.is-views {
+    flex: 1 1 auto;
+    overflow: visible !important;
+    scrollbar-width: none;
+    justify-content: flex-start;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  body.t10-shell .t4-rail-group.is-views::-webkit-scrollbar {
+    display: none;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-rail-group.is-bottom {
+    margin-top: auto;
+    gap: 6px;
+  }
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-rail-btn.is-active,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-rail-btn[aria-expanded='true'] {
+  background: var(--stn-obsidian) !important;
+  color: var(--stn-obsidian-fg) !important;
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--stn-obsidian-800) 30%, transparent), 0 0 0 1px color-mix(in srgb, var(--stn-cyan-400) 34%, transparent) !important;
+}
+
+/* ---- 2. Body Clean L0 Gradient Canvas ---- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell {
+  background-color: var(--stn-elevation-surface-0);
+  background-image: var(--stn-gradient-l0-background) !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell {
+  background-color: var(--stn-obsidian-950);
+  background-image:
+    radial-gradient(ellipse 46% 42% at 88% 86%, color-mix(in srgb, var(--stn-blue-500) 28%, transparent) 0%, transparent 72%),
+    var(--stn-gradient-l0-background) !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: right bottom, center center !important;
+  background-size: cover, cover !important;
+  background-attachment: fixed, fixed !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .app {
+  background: transparent !important;
+  overflow-x: clip !important;
+}
+
+@media (min-width: 1200px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell main.grid {
+    padding: 18px 26px 26px 88px !important;
+    overflow: visible !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-card[data-card-key='dash'] .deck-card-body {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-dash {
+    flex: 1 1 0 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-spatial-shell {
+    flex: 1 1 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+  }
+}
+
+/* Open Airy Canvas: Dissolve Outer Box-in-Box Frame on Dashboard; Keep Clean Frosted Sheet on Sub-Pages */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-card[data-card-key='dash'] {
+  background: transparent !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-card[data-card-key='dash'] > .deck-card-head {
+  display: none !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-card[data-card-key='dash'] > .deck-card-body {
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-card:not([data-card-key='dash']) {
+  background: color-mix(in srgb, var(--stn-static-white) 62%, transparent) !important;
+  background-image: linear-gradient(145deg,
+      color-mix(in srgb, var(--stn-static-white) 48%, transparent) 0%,
+      color-mix(in srgb, var(--stn-static-white) 18%, transparent) 60%,
+      color-mix(in srgb, var(--stn-cyan-50) 22%, transparent) 100%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+  backdrop-filter: blur(26px) saturate(185%) !important;
+  border: 1px solid color-mix(in srgb, var(--stn-static-white) 86%, var(--stn-cyan-250)) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 95%, transparent),
+    0 12px 32px color-mix(in srgb, var(--stn-obsidian-950) 9%, transparent) !important;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .deck-card:not([data-card-key='dash']) {
+  background: color-mix(in srgb, var(--stn-obsidian-900) 54%, transparent) !important;
+  background-image: linear-gradient(145deg,
+      color-mix(in srgb, var(--stn-ice-rim) 12%, transparent) 0%,
+      color-mix(in srgb, var(--stn-obsidian-900) 16%, transparent) 58%,
+      color-mix(in srgb, var(--stn-blue-500) 12%, transparent) 100%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  border: 1px solid color-mix(in srgb, var(--stn-ice-rim) 22%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stn-ice-rim) 28%, transparent),
+    0 18px 42px var(--stn-opacity-black-45) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-card-head {
+  background: transparent !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-spatial-shell {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Type 10: Open-Canvas Floating Top Ribbon (Path Filter, KPIs & Actions — Flush with Hero) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topstrip.t10-card-topstrip {
+  background: transparent !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  padding: 2px 0 6px !important;
+  min-height: 46px;
+}
+
+@media (min-width: 1200px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topstrip.t10-card-topstrip {
+    padding: 2px 0 6px 436px !important;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-dash.is-health-closed .t4-topstrip.t10-card-topstrip {
+    padding-left: 0 !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-ts-left,
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-ts-right {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1620px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-inline-kpis {
+    display: none !important;
+  }
+}
+
+/* OSNR Legend Badges — Bottom-Left of Open Topology Canvas */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-canvas-badges {
+  top: auto !important;
+  right: auto !important;
+  bottom: 14px !important;
+  left: 436px !important;
+  z-index: 12;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-dash.is-health-closed .t4-canvas-badges {
+  left: 0 !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-spatial-shell,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-canvas-wrap {
+  overflow: visible !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-canvas-wrap {
+  z-index: 2;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topo-viewport {
+  padding-left: 436px;
+}
+
+@media (min-width: 1200px) {
+  /* Bleed topology canvas all the way to the right viewport edge (past main.grid's 26px right padding) */
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-stage:not(.is-split) .t4-topo-viewport {
+    width: calc(100% + 26px) !important;
+    margin-right: -26px !important;
+    padding-right: 26px;
+    box-sizing: border-box;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-stage:not(.is-split) .t4-minimap.is-docked {
+    right: 26px !important;
+  }
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-dash.is-health-closed .t4-topo-viewport {
+  padding-left: 0;
+}
+
+/* Floating Frosted Topology Nodes & Minimap Directly on Open Canvas */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-node {
+  background: color-mix(in srgb, var(--stn-static-white) 78%, transparent) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(185%) !important;
+  backdrop-filter: blur(20px) saturate(185%) !important;
+  border: 1px solid color-mix(in srgb, var(--stn-static-white) 88%, var(--stn-glass-border)) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 92%, transparent),
+    0 12px 28px color-mix(in srgb, var(--stn-obsidian-950) 10%, transparent) !important;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .t4-node {
+  background: color-mix(in srgb, var(--stn-obsidian-900) 72%, transparent) !important;
+  border-color: color-mix(in srgb, var(--stn-ice-rim) 22%, transparent) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stn-ice-rim) 24%, transparent),
+    0 14px 32px var(--stn-opacity-black-45) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-minimap.is-docked {
+  right: 0 !important;
+  bottom: 14px !important;
+  background: color-mix(in srgb, var(--stn-static-white) 70%, transparent) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(185%) !important;
+  backdrop-filter: blur(20px) saturate(185%) !important;
+  border: 1px solid color-mix(in srgb, var(--stn-static-white) 86%, var(--stn-glass-border)) !important;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .t4-minimap.is-docked {
+  background: color-mix(in srgb, var(--stn-obsidian-900) 64%, transparent) !important;
+  border-color: color-mix(in srgb, var(--stn-ice-rim) 22%, transparent) !important;
+}
+
+/* ---- 3. Left Anchored Wide Deep-Navy Executive Hero Health Card (Flush with Left Rail) ---- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero {
+  position: absolute;
+  top: -46px;
+  left: 0;
+  bottom: 14px;
+  z-index: 14;
+  width: 420px !important;
+  padding: clamp(16px, 2.4vh, 26px) 20px clamp(14px, 2vh, 22px) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: clamp(10px, 1.6vh, 24px);
+  border: 1px solid color-mix(in srgb, var(--stn-cyan-300) 22%, transparent) !important;
+  background:
+    radial-gradient(circle at 92% 36%, color-mix(in srgb, var(--stn-cyan-400) 26%, transparent) 0%, transparent 52%),
+    radial-gradient(circle at 12% 92%, color-mix(in srgb, var(--stn-blue-500) 24%, transparent) 0%, transparent 56%),
+    linear-gradient(162deg, var(--stn-obsidian-800) 0%, var(--stn-obsidian-900) 58%, var(--stn-obsidian-950) 100%) !important;
+  color: var(--stn-static-white) !important;
+  box-shadow:
+    0 10px 26px color-mix(in srgb, var(--stn-obsidian-950) 24%, transparent),
+    0 2px 8px color-mix(in srgb, var(--stn-obsidian-950) 14%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 16%, transparent) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero {
+  border-color: color-mix(in srgb, var(--stn-cyan-400) 34%, transparent) !important;
+  box-shadow:
+    0 10px 24px var(--stn-opacity-black-45),
+    0 0 0 1px color-mix(in srgb, var(--stn-cyan-400) 14%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--stn-ice-rim) 20%, transparent) !important;
+}
+
+/* Animated Dual-Layer Blue Aurora Gradient Motion Inside Hero Card */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero::before,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero::before {
+  top: -90px;
+  right: -100px;
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(
+    circle at 42% 44%,
+    color-mix(in srgb, var(--stn-cyan-400) 44%, transparent) 0%,
+    color-mix(in srgb, var(--stn-blue-400) 26%, transparent) 46%,
+    transparent 74%
+  );
+  filter: blur(28px);
+  animation: t10HeroBlueFlowA 11s ease-in-out infinite alternate;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero::after {
+  right: -110px;
+  bottom: -105px;
+  width: 400px;
+  height: 350px;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    color-mix(in srgb, var(--stn-blue-400) 56%, transparent) 0%,
+    color-mix(in srgb, var(--stn-cyan-400) 32%, transparent) 44%,
+    color-mix(in srgb, var(--stn-blue-600) 20%, transparent) 68%,
+    transparent 82%
+  );
+  filter: blur(32px);
+  animation: t10HeroBlueFlowB 14s ease-in-out infinite alternate;
+}
+
+@keyframes t10HeroBlueFlowA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(-64px, 52px, 0) scale(1.16);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(-118px, 18px, 0) scale(0.94);
+    opacity: 0.72;
+  }
+}
+
+@keyframes t10HeroBlueFlowB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 0.84;
+  }
+  50% {
+    transform: translate3d(-92px, -74px, 0) scale(1.18) rotate(12deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-155px, -22px, 0) scale(0.96) rotate(-8deg);
+    opacity: 0.78;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero::before,
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero::after {
+    animation: none !important;
+  }
+}
+
+body.t10-shell .t10-hero-top,
+body.t10-shell .t10-hero-mid,
+body.t10-shell .t10-hero-res,
+body.t10-shell .t10-hero-bot {
+  position: relative;
+  z-index: 2;
+}
+
+body.t10-shell .t10-hero-kicker {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: color-mix(in srgb, var(--stn-cyan-250) 88%, transparent);
+  margin-bottom: 5px;
+}
+
+body.t10-shell .t10-hero-top h2 {
+  margin: 0 0 7px;
+  font-size: 20px;
+  line-height: 1.22;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--stn-static-white);
+}
+
+body.t10-shell .t10-hero-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+body.t10-shell .t10-hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--stn-static-white);
+}
+
+body.t10-shell .t10-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--stn-grade-normal);
+  box-shadow: 0 0 10px var(--stn-grade-normal);
+}
+
+body.t10-shell .t10-hero-meta {
+  font-size: 11.5px;
+  color: color-mix(in srgb, var(--stn-static-white) 72%, transparent);
+}
+
+body.t10-shell .t10-hero-meta em {
+  font-style: normal;
+  opacity: 0.4;
+  margin: 0 4px;
+}
+
+body.t10-shell .t10-hero-mid {
+  display: grid;
+  grid-template-columns: 62px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(12px, 2vh, 24px) 0;
+  border-top: 1px solid color-mix(in srgb, var(--stn-ice-rim) 16%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--stn-ice-rim) 16%, transparent);
+}
+
+body.t10-shell .t10-hero-ring {
+  width: 60px;
+  height: 60px;
+}
+
+body.t10-shell .t10-hero-ring svg {
+  width: 100%;
+  height: 100%;
+}
+
+body.t10-shell .t10-hero-pct strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.06;
+  color: var(--stn-static-white);
+  font-variant-numeric: tabular-nums;
+}
+
+body.t10-shell .t10-hero-pct span {
+  display: block;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--stn-static-white) 68%, transparent);
+  margin-top: 3px;
+}
+
+body.t10-shell .t10-hero-nums {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  min-width: 96px;
+}
+
+body.t10-shell .t10-hero-nums > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+body.t10-shell .t10-hero-nums span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: color-mix(in srgb, var(--stn-static-white) 70%, transparent);
+}
+
+body.t10-shell .t10-hn-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+
+body.t10-shell .t10-hero-nums .is-crit .t10-hn-dot,
+body.t10-shell .t10-sev-legend .is-crit i,
+body.t10-shell .t10-rr-item.is-crit .t10-rr-dot {
+  background: var(--stn-critical);
+}
+
+body.t10-shell .t10-hero-nums .is-maj .t10-hn-dot,
+body.t10-shell .t10-sev-legend .is-maj i,
+body.t10-shell .t10-rr-item.is-maj .t10-rr-dot {
+  background: var(--stn-major);
+}
+
+body.t10-shell .t10-hero-nums .is-min .t10-hn-dot,
+body.t10-shell .t10-sev-legend .is-min i,
+body.t10-shell .t10-rr-item.is-min .t10-rr-dot {
+  background: var(--stn-minor);
+}
+
+body.t10-shell .t10-hero-nums .is-wrn .t10-hn-dot,
+body.t10-shell .t10-sev-legend .is-wrn i,
+body.t10-shell .t10-rr-item.is-wrn .t10-rr-dot {
+  background: var(--stn-warning);
+}
+
+body.t10-shell .t10-hero-nums b {
+  color: var(--stn-static-white);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Full-Width 1-Column Resource Type List Inside Wide Executive Hero (Zero Text Truncation) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-hero-res {
+  flex: 0 1 auto !important;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1vh, 12px);
+  border-top: 0 !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list {
+  flex: 0 1 auto !important;
+  min-height: 0;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: clamp(5px, 0.9vh, 11px) !important;
+  overflow-y: auto;
+  padding-right: 2px !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list .nh-res-row {
+  padding: 5px 10px !important;
+  background: color-mix(in srgb, var(--stn-obsidian-950) 42%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--stn-ice-rim) 18%, transparent) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
+  backdrop-filter: blur(14px) saturate(165%) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list .nh-res-name {
+  font-size: 11.5px !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+body.t10-shell .t10-sev-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--stn-static-white) 72%, transparent);
+}
+
+body.t10-shell .t10-sev-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+body.t10-shell .t10-sev-legend i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list .nh-res-ratio {
+  font-size: 11px !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+body.t10-shell .t10-rr-item {
+  font-style: normal;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--stn-static-white);
+}
+
+body.t10-shell .t10-rr-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex: none;
+}
+
+body.t10-shell .t10-rr-ok {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--stn-grade-normal);
+}
+
+body.t10-shell .t10-rr-tot {
+  font-weight: 600;
+  color: color-mix(in srgb, var(--stn-static-white) 62%, transparent);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list .nh-res-bar i.is-crit {
+  background: var(--stn-critical);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list .nh-res-bar i.is-maj {
+  background: var(--stn-major);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list .nh-res-bar i.is-min {
+  background: var(--stn-minor);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-res-list .nh-res-bar i.is-wrn {
+  background: var(--stn-warning);
+}
+
+body.t10-shell .t10-hero-bot {
+  display: flex;
+  flex-direction: column;
+  padding-top: 6px;
+  border-top: 1px solid color-mix(in srgb, var(--stn-ice-rim) 14%, transparent);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-fh-note {
+  margin-top: 0;
+  background: color-mix(in srgb, var(--stn-obsidian-950) 46%, transparent) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
+  backdrop-filter: blur(14px) saturate(165%) !important;
+}
+
+body.t10-shell .t9-fh-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Hero Top Kicker + Live Pill */
+body.t10-shell .t9-hero-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+body.t10-shell .t9-hero-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+body.t10-shell .t9-hero-kicker {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--stn-cyan-300);
+}
+
+body.t10-shell .t9-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--stn-grade-normal) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--stn-grade-normal) 38%, transparent);
+  color: var(--stn-static-white);
+}
+
+body.t10-shell .t9-hero-meta {
+  font-size: 11px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--stn-static-white) 68%, transparent);
+}
+
+body.t10-shell .t9-hero-meta em {
+  font-style: normal;
+  opacity: 0.36;
+  margin: 0 4px;
+}
+
+/* Executive Glowing Cyan Ring + 97.81% Summary */
+body.t10-shell .t9-hero-gauge {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 8px 0;
+  border-top: 1px solid color-mix(in srgb, var(--stn-ice-rim) 14%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--stn-ice-rim) 14%, transparent);
+}
+
+body.t10-shell .t9-hero-ring {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 auto;
+}
+
+body.t10-shell .t9-hero-ring svg {
+  width: 100%;
+  height: 100%;
+}
+
+body.t10-shell .t9-hr-bg {
+  stroke: color-mix(in srgb, var(--stn-static-white) 14%, transparent);
+}
+
+body.t10-shell .t9-hr-fg {
+  stroke: var(--stn-cyan-350);
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--stn-cyan-400) 64%, transparent));
+}
+
+body.t10-shell .t9-hr-crit {
+  stroke: var(--stn-critical);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--stn-critical) 65%, transparent));
+}
+
+body.t10-shell .t9-hr-maj {
+  stroke: var(--stn-major);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--stn-major) 55%, transparent));
+}
+
+body.t10-shell .t9-hr-min {
+  stroke: var(--stn-minor);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--stn-minor) 55%, transparent));
+}
+
+body.t10-shell .t9-hr-wrn {
+  stroke: var(--stn-warning);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--stn-warning) 55%, transparent));
+}
+
+body.t10-shell .t9-hero-stat {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+body.t10-shell .t9-hero-pct-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+body.t10-shell .t9-hero-pct-row strong {
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--stn-static-white);
+  font-variant-numeric: tabular-nums;
+}
+
+body.t10-shell .t9-hero-pct-row span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--stn-cyan-250);
+}
+
+body.t10-shell .t9-hero-tot {
+  font-size: 11px;
+  color: color-mix(in srgb, var(--stn-static-white) 70%, transparent);
+}
+
+body.t10-shell .t9-hero-tot b {
+  color: var(--stn-static-white);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Interactive 4-State Status Filter Pills (Dark Glass inside Deep Navy Hero) */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-st-pill {
+  background: color-mix(in srgb, var(--stn-static-white) 7%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--stn-ice-rim) 15%, transparent) !important;
+  color: color-mix(in srgb, var(--stn-static-white) 80%, transparent) !important;
+  padding: 5px 8px !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-st-pill span {
+  color: color-mix(in srgb, var(--stn-static-white) 76%, transparent) !important;
+  font-size: 11px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-st-pill b {
+  color: var(--stn-static-white) !important;
+  font-size: 12px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-st-pill:hover,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-st-pill.is-active {
+  background: color-mix(in srgb, var(--stn-cyan-400) 20%, transparent) !important;
+  border-color: var(--stn-cyan-300) !important;
+}
+
+body.t10-shell .t9-ribbon {
+  height: 5px !important;
+  background: color-mix(in srgb, var(--stn-static-white) 12%, transparent) !important;
+  border-radius: 999px;
+}
+
+/* Middle Resource Type List (Dark Glass Luminous Rows) */
+body.t10-shell .t9-hero-res {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res .nh-res-head h4 {
+  color: color-mix(in srgb, var(--stn-static-white) 86%, transparent) !important;
+  font-size: 11.5px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res .nh-clear-filter {
+  background: color-mix(in srgb, var(--stn-cyan-400) 20%, transparent) !important;
+  color: var(--stn-cyan-250) !important;
+  border-color: color-mix(in srgb, var(--stn-cyan-300) 40%, transparent) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res .t4-fh-res-list {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 3px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--stn-cyan-300) 32%, transparent) transparent;
+}
+
+body.t10-shell .t9-hero-res .t4-fh-res-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+body.t10-shell .t9-hero-res .t4-fh-res-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+body.t10-shell .t9-hero-res .t4-fh-res-list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--stn-cyan-300) 30%, transparent);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res .nh-res-row {
+  padding: 4px 7px !important;
+  border-radius: 8px !important;
+  background: color-mix(in srgb, var(--stn-static-white) 5%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--stn-ice-rim) 11%, transparent) !important;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res .nh-res-row:hover {
+  background: color-mix(in srgb, var(--stn-cyan-400) 14%, transparent) !important;
+  border-color: color-mix(in srgb, var(--stn-cyan-300) 42%, transparent) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res .nh-res-ico {
+  color: var(--stn-cyan-300) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res .nh-res-name {
+  color: color-mix(in srgb, var(--stn-static-white) 90%, transparent) !important;
+  font-size: 11px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res .nh-api-badge {
+  background: color-mix(in srgb, var(--stn-cyan-400) 22%, transparent) !important;
+  color: var(--stn-cyan-250) !important;
+  border-color: color-mix(in srgb, var(--stn-cyan-300) 36%, transparent) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res .nh-res-ratio {
+  color: var(--stn-static-white) !important;
+  font-size: 11px;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res .nh-res-ratio.is-fault {
+  color: var(--stn-critical) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res .nh-res-ratio.is-warning {
+  color: var(--stn-major) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res .nh-res-bar {
+  height: 4px !important;
+  background: color-mix(in srgb, var(--stn-static-white) 12%, transparent) !important;
+}
+
+/* Bottom Dedup Note */
+body.t10-shell .t9-hero-foot {
+  display: flex;
+  flex-direction: column;
+  padding-top: 6px;
+  border-top: 1px solid color-mix(in srgb, var(--stn-ice-rim) 14%, transparent);
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-fh-note {
+  background: color-mix(in srgb, var(--stn-static-white) 6%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--stn-ice-rim) 12%, transparent) !important;
+  color: color-mix(in srgb, var(--stn-static-white) 74%, transparent) !important;
+  padding: 5px 8px !important;
+  font-size: 10px !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-fh-note b,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-fh-note svg {
+  color: var(--stn-cyan-300) !important;
+}
+
+/* ---- 4. Bottom Collapsible Drawer & Unified 12px Card/Widget Radius ---- */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-drawer {
+  margin: 0 !important;
+  border: 1px solid color-mix(in srgb, var(--stn-static-white) 86%, var(--stn-glass-border)) !important;
+  border-radius: var(--stn-radius-12) !important;
+  background: color-mix(in srgb, var(--stn-static-white) 68%, transparent) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+  backdrop-filter: blur(26px) saturate(190%) !important;
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--stn-static-white) 92%, transparent),
+    0 10px 26px color-mix(in srgb, var(--stn-obsidian-950) 9%, transparent),
+    0 2px 6px color-mix(in srgb, var(--stn-obsidian-950) 5%, transparent) !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-card,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-node,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-minimap.is-docked,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-rail,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mega.mega,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #modal .box,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .overview-card,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .tab-ctx-menu,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .dcard,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-ns-card,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .rd-minimap {
+  border-radius: var(--stn-radius-12) !important;
+}
+
+/* Remove rotated square pointer on glassmorphic #mega panel so its inner edge never shows through */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mega.mega::before,
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mega.mega::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Remove legacy ::before mask icon on refresh button so Lucide refresh-cw SVG sits dead-center */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-icon-circle {
+  padding: 0 !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-icon-circle[data-dash='refresh']::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Flush top-left semantic corner tab aligned to 12px outer node radius */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-node-corner {
+  border-radius: 11px 0 8px 0 !important;
+}
+
+:is(html[data-theme='dark'], html[data-mode='dark'], html[data-skin][data-theme='dark'][data-tone]) body.t10-shell .t4-drawer {
+  border-color: color-mix(in srgb, var(--stn-ice-rim) 20%, transparent) !important;
+  background: color-mix(in srgb, var(--stn-obsidian-900) 52%, transparent) !important;
+  box-shadow:
+    var(--stn-glass-rim),
+    0 8px 20px var(--stn-opacity-black-35) !important;
+}
+
+/* Prevent top card clipping when overview grid overflows vertically */
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview[data-layout='grid'] .ov-canvas {
+  align-content: safe center !important;
+  min-height: 0 !important;
+}
+
+:is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview .ov-bar {
+  flex: 0 0 auto !important;
+}
+
+/* ---- 5. Responsive Web Rules (<= 1199px & <= 767px) ---- */
+@media (max-width: 1199px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .nav {
+    height: auto !important;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 8px 14px 6px !important;
+    gap: 8px;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .brand {
+    order: 1;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .navr,
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top #topLive {
+    display: contents !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top #bLive {
+    order: 2;
+    margin-left: auto !important;
+    flex: 0 0 auto;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .t10-top-search {
+    order: 3;
+    flex: 1 0 100%;
+    width: 100%;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell header.top .t10-top-search .t4-search-inp {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #vtabs.tabs.t9-inline-tabs {
+    order: 4;
+    flex: 1 0 100%;
+    padding-top: 2px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills {
+    position: relative;
+    flex: 1 1 auto !important;
+    overflow-x: auto !important;
+    padding: 12px 10px !important;
+    margin: -12px 0 -12px -10px !important;
+    scrollbar-width: none;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .deck-pills [role='tab'].vt {
+    flex: 0 0 auto !important;
+  }
+
+  /* Bottom Dock Theme & Account Icon Buttons */
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mbar .dock-ico-btn {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    padding: 0 !important;
+    border-radius: var(--stn-radius-circle) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    color: var(--stn-text-secondary) !important;
+    flex: 0 0 auto;
+    cursor: pointer;
+    transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mbar .dock-ico-btn:hover {
+    background: var(--stn-glass-pill-bg) !important;
+    border-color: var(--stn-glass-border-outer) !important;
+    color: var(--stn-text-primary) !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mbar .dock-ico-btn::before,
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mbar .dock-ico-btn::after {
+    display: none !important;
+    content: none !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mbar .dock-ico-btn svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-spatial-shell,
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-canvas-wrap {
+    display: contents !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero {
+    order: 1 !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topstrip.t10-card-topstrip {
+    order: 2 !important;
+    padding: 4px 0 6px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topo-viewport {
+    order: 3 !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-drawer {
+    order: 4 !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topstrip.t10-card-topstrip .t4-ts-right {
+    display: none !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell main.grid {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+    overflow: visible !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topo-viewport {
+    width: calc(100% + 28px) !important;
+    margin-left: -14px !important;
+    margin-right: -14px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    height: 380px !important;
+    touch-action: none !important;
+    box-sizing: border-box;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-minimap {
+    display: none !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-canvas-badges {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: 12px !important;
+    flex-wrap: wrap;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-float-health.t9-exec-hero {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 2px 0 12px !important;
+    padding: 14px 16px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-minimap.is-docked {
+    right: 8px !important;
+    bottom: 8px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-fh-inner,
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res,
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res .t4-fh-res-list {
+    height: auto !important;
+    flex: none !important;
+    overflow: visible !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-pills {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res .t4-fh-res-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview.ov-backdrop {
+    gap: 10px !important;
+    padding: 12px 12px 24px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview .ov-bar {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    border-radius: var(--stn-radius-12) !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview .ov-title {
+    order: 1;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview .ov-close {
+    order: 2;
+    margin-left: auto;
+    height: 30px !important;
+    padding: 0 10px !important;
+    font-size: 11.5px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview .ov-modes {
+    order: 3;
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview .ov-mode {
+    justify-content: center;
+    font-size: 12px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview[data-layout='grid'] .ov-canvas,
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #cardOverview[data-layout='radial'] .ov-canvas {
+    align-content: start !important;
+    min-height: 0 !important;
+    padding: 2px 0 12px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t10-kbd {
+    display: none !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t4-topo-viewport {
+    height: clamp(240px, 34vh, 320px) !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mbar {
+    max-width: calc(100vw - 16px) !important;
+    padding: 5px 8px !important;
+    gap: 4px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mbar button[data-mb] {
+    padding: 0 9px !important;
+    font-size: 11px !important;
+    gap: 4px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell #mbar .dock-ico-btn {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t10-shell .t9-hero-res .t4-fh-res-list {
+    grid-template-columns: 1fr !important;
+  }
+}
