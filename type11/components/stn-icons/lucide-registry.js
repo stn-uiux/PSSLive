@@ -232,6 +232,11 @@
       '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>' +
       '<path d="M14 2v4a2 2 0 0 0 2 2h4"/>' +
       '<path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+    'lucide:file-input':
+      '<path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/>' +
+      '<path d="M14 2v4a2 2 0 0 0 2 2h4"/>' +
+      '<path d="M2 15h10"/>' +
+      '<path d="m9 18 3-3-3-3"/>',
     'lucide:clock':
       '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
     'lucide:bell-ring':

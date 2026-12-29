@@ -695,6 +695,66 @@
     };
   }
 
+  /* --------------------------------------------------------------------------
+     Alarm Korean Description Mapping (Prototype Alarm Catalog Only)
+     - Maps known prototype condition/description pairs to Korean meaning.
+     - Returns '–' (en-dash) for missing or unmapped alarms without guessing.
+     -------------------------------------------------------------------------- */
+  const ALARM_KO_DESC_RULES = [
+    { cond: 'REPLUNITMISSMOD', descRe: /pluggable\s+module\s+missing/i, ko: '플러그형 모듈 미장착' },
+    { cond: 'LOS', descRe: /protection\s+client\s+link\s+down/i, ko: '신호 손실 (보호 클라이언트 링크 다운)' },
+    { cond: 'LOS', descRe: /client\s+port\s+down/i, ko: '신호 손실 (클라이언트 포트 다운)' },
+    { cond: '', descRe: /client\s+optical\s+input\s+fail\s*\(los\)/i, ko: '클라이언트 광 입력 장애 (신호 손실)' },
+    { cond: 'MOD-FAIL', descRe: /transponder\s+line\s+module\s+fault/i, ko: '트랜스폰더 라인 모듈 장애' },
+    { cond: 'OPRH-TIDE', descRe: /oprh\s+tidemark\s+threshold\s+cross/i, ko: '광 수신 파워 상한 임계치 초과' },
+    { cond: 'GAIN-TILT', descRe: /optical\s+amplifier\s+gain\s+tilt\s+exceeded/i, ko: '광 증폭기 이득 기울기 기준 초과' },
+    { cond: 'SPAN-ATTN', descRe: /working\s+span\s+attenuation\s+high/i, ko: '주 경로 구간 광 손실 과다' },
+    { cond: 'PREFEC-SD', descRe: /pre-?fec\s+signal\s+degrade/i, ko: 'Pre-FEC 신호 열화 임계치 근접' },
+    { cond: 'PREFEC-DEG', descRe: /pre-?fec\s+signal\s+degrade/i, ko: 'Pre-FEC 신호 열화 임계치 근접' },
+    { cond: 'OPRL-LOW', descRe: /optical\s+input\s+power\s+(low|degrade)/i, ko: '광 입력 파워 저하 경고' },
+    { cond: 'OSNR-DEG', descRe: /osnr\s+margin\s+degrade/i, ko: 'OSNR 마진 저하 주의' },
+    { cond: 'PWRADJREQ', descRe: /power\s+adjustment\s+required/i, ko: '광 파워 조정 필요' },
+    { cond: 'SYNC-INFO', descRe: /snmp\s+trap\s+poll\s+latency/i, ko: 'SNMP Trap 수집 지연 알림' },
+    { cond: 'TILT-OPT', descRe: /span\s+tilt\s+optimization\s+recommended/i, ko: '구간 기울기 최적화 권장' },
+    { cond: 'MARGIN-LO', descRe: /optical\s+power\s+margin\s+below\s+target/i, ko: '광 파워 마진 기준 미달' },
+    { cond: 'OPR-MARGIN', descRe: /optical\s+power\s+margin\s+caution/i, ko: '광 파워 마진 주의' }
+  ];
+
+  const ALARM_KO_BY_COND = {
+    REPLUNITMISSMOD: '플러그형 모듈 미장착',
+    LOS: '신호 손실',
+    'MOD-FAIL': '트랜스폰더 라인 모듈 장애',
+    'OPRH-TIDE': '광 수신 파워 상한 임계치 초과',
+    'GAIN-TILT': '광 증폭기 이득 기울기 기준 초과',
+    'SPAN-ATTN': '주 경로 구간 광 손실 과다',
+    'PREFEC-SD': 'Pre-FEC 신호 열화 임계치 근접',
+    'PREFEC-DEG': 'Pre-FEC 신호 열화 임계치 근접',
+    'OPRL-LOW': '광 입력 파워 저하 경고',
+    'OSNR-DEG': 'OSNR 마진 저하 주의',
+    PWRADJREQ: '광 파워 조정 필요',
+    'SYNC-INFO': 'SNMP Trap 수집 지연 알림',
+    'TILT-OPT': '구간 기울기 최적화 권장',
+    'MARGIN-LO': '광 파워 마진 기준 미달',
+    'OPR-MARGIN': '광 파워 마진 주의'
+  };
+
+  function getAlarmKoDesc(alarm) {
+    if (!alarm) return '–';
+    const cond = String(alarm.cond || '').trim().toUpperCase();
+    const desc = String(alarm.desc || '').trim();
+    if (!cond && !desc) return '–';
+    for (let i = 0; i < ALARM_KO_DESC_RULES.length; i++) {
+      const r = ALARM_KO_DESC_RULES[i];
+      if ((!r.cond || r.cond === cond) && r.descRe.test(desc)) {
+        return r.ko;
+      }
+    }
+    if (cond && ALARM_KO_BY_COND[cond]) {
+      return ALARM_KO_BY_COND[cond];
+    }
+    return '–';
+  }
+
   const ALL_AGGREGATE = buildAllAggregate();
 
   window.PSS_PROJECTS = {
@@ -702,6 +762,7 @@
     list: PROJECTS,
     byId: BY_ID,
     countAlarmsBySeverity,
+    getAlarmKoDesc,
     getGlobalAggregate() {
       return ALL_AGGREGATE;
     },

@@ -1800,9 +1800,85 @@ body.t11-shell .t11-fsrc-clr:hover {
 
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-ft-head,
 :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-ft-row {
-  grid-template-columns: 86px 148px 102px 94px 124px minmax(200px, 1fr) 76px !important;
+  grid-template-columns: 84px 132px 92px 86px 114px minmax(175px, 1.15fr) minmax(150px, 0.95fr) 72px !important;
   gap: 10px !important;
   align-items: center;
+}
+
+body.t11-shell .t11-ft-kodesc {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--stn-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.t11-shell .t11-ft-kodesc.is-empty,
+body.t11-shell .t11-ko-desc-cell.is-empty {
+  color: var(--stn-text-muted);
+}
+
+body.t11-shell .t11-ko-desc-cell {
+  color: var(--stn-text-secondary);
+  white-space: nowrap;
+}
+
+/* List-View "자료 가져오기" Header Action Button */
+body.t11-shell .t11-list-actions {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+body.t11-shell .t11-fetch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: var(--stn-radius-8);
+  border: 1px solid var(--stn-glass-border-outer);
+  background: color-mix(in srgb, var(--stn-elevation-surface-0) 78%, transparent);
+  color: var(--stn-text-primary);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+body.t11-shell .t11-fetch-btn:hover {
+  border-color: var(--stn-secondary);
+  background: color-mix(in srgb, var(--stn-secondary) 12%, var(--stn-elevation-surface-0));
+  color: var(--stn-secondary);
+}
+
+body.t11-shell .t11-fetch-btn:active {
+  transform: scale(0.98);
+}
+
+body.t11-shell .t11-fetch-btn .t11-fetch-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1199px) {
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-fault-table {
+    overflow-x: auto;
+  }
+
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-ft-head,
+  :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-ft-row {
+    min-width: 820px;
+    grid-template-columns: 78px 112px 84px 78px 104px minmax(145px, 1.1fr) minmax(130px, 0.95fr) 66px !important;
+    gap: 8px !important;
+  }
 }
 
 body.t11-shell .t11-ft-cond {
@@ -2856,7 +2932,8 @@ body.t11-shell .t11-nc-close:hover {
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-ft-head,
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-ft-row {
-    grid-template-columns: 74px 90px minmax(120px, 1fr) 64px !important;
+    min-width: 0;
+    grid-template-columns: 68px 76px minmax(105px, 1fr) minmax(94px, 0.92fr) 58px !important;
     gap: 8px !important;
   }
 
@@ -2869,6 +2946,12 @@ body.t11-shell .t11-nc-close:hover {
   body.t11-shell .t11-basis-note,
   body.t11-shell header.top .t11-hdr-clock {
     display: none;
+  }
+
+  body.t11-shell .t11-list-actions {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-end;
   }
 
   :is(html[data-theme], html[data-mode], html[data-skin][data-theme][data-tone]) body.t11-shell .t11-ns-full {

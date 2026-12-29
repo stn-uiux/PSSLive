@@ -246,6 +246,10 @@
       '<button type="button" class="cnbtn" data-cnact="new" title="새로 만들기">＋</button>' +
       '<span style="flex:1"></span>' +
       '<span class="note" style="margin:0">Services — 행을 선택하고 우클릭(또는 ⋮)</span>' +
+      '<button type="button" class="t11-fetch-btn">' +
+      '<span class="t11-fetch-ico" aria-hidden="true">' +
+      (window.STNIcon ? window.STNIcon.html('lucide:file-input', { size: 13, strokeWidth: 2 }) : '') +
+      '</span><span>자료 가져오기</span></button>' +
       '</div>' +
       '<div class="cntw"><table class="cnt"><thead><tr>' +
       '<th style="width:34px"><input type="checkbox" data-cnall></th>' +

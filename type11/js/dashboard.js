@@ -735,11 +735,10 @@
   /* ------------------------------------------------------------------------
      2-B. Left Multi-Project Navigation Tree (23 Projects in 4 Regional Groups)
      ------------------------------------------------------------------------ */
-  function renderProjectTree(scope) {
+  function renderProjectTreeGroupsHtml() {
     const P = window.PSS_PROJECTS;
     if (!P) return '';
     const q = uiState.treeQuery.trim().toLowerCase();
-    const totalCount = P.list.length;
 
     const sevBadge = (p) => {
       const s = computeAlarmSummary(p.dashboard.recentAlarms);
@@ -790,6 +789,17 @@
       .join('');
 
     return (
+      '<div class="t11-tr-hl" aria-hidden="true"></div>' +
+      (groupsHtml || '<div class="t11-tr-empty">일치하는 사업이 없습니다</div>')
+    );
+  }
+
+  function renderProjectTree(scope) {
+    const P = window.PSS_PROJECTS;
+    if (!P) return '';
+    const totalCount = P.list.length;
+
+    return (
       '<aside class="t11-tree-pane" aria-label="사업별 이동 트리">' +
       '<div class="t11-tree-head">' +
       '<div class="t11-tree-title">' +
@@ -808,11 +818,100 @@
       '<span class="t11-tr-rcnt">' + totalCount + '개</span>' +
       '</button>' +
       '<div class="t11-tree-scroll">' +
-      '<div class="t11-tr-hl" aria-hidden="true"></div>' +
-      (groupsHtml || '<div class="t11-tr-empty">일치하는 사업이 없습니다</div>') +
+      renderProjectTreeGroupsHtml() +
       '</div>' +
       '</aside>'
     );
+  }
+
+  function renderProjectGridData() {
+    if (!window.PSS_PROJECTS) return { countHtml: '', gridHtml: '' };
+    const q = uiState.treeQuery.trim().toLowerCase();
+    const sf = uiState.projSevFilter || 'all';
+    const sortBy = uiState.projSort || 'sev';
+    const sevRank = { critical: 0, major: 1, minor: 2, warning: 3, healthy: 4 };
+
+    const enriched = window.PSS_PROJECTS.list.map((p) => {
+      const stats = computeAlarmSummary(p.dashboard.recentAlarms);
+      const topSev =
+        stats.Critical > 0
+          ? 'critical'
+          : stats.Major > 0
+          ? 'major'
+          : stats.Minor > 0
+          ? 'minor'
+          : stats.Warning > 0
+          ? 'warning'
+          : 'healthy';
+      return { p, stats, topSev };
+    });
+
+    const list = enriched
+      .filter(({ p, topSev }) => {
+        const matchQ =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.code.toLowerCase().includes(q) ||
+          p.regionLabel.toLowerCase().includes(q) ||
+          p.carrier.toLowerCase().includes(q);
+        if (!matchQ) return false;
+        if (sf !== 'all') return topSev === sf;
+        return true;
+      })
+      .sort((a, b) => {
+        if (sortBy === 'count') {
+          if (b.stats.total !== a.stats.total) return b.stats.total - a.stats.total;
+          if (sevRank[a.topSev] !== sevRank[b.topSev]) return sevRank[a.topSev] - sevRank[b.topSev];
+          return a.p.code.localeCompare(b.p.code);
+        }
+        if (sortBy === 'name') {
+          return a.p.name.localeCompare(b.p.name, 'ko');
+        }
+        // Default 'sev': CR -> MJ -> MN -> WR -> 정상, tie-break by total alarms desc
+        if (sevRank[a.topSev] !== sevRank[b.topSev]) return sevRank[a.topSev] - sevRank[b.topSev];
+        if (b.stats.total !== a.stats.total) return b.stats.total - a.stats.total;
+        return a.p.code.localeCompare(b.p.code);
+      });
+
+    const tilesHtml = list
+      .map(({ p, stats: s, topSev }, tileIdx) => {
+        const sevChip =
+          s.Critical > 0
+            ? '<span class="t11-pt-sev is-crit">CR</span>'
+            : s.Major > 0
+            ? '<span class="t11-pt-sev is-maj">MJ</span>'
+            : s.Minor > 0
+            ? '<span class="t11-pt-sev is-min">MN</span>'
+            : s.Warning > 0
+            ? '<span class="t11-pt-sev is-wrn">WR</span>'
+            : '<span class="t11-pt-sev is-ok">정상</span>';
+
+        return (
+          '<button type="button" class="t11-proj-tile is-' + topSev +
+          '" style="--t11-i:' + Math.min(tileIdx, 14) + '" data-t11-select-proj="' + esc(p.id) + '" title="' + esc(p.code + ' · ' + p.name + ' · 장애 ' + s.total + '건 (CR ' + s.Critical + ' · MJ ' + s.Major + ' · MN ' + s.Minor + ' · WR ' + s.Warning + ') — 클릭하여 사업 토폴로지 열기') + '">' +
+          '<div class="t11-pt-top">' +
+          '<span class="t11-pt-ico is-' + topSev + '">' +
+          ico(p.icon || 'lucide:network', 1.9) +
+          '<i class="t11-pt-pulse"></i>' +
+          '</span>' +
+          '<div class="t11-pt-meta">' +
+          '<span class="t11-pt-code">' + esc(p.code) + ' · ' + esc(p.regionLabel) + '</span>' +
+          '<strong class="t11-pt-name">' + esc(p.name) + '</strong>' +
+          '</div>' +
+          '</div>' +
+          '<div class="t11-pt-foot">' +
+          '<span class="t11-pt-stat">NE ' + p.dashboard.summary.nodes + ' · 장애 ' + fmtNum(s.total) + '건</span>' +
+          sevChip +
+          '</div>' +
+          '</button>'
+        );
+      })
+      .join('');
+
+    return {
+      countHtml: '표시 <b>' + list.length + '</b> / ' + window.PSS_PROJECTS.list.length + '개 사업',
+      gridHtml: tilesHtml || '<div class="t11-proj-empty">선택한 조건에 맞는 사업이 없습니다.</div>'
+    };
   }
 
   /* ------------------------------------------------------------------------
@@ -823,87 +922,9 @@
 
     /* Initial View: All 23 Projects Displayed as Standalone Icons (Zero Connecting Lines) */
     if (scope.isAll && window.PSS_PROJECTS) {
-      const q = uiState.treeQuery.trim().toLowerCase();
       const sf = uiState.projSevFilter || 'all';
       const sortBy = uiState.projSort || 'sev';
-      const sevRank = { critical: 0, major: 1, minor: 2, warning: 3, healthy: 4 };
-
-      const enriched = window.PSS_PROJECTS.list.map((p) => {
-        const stats = computeAlarmSummary(p.dashboard.recentAlarms);
-        const topSev =
-          stats.Critical > 0
-            ? 'critical'
-            : stats.Major > 0
-            ? 'major'
-            : stats.Minor > 0
-            ? 'minor'
-            : stats.Warning > 0
-            ? 'warning'
-            : 'healthy';
-        return { p, stats, topSev };
-      });
-
-      const list = enriched
-        .filter(({ p, topSev }) => {
-          const matchQ =
-            !q ||
-            p.name.toLowerCase().includes(q) ||
-            p.code.toLowerCase().includes(q) ||
-            p.regionLabel.toLowerCase().includes(q) ||
-            p.carrier.toLowerCase().includes(q);
-          if (!matchQ) return false;
-          if (sf !== 'all') return topSev === sf;
-          return true;
-        })
-        .sort((a, b) => {
-          if (sortBy === 'count') {
-            if (b.stats.total !== a.stats.total) return b.stats.total - a.stats.total;
-            if (sevRank[a.topSev] !== sevRank[b.topSev]) return sevRank[a.topSev] - sevRank[b.topSev];
-            return a.p.code.localeCompare(b.p.code);
-          }
-          if (sortBy === 'name') {
-            return a.p.name.localeCompare(b.p.name, 'ko');
-          }
-          // Default 'sev': CR -> MJ -> MN -> WR -> 정상, tie-break by total alarms desc
-          if (sevRank[a.topSev] !== sevRank[b.topSev]) return sevRank[a.topSev] - sevRank[b.topSev];
-          if (b.stats.total !== a.stats.total) return b.stats.total - a.stats.total;
-          return a.p.code.localeCompare(b.p.code);
-        });
-
-      const tilesHtml = list
-        .map(({ p, stats: s, topSev }, tileIdx) => {
-          const sevChip =
-            s.Critical > 0
-              ? '<span class="t11-pt-sev is-crit">CR</span>'
-              : s.Major > 0
-              ? '<span class="t11-pt-sev is-maj">MJ</span>'
-              : s.Minor > 0
-              ? '<span class="t11-pt-sev is-min">MN</span>'
-              : s.Warning > 0
-              ? '<span class="t11-pt-sev is-wrn">WR</span>'
-              : '<span class="t11-pt-sev is-ok">정상</span>';
-
-          return (
-            '<button type="button" class="t11-proj-tile is-' + topSev +
-            '" style="--t11-i:' + Math.min(tileIdx, 14) + '" data-t11-select-proj="' + esc(p.id) + '" title="' + esc(p.code + ' · ' + p.name + ' · 장애 ' + s.total + '건 (CR ' + s.Critical + ' · MJ ' + s.Major + ' · MN ' + s.Minor + ' · WR ' + s.Warning + ') — 클릭하여 사업 토폴로지 열기') + '">' +
-            '<div class="t11-pt-top">' +
-            '<span class="t11-pt-ico is-' + topSev + '">' +
-            ico(p.icon || 'lucide:network', 1.9) +
-            '<i class="t11-pt-pulse"></i>' +
-            '</span>' +
-            '<div class="t11-pt-meta">' +
-            '<span class="t11-pt-code">' + esc(p.code) + ' · ' + esc(p.regionLabel) + '</span>' +
-            '<strong class="t11-pt-name">' + esc(p.name) + '</strong>' +
-            '</div>' +
-            '</div>' +
-            '<div class="t11-pt-foot">' +
-            '<span class="t11-pt-stat">NE ' + p.dashboard.summary.nodes + ' · 장애 ' + fmtNum(s.total) + '건</span>' +
-            sevChip +
-            '</div>' +
-            '</button>'
-          );
-        })
-        .join('');
+      const gridData = renderProjectGridData();
 
       const statusOpts = [
         { value: 'all', label: '전체 상태' },
@@ -927,7 +948,7 @@
         '<div class="t11-proj-banner">' +
         '<div class="t11-pb-left">' +
         '<h3 class="t11-pb-title">사업별 관제 현황</h3>' +
-        '<span class="t11-pb-cnt">표시 <b>' + list.length + '</b> / ' + window.PSS_PROJECTS.list.length + '개 사업</span>' +
+        '<span class="t11-pb-cnt">' + gridData.countHtml + '</span>' +
         '</div>' +
         '<div class="t11-pb-controls">' +
         renderCustomSelect('proj-status', sf, statusOpts, '사업 상태 필터') +
@@ -935,7 +956,7 @@
         '</div>' +
         '</div>' +
         '<div class="t11-proj-grid">' +
-        (tilesHtml || '<div class="t11-proj-empty">선택한 조건에 맞는 사업이 없습니다.</div>') +
+        gridData.gridHtml +
         '</div>' +
         '</div>' +
         '</div>' +
@@ -1270,11 +1291,15 @@
       if (isLosAlarm(a)) losCount += 1;
     });
 
+    const getAlarmKo = (a) =>
+      window.PSS_PROJECTS && window.PSS_PROJECTS.getAlarmKoDesc ? window.PSS_PROJECTS.getAlarmKoDesc(a) : '–';
+
     const filteredAlarms = scopedByNode.filter((a) => {
       if (activeSevs.length > 0 && !activeSevs.includes(a.sev)) return false;
       if (losOnly && !isLosAlarm(a)) return false;
       if (fq) {
-        const hay = [a.sev, a.project, a.node, a.port, a.cond, a.desc, a.time].filter(Boolean).join(' ').toLowerCase();
+        const ko = getAlarmKo(a);
+        const hay = [a.sev, a.project, a.node, a.port, a.cond, a.desc, ko !== '–' ? ko : '', a.time].filter(Boolean).join(' ').toLowerCase();
         if (!hay.includes(fq)) return false;
       }
       return true;
@@ -1339,7 +1364,7 @@
       '</div>' +
       '</div>' +
       '<div class="t4-fault-table t11-fault-table">' +
-      '<div class="t4-ft-head t11-ft-head"><span>Severity</span><span>사업</span><span>Node</span><span>Port</span><span>Condition</span><span>Description</span><span>Time</span></div>' +
+      '<div class="t4-ft-head t11-ft-head"><span>Severity</span><span>사업</span><span>Node</span><span>Port</span><span>Condition</span><span>Description</span><span>설명</span><span>Time</span></div>' +
       '<div class="t4-ft-body">' +
       (filteredAlarms.length
         ? filteredAlarms
@@ -1348,6 +1373,7 @@
               const losHit = isLosAlarm(a);
               const condText = a.cond && String(a.cond).trim() ? a.cond : '—';
               const condTip = !a.cond && losHit ? 'Condition 코드 누락 — Description LOS/Loss of Signal 텍스트 매칭' : condText;
+              const koDesc = getAlarmKo(a);
               return (
                 '<button type="button" class="t4-ft-row t11-ft-row" data-dash="go" data-v="fm">' +
                 '<span class="t4-pill-sev ' + sm.cls + '">' + esc(sm.code) + '</span>' +
@@ -1355,7 +1381,8 @@
                 '<b>' + esc(a.node) + '</b>' +
                 '<span class="m">' + esc(a.port) + '</span>' +
                 '<span class="t11-ft-cond' + (losHit ? ' is-los' : '') + '" title="' + esc(condTip) + '">' + esc(condText) + '</span>' +
-                '<span class="t4-ft-desc">' + esc(a.desc) + '</span>' +
+                '<span class="t4-ft-desc" title="' + esc(a.desc) + '">' + esc(a.desc) + '</span>' +
+                '<span class="t11-ft-kodesc' + (koDesc === '–' ? ' is-empty' : '') + '" title="' + esc(koDesc) + '">' + esc(koDesc) + '</span>' +
                 '<span class="t4-ft-tm">' + esc(a.time) + '</span>' +
                 '</button>'
               );
@@ -1563,21 +1590,84 @@
     };
     window.addEventListener('resize', window.__t10DashResizeHandler);
 
-    container.addEventListener('input', (e) => {
+    /* Partial DOM update for project tree search — never replaces input DOM or shifts focus (Korean IME safe) */
+    function patchTreeSearchResults() {
+      const scrollEl = container.querySelector('.t11-tree-scroll');
+      if (scrollEl) {
+        scrollEl.innerHTML = renderProjectTreeGroupsHtml();
+      }
+      const gridEl = container.querySelector('.t11-proj-grid');
+      const cntEl = container.querySelector('.t11-pb-cnt');
+      if (gridEl || cntEl) {
+        const gridData = renderProjectGridData();
+        if (cntEl) cntEl.innerHTML = gridData.countHtml;
+        if (gridEl) gridEl.innerHTML = gridData.gridHtml;
+      }
+    }
+
+    let isTreeComposing = false;
+    let isFaultComposing = false;
+    let isSearchComposing = false;
+
+    container.addEventListener('compositionstart', (e) => {
+      if (e.target.closest('[data-t11-tree-search]')) {
+        isTreeComposing = true;
+      } else if (e.target.closest('[data-t11-fault-search]')) {
+        isFaultComposing = true;
+      } else if (e.target.closest('[data-t4-search]')) {
+        isSearchComposing = true;
+      }
+    });
+
+    container.addEventListener('compositionend', (e) => {
       const treeInp = e.target.closest('[data-t11-tree-search]');
       if (treeInp) {
+        isTreeComposing = false;
         uiState.treeQuery = treeInp.value;
-        rerender();
+        patchTreeSearchResults();
         return;
       }
       const faultInp = e.target.closest('[data-t11-fault-search]');
       if (faultInp) {
+        isFaultComposing = false;
+        uiState.faultQuery = faultInp.value;
+        rerender();
+        return;
+      }
+      const inp = e.target.closest('[data-t4-search]');
+      if (inp) {
+        isSearchComposing = false;
+        uiState.searchQuery = inp.value;
+        rerender();
+      }
+    });
+
+    container.addEventListener('search', (e) => {
+      const treeInp = e.target.closest('[data-t11-tree-search]');
+      if (treeInp) {
+        uiState.treeQuery = treeInp.value;
+        patchTreeSearchResults();
+      }
+    });
+
+    container.addEventListener('input', (e) => {
+      const treeInp = e.target.closest('[data-t11-tree-search]');
+      if (treeInp) {
+        if (e.isComposing || isTreeComposing) return;
+        uiState.treeQuery = treeInp.value;
+        patchTreeSearchResults();
+        return;
+      }
+      const faultInp = e.target.closest('[data-t11-fault-search]');
+      if (faultInp) {
+        if (e.isComposing || isFaultComposing) return;
         uiState.faultQuery = faultInp.value;
         rerender();
         return;
       }
       const inp = e.target.closest('[data-t4-search]');
       if (!inp) return;
+      if (e.isComposing || isSearchComposing) return;
       uiState.searchQuery = inp.value;
       rerender();
     });

@@ -157,6 +157,26 @@
     returnTo: {}          // { [viewKey]: prevViewKey } to return to opener tab on close
   };
 
+  function getAlarmKoDesc(alarm) {
+    return window.PSS_PROJECTS && window.PSS_PROJECTS.getAlarmKoDesc
+      ? window.PSS_PROJECTS.getAlarmKoDesc(alarm)
+      : '–';
+  }
+
+  function renderListImportBtn() {
+    const icoHtml = window.STNIcon
+      ? window.STNIcon.html('lucide:file-input', { size: 13, strokeWidth: 2 })
+      : '';
+    return (
+      '<div class="t11-list-actions">' +
+      '<button type="button" class="t11-fetch-btn">' +
+      '<span class="t11-fetch-ico" aria-hidden="true">' +
+      icoHtml +
+      '</span><span>자료 가져오기</span></button>' +
+      '</div>'
+    );
+  }
+
   /* ------------------------------------------------------------------------
      Extra Live View Renderers (so Card Deck & Win+Tab Overview show real UI)
      ------------------------------------------------------------------------ */
@@ -171,15 +191,16 @@
         '<div class="cn">' +
         '<div class="dashh"><b>Fault Management</b><span class="note" style="margin:0">실시간 장애 · Critical ' +
         counts.Critical + ' · Major ' + counts.Major + ' · Minor ' + counts.Minor + ' · Warning ' + counts.Warning +
-        ' (총 ' + counts.total + '건)</span></div>' +
-        '<div class="cntw"><table class="cnt"><thead><tr>' +
-        '<th>Severity</th><th>사업</th><th>Node</th><th>Port</th><th>Condition</th><th>Description</th><th>Time</th>' +
+        ' (총 ' + counts.total + '건)</span>' + renderListImportBtn() + '</div>' +
+        '<div class="cntw"><table class="cnt t11-fm-table"><thead><tr>' +
+        '<th>Severity</th><th>사업</th><th>Node</th><th>Port</th><th>Condition</th><th>Description</th><th>설명</th><th>Time</th>' +
         '</tr></thead><tbody>' +
         list
           .map((a) => {
             const sevUp = String(a.sev || '').toUpperCase();
             const pillCls =
               a.sev === 'Critical' ? 't11-sev-crit' : a.sev === 'Major' ? 't11-sev-maj' : a.sev === 'Minor' ? 't11-sev-min' : 't11-sev-wrn';
+            const koDesc = getAlarmKoDesc(a);
             return (
               '<tr><td><span class="pill ' + pillCls + '">' + esc(sevUp) + '</span></td>' +
               '<td>' + esc(a.project || '-') + '</td>' +
@@ -187,6 +208,7 @@
               '<td class="m">' + esc(a.port) + '</td>' +
               '<td class="m">' + esc(a.cond || '—') + '</td>' +
               '<td>' + esc(a.desc) + '</td>' +
+              '<td class="t11-ko-desc-cell' + (koDesc === '–' ? ' is-empty' : '') + '">' + esc(koDesc) + '</td>' +
               '<td class="m">' + esc(a.time) + '</td></tr>'
             );
           })
@@ -205,7 +227,7 @@
       ];
       return (
         '<div class="cn">' +
-        '<div class="dashh"><b>Nodes</b><span class="note" style="margin:0">실장비 SNMP 감시 연결 중 · 총 5개 노드 (PSS-32 ×2, PSS-16 ×3)</span></div>' +
+        '<div class="dashh"><b>Nodes</b><span class="note" style="margin:0">실장비 SNMP 감시 연결 중 · 총 5개 노드 (PSS-32 ×2, PSS-16 ×3)</span>' + renderListImportBtn() + '</div>' +
         '<div class="cntw"><table class="cnt"><thead><tr>' +
         '<th>TID</th><th>Management IP</th><th>Shelf Type</th><th>Status</th><th>Inventory</th><th>Alarms</th>' +
         '</tr></thead><tbody>' +
@@ -241,7 +263,7 @@
       ];
       return (
         '<div class="cn">' +
-        '<div class="dashh"><b>Physical Connections</b><span class="note" style="margin:0">OTS 선로 구간 현황 · 총 6개 선로 (경보 있음 3)</span></div>' +
+        '<div class="dashh"><b>Physical Connections</b><span class="note" style="margin:0">OTS 선로 구간 현황 · 총 6개 선로 (경보 있음 3)</span>' + renderListImportBtn() + '</div>' +
         '<div class="cntw"><table class="cnt"><thead><tr>' +
         '<th>Span</th><th>Length</th><th>Calculated Loss</th><th>Measured (AZ / ZA)</th><th>Path Role</th>' +
         '</tr></thead><tbody>' +
@@ -270,7 +292,7 @@
     if (key === 'icon') {
       return (
         '<div class="cn">' +
-        '<div class="dashh"><b>Infrastructure Connections</b><span class="note" style="margin:0">OCh Trail 현황 · 총 4개 Infrastructure (경보 있음 4)</span></div>' +
+        '<div class="dashh"><b>Infrastructure Connections</b><span class="note" style="margin:0">OCh Trail 현황 · 총 4개 Infrastructure (경보 있음 4)</span>' + renderListImportBtn() + '</div>' +
         '<div class="cntw"><table class="cnt"><thead><tr>' +
         '<th>Name</th><th>Wavelength</th><th>Path</th><th>OSNR</th><th>State</th>' +
         '</tr></thead><tbody>' +
@@ -292,7 +314,7 @@
       ];
       return (
         '<div class="cn">' +
-        '<div class="dashh"><b>Hardware Inventory</b><span class="note" style="margin:0">전체 56개 슬롯/모듈 장착 현황</span></div>' +
+        '<div class="dashh"><b>Hardware Inventory</b><span class="note" style="margin:0">전체 56개 슬롯/모듈 장착 현황</span>' + renderListImportBtn() + '</div>' +
         '<div class="cntw"><table class="cnt"><thead><tr>' +
         '<th>Unit Type</th><th>Count</th><th>Share</th><th>Category</th>' +
         '</tr></thead><tbody>' +
@@ -316,7 +338,7 @@
       ];
       return (
         '<div class="cn">' +
-        '<div class="dashh"><b>Optical Power Trend</b><span class="note" style="margin:0">광 파워 주의 14포트 · 장애 5포트 · 전체 관제 포트 1,240개</span></div>' +
+        '<div class="dashh"><b>Optical Power Trend</b><span class="note" style="margin:0">광 파워 주의 14포트 · 장애 5포트 · 전체 관제 포트 1,240개</span>' + renderListImportBtn() + '</div>' +
         '<div class="cntw"><table class="cnt"><thead><tr>' +
         '<th>Node</th><th>Port</th><th>Measured Rx/Tx</th><th>Expected</th><th>Deviation</th><th>Status</th>' +
         '</tr></thead><tbody>' +
